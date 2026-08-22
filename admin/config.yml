@@ -1,0 +1,52 @@
+# ============================================================
+# 意针堂 · 写作后台配置
+# 这个文件定义了"写文章"时你会看到哪些填写框。
+# 上线连接 GitHub 后，访问 你的域名/admin/ 就能登录写文章。
+# ============================================================
+
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+locale: "zh_Hans"
+
+collections:
+  - name: "journal"
+    label: "科普文章 Journal"
+    files:
+      - name: "posts"
+        label: "全部文章"
+        file: "posts/index.json"
+        description: "点进去，每一条就是一篇文章。点『添加』写新文章。"
+        fields:
+          - name: "posts"
+            label: "文章列表"
+            label_singular: "文章"
+            widget: "list"
+            summary: "{{fields.title_zh}}  ·  {{fields.date}}"
+            fields:
+              - { name: "date", label: "日期 Date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+              # 分类：下拉选一个。想加新分类要同时改 index.html 里的 CATEGORIES。
+              - name: "category"
+                label: "分类 Category"
+                widget: "select"
+                options:
+                  - { label: "压力与睡眠 Stress & Sleep", value: "stress" }
+                  - { label: "痛症与筋骨 Pain & Body", value: "musculoskeletal" }
+                  - { label: "妇科与女性健康 Women's Health", value: "womens" }
+                  - { label: "内科与调理 Internal & Wellbeing", value: "internal" }
+                  - { label: "研究笔记 Research Notes", value: "research" }
+              # 标签：用逗号分隔，如 失眠, 睡眠, 焦虑
+              - { name: "tags_zh", label: "标签（中文，逗号分隔，如 失眠, 睡眠）", widget: "string", required: false }
+              - { name: "tags_en", label: "Tags (English, comma separated)", widget: "string", required: false }
+              - { name: "char", label: "封面汉字（无封面图时显示，如 眠/焦/痛）", widget: "string", required: false, default: "針" }
+              - { name: "cover", label: "封面图（可选）", widget: "image", required: false }
+              - { name: "title_zh", label: "标题（中文）", widget: "string" }
+              - { name: "title_en", label: "Title (English)", widget: "string" }
+              - { name: "excerpt_zh", label: "摘要（中文，一两句）", widget: "text", required: false }
+              - { name: "excerpt_en", label: "Excerpt (English)", widget: "text", required: false }
+              - { name: "body_zh", label: "正文（中文，支持 Markdown）", widget: "text" }
+              - { name: "body_en", label: "Body (English, Markdown)", widget: "text" }
