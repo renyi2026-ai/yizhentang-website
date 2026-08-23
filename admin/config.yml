@@ -33,11 +33,19 @@ collections:
               - name: "category"
                 label: "分类 Category"
                 widget: "select"
+                # 想加新分类：复制一行，改 label（显示名）和 value（英文小写标识）。
+                # 加完记得也在网站 index.html 的 CATEGORIES 里加同样的 value（告诉Claude即可）。
                 options:
                   - { label: "压力与睡眠 Stress & Sleep", value: "stress" }
                   - { label: "痛症与筋骨 Pain & Body", value: "musculoskeletal" }
                   - { label: "妇科与女性健康 Women's Health", value: "womens" }
                   - { label: "内科与调理 Internal & Wellbeing", value: "internal" }
+                  - { label: "备孕与生殖 Fertility & IVF", value: "fertility" }
+                  - { label: "更年期 Menopause", value: "menopause" }
+                  - { label: "消化健康 Digestive Health", value: "digestive" }
+                  - { label: "情绪与心理 Emotional Wellbeing", value: "emotional" }
+                  - { label: "养生与预防 Wellness & Prevention", value: "wellness" }
+                  - { label: "医案分享 Case Notes", value: "cases" }
                   - { label: "研究笔记 Research Notes", value: "research" }
               - { name: "tags_zh", label: "标签（中文，逗号分隔）", widget: "string", required: false }
               - { name: "tags_en", label: "Tags (English, comma separated)", widget: "string", required: false }
@@ -47,5 +55,6 @@ collections:
               - { name: "title_en", label: "Title (English)", widget: "string" }
               - { name: "excerpt_zh", label: "摘要（中文）", widget: "text", required: false }
               - { name: "excerpt_en", label: "Excerpt (English)", widget: "text", required: false }
-              - { name: "body_zh", label: "正文（中文，支持 Markdown）", widget: "text" }
-              - { name: "body_en", label: "Body (English, Markdown)", widget: "text" }
+              # 正文改成富文本编辑器：可直接在文中插入图片（上传）、也能贴视频/音频链接
+              - { name: "body_zh", label: "正文（中文）", widget: "markdown", modes: ["rich_text","raw"], editor_components: ["image","code-block"] }
+              - { name: "body_en", label: "Body (English)", widget: "markdown", modes: ["rich_text","raw"], editor_components: ["image","code-block"] }
