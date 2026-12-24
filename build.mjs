@@ -1,0 +1,228 @@
+// 用 content/ 里的内容生成妇科内页。运行：node build.mjs
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { pages, phases, hub } from './content/pages.mjs';
+const { videos, collections } = JSON.parse(readFileSync('content/videos.json','utf8'));
+for (const c of Object.values(collections)) for (const q of c.parts) q.v = q.v.filter(i => videos.find(v => v.id===(i.id||i))?.ready !== false);
+for (const c of Object.values(collections)) c.parts = c.parts.filter(q => q.v.length);
+for (const c of Object.values(collections)) for (const p of c.parts) { p.why = Object.fromEntries(p.v.filter(x=>x.why_en||x.why_zh).map(x=>[x.id,{en:x.why_en,zh:x.why_zh}])); p.v = p.v.map(x=>x.id); }
+const SITE = JSON.parse(readFileSync('content/site.json','utf8'));
+const V = Object.fromEntries(videos.map(v => [v.id, v])), P = Object.fromEntries([...pages, hub].map(p => [p.file, p]));
+for (const [k,c] of Object.entries(collections)) for (const p of c.parts) for (const id of p.v) if (!V[id]) throw new Error(`合集 ${k} 里写了 ${id}，但视频列表里没有这个编号`);
+const e = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const t = x => `<span data-en>${e(x.en)}</span><span data-zh>${e(x.zh)}</span>`;
+const L = (en,zh) => t({en,zh});
+const TLC = SITE.booking, IG = SITE.instagram;
+// 分享到 Facebook / 微信时显示的标题、说明和图
+const share = (title,desc,path) => `<link rel="canonical" href="${SITE.url}/${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="意針堂 Attuned Acupuncture &amp; Chinese Medicine">
+<meta property="og:title" content="${e(title)}">
+<meta property="og:description" content="${e(desc)}">
+<meta property="og:url" content="${SITE.url}/${path}">
+<meta property="og:image" content="${SITE.url}/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f1f0ea">`;
+
+
+
+const { services, places, clinicPhone } = JSON.parse(readFileSync('content/services.json','utf8'));
+// 顶栏“治疗范围”只放四个大类；月经、PMS、备孕在妇科页里面
+const CATS = [
+  { id:'womens', page:true, t:{en:"Women's health",zh:'妇科'}, n:{en:'Cycles, fertility, menopause',zh:'月经、备孕、更年期'} },
+  { id:'muscles', t:{en:'Muscles and joints',zh:'肌骨痛症'}, n:{en:'Neck and shoulders, lower back, sciatica',zh:'颈肩、腰背、坐骨神经痛'} },
+  { id:'internal', t:{en:'Internal medicine',zh:'内科'}, n:{en:'Digestion, tiredness, low energy',zh:'消化、疲劳、乏力'} },
+  { id:'sleep', t:{en:'Stress and sleep',zh:'情志与睡眠'}, n:{en:'Anxiety, insomnia, headaches',zh:'焦虑、失眠、头痛'} }
+];
+const ORDER = ['periods.html','pms.html','trying-to-conceive.html'];
+// R：首页在哪；W：妇科页在哪
+const menuItems = (R,W,here) => `<a href="${R}#about">${L('About','关于')}</a>
+      <div class="dd"><a${here?' class="here"':''} href="${R}#scope">${L('What we treat','治疗范围')}</a><div class="panel">${CATS.map(c=>`<div><a class="cat" href="${c.page ? W+'index.html' : R+'#'+c.id}"><b>${t(c.t)}</b><span class="n">${t(c.n)}</span></a></div>`).join('')}</div></div>
+      <a href="${R}#services">${L('Services','诊疗项目')}</a>
+      <a href="${R}#journal">${L('Journal','知识分享')}</a>
+      <a href="${R}#contact">${L('Contact','联系我们')}</a>`;
+const exploreCol = R => `<div class="foot-col"><h5>${L('Explore','导航')}</h5><a href="${R}#about">${L('About','关于医师')}</a><a href="${R}#scope">${L('What we treat','治疗范围')}</a><a href="${R}#services">${L('Services','诊疗项目')}</a><a href="${R}#journal">${L('Journal','知识分享')}</a><a href="${R}#contact">${L('Contact','联系我们')}</a></div>`;
+
+const head = p => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${e(p.title)}</title>
+<meta name="description" content="${e(p.desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500&family=Cormorant+Garamond:wght@400;500;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+${share(p.title,p.desc,'womens-health/'+(p===hub?'':p.file))}
+</head>
+<body class="lang-en wh">
+<a class="skip" href="#main">${L('Skip to content','跳到正文')}</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="cn">意針堂</span><span class="en"><span>Attuned Acupuncture</span> <span>&amp; Chinese Medicine</span></span></a>
+    <nav class="menu" aria-label="Main">
+      ${menuItems('../index.html','',true)}
+      <div class="lang-toggle"><button id="btn-zh" onclick="setLang('zh')">中</button><button id="btn-en" class="on" onclick="setLang('en')">EN</button></div>
+      <a class="book-btn" href="${TLC}" target="_blank" rel="noopener">${L('Book Now','立即预约')}</a>
+    </nav>
+    <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main" class="pg">
+`;
+const foot = `
+<section class="sec who"><div class="wrap">
+  <img class="me" src="../assets/yi-ren.jpg" alt="Yi Ren" width="150" height="186" loading="lazy">
+  <div><h2>${L('Yi Ren, Acupuncturist','任怡，注册针灸师')}</h2>
+  <p>${L('AHPRA-registered, seeing people at TLC Acupuncture in Brisbane, in English and Mandarin. Bring your questions, your chart, or just a rough idea of your dates.','AHPRA 注册针灸师，在布里斯班 TLC Acupuncture 出诊，中英文都可以。带上你的问题、体温表，或者大概记得的日期就好。')}</p></div>
+  <div class="btns"><a class="pbtn" href="${TLC}" target="_blank" rel="noopener">${L('Book at TLC Acupuncture','在 TLC 预约')}</a></div>
+</div></section>
+</main>
+<footer class="after-meadow">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="cn">意針堂</div><div class="en">Attuned Acupuncture &amp; Chinese Medicine</div>
+        <p>${L('General information only. It does not replace advice from your own health practitioner.','网站内容仅供一般了解，不能代替你自己的医生或治疗师的建议。')}</p></div>
+      <div class="foot-col"><h5>${L("Women's health",'妇科')}</h5>${ORDER.map(f=>`<a href="${f}">${t(P[f].nav)}</a>`).join('')}</div>
+      ${exploreCol('../index.html')}
+    </div>
+    <div class="foot-bottom"><span>© 2026 意針堂 Attuned Acupuncture &amp; Chinese Medicine</span><span>${L('AHPRA Registered Acupuncturist · Brisbane','AHPRA 注册针灸师 · Brisbane')}</span></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
+`;
+// 样稿里的视频放在 s5/，第 1 集借用已经上传的；正式版全部在 clip/ 里
+const clip = id => !process.env.PREVIEW ? '..'+(V[id].video||`/clip/${id}.mp4`) : id === 'e01' ? '../../site/assets/egg/e01.mp4' : `../../s5/clip/${id}.mp4`;
+const count = c => c.parts.reduce((n,p)=>n+p.v.length,0);
+const mins = c => { const s=c.parts.flatMap(p=>p.v).reduce((n,i)=>{const [m,x]=V[i].len.split(':');return n+ +m*60+ +x},0); return Math.round(s/60); };
+const cov = (id,R) => R + (V[id].cover||`/art/c${id.slice(1)}.jpg`).replace(/^\//,'');
+const pile = (ids,R) => `<span class="pile" aria-hidden="true">${ids.map(i=>`<img src="${cov(i,R)}" alt="" width="52" height="92" loading="lazy">`).join('')}</span>`;
+const ids = c => c.parts.flatMap(p=>p.v);
+const crumb = (items) => `<nav class="crumb" aria-label="Breadcrumb">${items.map(([x,h])=>h?`<a href="${h}">${t(x)}</a><span aria-hidden="true">›</span>`:`<span>${t(x)}</span>`).join('')}</nav>`;
+const TR = {en:'What we treat',zh:'治疗范围'}, WH = {en:"Women's health",zh:'妇科'};
+
+function player(c) {
+  const li = (id,why) => { const v=V[id]; return `<li><button class="mini" type="button" data-id="${id}" data-date="${v.date}" data-src="${clip(id)}"><img src="${cov(id,'../')}" alt="${e(v.q_en)} ${e(v.q_zh)}" width="104" height="185"><span class="no" hidden>${L(`Episode ${v.ep}`,`第 ${v.ep} 集`)}</span><span class="q" hidden>${L(v.q_en,v.q_zh)}</span><span class="s" hidden>${L(v.s_en,v.s_zh)}</span><span class="m">${v.len}</span>${why?`<span class="y">${t(why)}</span>`:''}</button></li>`; };
+  return `<section class="sec alt" id="watch"><div class="wrap">
+  <div><div><h2>${L(c.t_en,c.t_zh)}</h2><p class="sub">${L(c.d_en,c.d_zh)}</p></div></div>
+  ${c.jump?`<p class="jump"><button type="button" data-to="${c.jump}">${L('Short on time? Go straight to the PMS episode','时间不多？直接看经前那一集')}</button></p>`:''}
+  <div class="shelf">${c.parts.map(p=>`<div><h3>${L(p.en,p.zh)}</h3><ol class="row">${p.v.map(i=>li(i,p.why?.[i])).join('')}</ol></div>`).join('')}</div>
+  <p class="fine">${L(`Tap a cover to play. ${count(c)} episodes, about ${mins(c)} minutes in all, with English voice and subtitles in English and Chinese. General information only, not medical advice.`,`点一下封面就能播放。共 ${count(c)} 集，一共约 ${mins(c)} 分钟，英文配音，中英双语字幕。仅供一般了解，不能代替诊疗。`)} <a class="lk" href="${IG}" target="_blank" rel="noopener">${L('Follow on Instagram','在 Instagram 关注')}</a></p>
+</div>
+<dialog class="theatre"><button class="x" type="button" aria-label="Close">×</button><div class="in">
+  <div class="screen"><video playsinline controls preload="none"></video></div>
+  <div class="say"><small></small><h2></h2><p></p><div class="btns"><button class="pbtn line prev" type="button">${L('Previous','上一集')}</button><button class="pbtn next" type="button">${L('Next episode','下一集')}</button></div></div>
+</div></dialog></section>`;
+}
+const tile = f => { const c=collections[P[f].col]; return `<a class="tile" href="${f}">${pile(ids(c).slice(0,4),'../')}<span><b>${t(P[f].nav)}</b><span class="n">${L(`${count(c)} short videos`,`${count(c)} 个短片`)}</span></span></a>`; };
+
+mkdirSync('womens-health',{recursive:true});
+for (const p of pages) {
+  const c = collections[p.col];
+  writeFileSync('womens-health/'+p.file, head(p) + `
+<section class="ph"><div class="wrap">
+  <div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],[p.nav]])}
+  <h1>${t(p.h1)}</h1><p class="lead">${t(p.lead)}</p>
+  <div class="btns"><a class="pbtn" href="#watch">${L(`Watch the ${count(c)} episodes`,`看这 ${count(c)} 集`)}</a><a class="pbtn line" href="${TLC}" target="_blank" rel="noopener">${L('Book a visit','预约')}</a></div></div>
+</div></section>
+${player(c)}
+${p.types?`<section class="sec"><div class="wrap"><h2>${t(p.types.h)}</h2><p class="sub">${t(p.types.p)}</p>
+<div class="kinds">${p.types.rows.map(r=>`<article><h3>${t(r.t)}</h3><p>${t(r.n)}</p><dl class="wob"><dt>${t(p.types.cn)}</dt><dd>${t(r.c)}</dd><dt>${t(p.types.cd)}</dt><dd>${t(r.d)}</dd></dl></article>`).join('')}</div></div></section>`:''}
+<section class="sec"><div class="wrap two"><h2>${t(p.sec.h)}</h2><ul class="asks">${p.sec.items.map(i=>`<li class="wob"><b>${t(i.t)}</b><p>${t(i.p)}</p></li>`).join('')}</ul></div></section>
+${p.phases?`<section class="sec"><div class="wrap"><h2>${t(phases.h)}</h2><p class="sub">${t(phases.p)}</p><div class="phases">${phases.items.map(i=>`<div><span class="w">${t(i.w)}</span><b>${t(i.t)}</b><p>${t(i.p)}</p></div>`).join('')}</div></div></section>`:''}
+<section class="sec nl"><div class="wrap"><div class="note two"><h2>${t(p.doc.h)}</h2><ul>${p.doc.items.map(i=>`<li class="wob">${t(i)}</li>`).join('')}</ul></div></div></section>
+<section class="sec"><div class="wrap two"><h2>${t(p.res.h)}</h2><div class="prose">${p.res.p.map(x=>`<p>${t(x)}</p>`).join('')}
+<ul class="refs">${p.refs.map(([n,u])=>`<li><a class="lk" href="${u}" target="_blank" rel="noopener">${e(n)}</a></li>`).join('')}</ul></div></div></section>
+<section class="sec"><div class="wrap two"><h2>${L('Questions','常见问题')}</h2><div class="faq">${p.faq.map((f,i)=>`<details class="wob"${i?'':' open'}><summary>${t(f.q)}</summary><p>${t(f.a)}</p></details>`).join('')}</div></div></section>
+<section class="sec"><div class="wrap"><h2>${L("More in women's health",'妇科里的其他内容')}</h2><div class="more">${p.rel.map(tile).join('')}</div></div></section>
+` + foot);
+}
+const sets = (R,W) => `<div class="sets">${['cycle','pms','ttc'].map(k=>{const c=collections[k];return `<a class="set" href="${W}${c.page}#watch"><span><b>${L(c.t_en,c.t_zh)}</b><span class="go">${L(`${count(c)} episodes, about ${mins(c)} min`,`${count(c)} 集，约 ${mins(c)} 分钟`)}</span></span>${pile(ids(c),R)}</a>`}).join('')}</div>`;
+writeFileSync('womens-health/index.html', head(hub) + `
+<section class="ph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH]])}<h1>${t(hub.h1)}</h1><p class="lead">${t(hub.lead)}</p>
+<div class="btns"><a class="pbtn" href="#stages">${L('Find your stage','找到你的阶段')}</a><a class="pbtn line" href="#little-egg">${L('Watch Little Egg','看小卵日记')}</a></div></div></div></section>
+<section class="sec" id="stages"><div class="wrap"><h2>${L('Where are you now?','你现在在哪个阶段？')}</h2><div class="life">${hub.stages.map(s=>`<section><h3>${t(s.t)}</h3><p>${t(s.p)}</p><ul>${s.l.map(i=>i.file?`<li class="wob"><a href="${i.file}"><span>${t(P[i.file].nav)}</span><span class="n">${L(`Guide and ${count(collections[P[i.file].col])} videos`,`文章和 ${count(collections[P[i.file].col])} 个短片`)}</span></a></li>`:`<li class="wob"><div><span>${t(i.t)}</span><span class="n">${L('Guide on its way','文章准备中')}</span></div></li>`).join('')}</ul></section>`).join('')}</div></div></section>
+<section class="sec alt" id="little-egg"><div class="wrap"><div><div><h2>${L("Little Egg's diaries",'小卵日记')}</h2><p class="sub">${L("Little stories about your body, about a minute each. They come in sets, so you can watch one after another.",'讲身体的小故事，每集一分钟左右。按主题排成合集，可以一集接一集地看。')}</p></div></div>${sets('../','')}</div></section>
+` + foot);
+
+// 首页：只改几处
+let h = readFileSync(existsSync('source/home.html') ? 'source/home.html' : '/home/claude/renyi2026-ai/yizhentang-website/index.html','utf8');
+const sub = (a,b2) => { if (!h.includes(a)) throw new Error('首页找不到：'+a.slice(0,70)); h = h.replace(a, () => b2); };
+h = h.replace('<span data-en>Attuned<br>','<span data-en>Attuned <br>').replace('<br>Chinese&nbsp;Medicine',' <br>Chinese&nbsp;Medicine').replace('<span data-zh>意針堂<br>','<span data-zh>意針堂 <br>');
+h = h.replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="assets/site.css">\n<link rel="stylesheet" href="assets/pages.css">');
+{ const n = h.length; h = h.replace(/(<nav class="menu">)[\s\S]*?(\s*<div class="lang-toggle">)/, (m,x,y) => `${x}\n      ${menuItems('','womens-health/',false)}${y}`); if (h.length === n) throw new Error('首页菜单没找到'); }
+sub(`Specialising in women's health and gynaecology, guiding`, `With a focus on women's health, guiding`);
+sub(`Specialising in women's health and holistic care.`, `With a focus on women's health and whole-person care.`);
+sub(`意針堂 · Dr Yi Ren</span>`, `意針堂 · Dr Yi Ren (Acupuncturist)</span>`);
+sub(`<span data-en>Book with Dr Yi Ren @ TLC Acupuncture today</span>`, `<span data-en>Book with Dr Yi Ren (Acupuncturist) @ TLC Acupuncture</span>`);
+sub(`<span data-zh>立即预约 Dr Yi Ren @ TLC Acupuncture</span>`, `<span data-zh>立即预约 Dr Yi Ren（针灸师）@ TLC Acupuncture</span>`);
+{ // 妇科卡片移到第一张，加入口
+  const cards = h.match(/      <div class="scope-card">[\s\S]*?<\/div>\n        <h3>[\s\S]*?<span class="zh-big">.<\/span>\n      <\/div>\n/g);
+  if (cards?.length !== 4) throw new Error('治疗范围卡片数量不对');
+  const w = cards[2].replace('</p>', `</p>\n        <div class="kidlinks"><a href="womens-health/index.html">${L("All women's health",'妇科总页')}</a>${ORDER.map(f=>`<a href="womens-health/${f}">${t(P[f].nav)}</a>`).join('')}</div>`);
+  const mind = cards[0].replace('Stress-related Conditions','Stress and Sleep').replace('压力相关问题','情志与睡眠');
+  const order = [w, cards[1], cards[3], mind].map((c,i)=>c.replace(/scope-num">\d\d/, `scope-num">0${i+1}`).replace('<div class="scope-card">', `<div class="scope-card" id="${CATS[i].id}">`));
+  h = h.replace(cards.join(''), () => order.join(''));
+}
+// 诊疗项目
+const svc = `<section class="svc" id="services"><div class="wrap">
+    <div class="sec-head"><p class="sec-tag">${L('Services','诊疗项目')}</p><h2>${L('What a session can include','诊疗方法')}</h2>
+      <p class="sub">${L('It depends on you and on the day. A visit may use one of these, or a few together.','看你当天的情况来定，可能只用一种，也可能几种一起。')}</p></div>
+    <div class="svc-grid">${services.map(x=>`<div><h3>${t(x.t)}</h3><p>${t(x.d)}</p></div>`).join('')}</div>
+  </div></section>
+
+`;
+{ const n = h.length; h = h.replace(/(<!--[^>]*-->\s*)?<section class="journal"/, m => svc + m); if (h.length === n) throw new Error('知识分享那一段没找到'); }
+// 联系我们：预约全部去 TLC，不再用自己的日历
+const tel = clinicPhone.replace(/\s/g,'');
+const contact = `<section class="contact" id="contact"><div class="wrap contact-grid">
+    <div><p class="sec-tag">${L('Contact','联系我们')}</p><h2>${L('Book or ask a question','预约和咨询')}</h2>
+      <p class="sub">${L('Yi sees people at TLC Acupuncture in Brisbane, in English and Mandarin. Book online, or call the clinic and ask for Yi Ren.','任怡在布里斯班的 TLC Acupuncture 出诊，中英文都可以。你可以在线预约，也可以打电话给诊所，说找 Yi Ren。')}</p>
+      <div class="btns"><a class="pbtn" href="${TLC}" target="_blank" rel="noopener">${L('Book at TLC Acupuncture','在 TLC 预约')}</a><a class="pbtn line" href="tel:${tel}">${L('Call '+clinicPhone,'致电 '+clinicPhone)}</a></div></div>
+    <div class="places">${places.map(x=>`<div><h3>${t(x.t)}</h3><p class="when">${t(x.n)}</p><p>${x.a}</p><a class="lk" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent('TLC Acupuncture '+x.a)}" target="_blank" rel="noopener">${L('Open in Maps','在地图里打开')}</a></div>`).join('')}</div>
+  </div></section>`;
+{ const n = h.length; h = h.replace(/<section class="booking" id="booking">[\s\S]*?<\/section>/, () => contact).replace(/<!-- Cal\.com[\s\S]*?<\/script>\s*/, ''); if (h.length === n || /cal\.com|my-cal/i.test(h)) throw new Error('旧的预约日历没有去干净'); }
+h = h.replace(/<button class="(book-btn|btn-primary)" onclick="document\.getElementById\('booking'\)\.scrollIntoView\(\)">([\s\S]*?)<\/button>/g, (m,c,x) => `<a class="${c}" href="${TLC}" target="_blank" rel="noopener">${x.trim()}</a>`);
+h = h.replace(/<div class="foot-col">\s*<h5><span data-en>Explore[\s\S]*?<\/div>/, () => exploreCol(''));
+if (h.includes('#booking') || h.includes("'booking'")) throw new Error('还有地方指向旧的预约日历');
+sub(`<!-- FOOTER -->`, `<!-- 小卵日记：一排很小的封面 -->
+<section class="tiny"><div class="wrap"><a href="womens-health/index.html#little-egg"><span class="t"><b>${L("Little Egg's diaries",'小卵日记')}</b><span class="n">${L('Tiny videos about your body and your cycle','讲身体和周期的小短片')}</span></span>${pile(['e01','e04','e05','e07','e09','e10','e11'],'')}</a></div></section>
+
+<!-- FOOTER -->`);
+h = h.replace(/function setLang\(lang\)\{[\s\S]*?\n\}\n/, '').replace(/document\.querySelector\('\.hamburger'\)\.addEventListener[\s\S]*?\n\}\);\n/, '');
+sub(`<script>\n`, `<script src="assets/site.js"></script>\n<script>\n`);
+h = h.replace(/(<div class="portrait">\s*<img src=")data:image\/jpeg;base64,[^"]+/, '$1assets/yi-ren.jpg');
+h = h.replace(/(<h1[\s\S]*?)<span class="amp-bg">&amp;<\/span>/, '$1').replace(/(<h1[\s\S]{0,400}?)Acupuncture(?=\s*(<br>|<\/?span|$|\s))/, '$1Acupuncture &amp;');
+h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1<span>Attuned Acupuncture</span> <span>&amp; Chinese Medicine</span>');
+const ht = (h.match(/<title>([^<]*)/)||[])[1]?.replace(/&amp;/g,'&') || 'Attuned Acupuncture & Chinese Medicine';
+h = h.replace(/\s*<link rel="icon"[^>]*>/g,'').replace('</head>', () => `<link rel="icon" href="assets/favicon.svg">\n<link rel="apple-touch-icon" href="assets/touch-icon.png">\n${share(ht,'Chinese medicine and acupuncture in Brisbane, with a focus on women\'s health.','')}\n</head>`);
+{ // 妇科放到“特别关注领域”第一条
+  const it = h.match(/ {10}<div class="interest-item">[\s\S]*?<\/div>\n/g); if (it?.length !== 4) throw new Error('特别关注领域条数不对');
+  h = h.replace(it.join(''), () => [it[2],it[0],it[1],it[3]].join(''));
+}
+// 小标题补上中文；预约那一段的小标题和大标题重复，去掉
+for (const [en,zh] of [['The Practitioner','关于医师'],['Areas of Care','治疗范围'],['Journal','知识分享']]) sub(`<p class="sec-tag">${en}</p>`, `<p class="sec-tag">${L(en,zh)}</p>`);
+{ // 联系方式：没填的不显示，不再写 TBC
+  const line = [SITE.phone && `<a href="tel:${SITE.phone.replace(/\s/g,'')}">${SITE.phone}</a>`, SITE.email && `<a href="mailto:${SITE.email}">${SITE.email}</a>`, `<a href="${IG}" target="_blank" rel="noopener">Instagram</a>`].filter(Boolean).join('\n        ');
+  const n = h.length; h = h.replace(/<p><span data-en>Phone: TBC[\s\S]*?<\/p>\s*<p><span data-en>Email: TBC[\s\S]*?<\/p>/, () => line); if (h.length === n) throw new Error('页脚联系方式没找到');
+}
+h = h.replace('family=Inter:wght@300;400;500','family=Spectral:ital,wght@0,300;0,400;0,500;1,400').replace('Noto+Serif+SC:wght@400;500','Noto+Serif+SC:wght@300;400;500');
+h = h.replace('<span data-en>The Practitioner</span><span data-zh>关于医师</span>','<span data-en>The Practitioner</span><span data-zh>针灸师</span>');
+writeFileSync('index.html', h);
+// 给搜索引擎的网站地图，和找不到页面时的提示页
+const urls = ['', 'womens-health/', ...pages.map(p=>'womens-health/'+p.file)];
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${SITE.url}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('robots.txt', `User-agent: *\nDisallow: /admin/\nSitemap: ${SITE.url}/sitemap.xml\n`);
+writeFileSync('404.html', `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | 意針堂 Attuned Acupuncture</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&family=Cormorant+Garamond:wght@600&family=Spectral&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/pages.css"><link rel="icon" href="/assets/favicon.svg"></head>
+<body class="lang-en"><main id="main" class="pg"><section class="sec"><div class="wrap"><h1>${L("This path doesn't lead anywhere",'这条路走不通')}</h1><p class="sub">${L('The page may have moved. The home page is a good place to start again.','页面可能搬走了，回首页重新找找看。')}</p><div class="btns"><a class="pbtn" href="/">${L('Back to home','回首页')}</a></div></div></section></main><script src="/assets/site.js"></script></body></html>
+`);
+console.log('ok', pages.length + 2, 'pages');

@@ -1,0 +1,25 @@
+# 每次 GitHub 上有改动（包括在 /admin 里保存），Netlify 会重新生成妇科页面
+[build]
+  command = "node build.mjs"
+  publish = "."
+
+[[headers]]
+  for = "/clip/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/art/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[redirects]]
+  from = "/source/*"
+  to = "/404.html"
+  status = 404
+  force = true

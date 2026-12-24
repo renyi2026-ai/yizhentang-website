@@ -1,0 +1,13 @@
+{
+ "services": [
+  { "t": {"en":"Acupuncture","zh":"针灸"}, "d": {"en":"Very fine, single-use needles, placed gently and left in while you rest. Most people feel a small tap, then a dull or heavy feeling.","zh":"用很细的一次性针，轻轻进针，留针的时候你可以好好休息。多数人会先觉得轻轻一下，然后是酸胀或沉重感。"} },
+  { "t": {"en":"Moxibustion","zh":"艾灸"}, "d": {"en":"Dried mugwort is lit and held near the skin. It gives a slow, steady warmth.","zh":"点燃艾草，隔着一点距离温灸皮肤，是一种慢慢透进去的暖。"} },
+  { "t": {"en":"Gua sha","zh":"刮痧"}, "d": {"en":"A smooth-edged tool is drawn along oiled skin. It often leaves red marks, which fade over a few days.","zh":"涂油以后，用边缘光滑的刮板顺着皮肤刮。常会留下红印，几天内慢慢退掉。"} },
+  { "t": {"en":"Tuina","zh":"推拿"}, "d": {"en":"Hands-on Chinese bodywork: pressing, kneading and gentle stretching along the muscles and channels.","zh":"中式手法：沿着肌肉和经络按压、揉捏、轻轻牵拉。"} }
+ ],
+ "places": [
+  { "t": {"en":"Brisbane City","zh":"市中心诊所"}, "a": "1/243 Edward St, Brisbane City QLD 4000", "n": {"en":"Most days","zh":"大部分时间在这里"} },
+  { "t": {"en":"Woolloongabba","zh":"Woolloongabba 诊所"}, "a": "16B/40 Annerley Rd, Woolloongabba QLD 4102", "n": {"en":"Thursdays","zh":"每周四"} }
+ ],
+ "clinicPhone": "1300 633 385"
+}

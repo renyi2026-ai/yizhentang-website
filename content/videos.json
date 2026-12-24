@@ -1,0 +1,504 @@
+{
+ "videos": [
+  {
+   "id": "e01",
+   "ep": 1,
+   "date": "2026-12-22T20:30:00+10:00",
+   "len": "0:47",
+   "q_en": "How long does an egg take to grow?",
+   "q_zh": "一颗卵子，要长多久？",
+   "s_en": "Not one month. The egg you release this month set off about four months ago, so one or two quiet months aren't a verdict on you.",
+   "s_zh": "不是一个月。这个月排出来的卵子，差不多四个月前就上路了。所以一两个月没动静，先别怪自己。",
+   "video": "/clip/e01.mp4",
+   "cover": "/art/c01.jpg"
+  },
+  {
+   "id": "e02",
+   "ep": 2,
+   "date": "2026-12-24T19:00:00+10:00",
+   "len": "1:14",
+   "q_en": "My scan was normal. So why?",
+   "q_zh": "检查都正常，为什么还没怀上？",
+   "s_en": "A standard ultrasound shows the ovaries and the lining. It usually can't tell you if the tubes are open, and it says nothing about sperm.",
+   "s_zh": "普通超声看得到卵巢和内膜，一般看不出输卵管通不通，更说不了精子。",
+   "video": "/clip/e02.mp4",
+   "cover": "/art/c02.jpg"
+  },
+  {
+   "id": "e03",
+   "ep": 3,
+   "date": "2026-12-26T19:00:00+10:00",
+   "len": "1:07",
+   "q_en": "Is it my age?",
+   "q_zh": "是因为我的年龄吗？",
+   "s_en": "Age matters, but an average isn't you. Meet jing, Chinese medicine's word for what you were born with.",
+   "s_zh": "年龄确实重要，但平均数不是你。生下来就带着的这份底子，中医叫“精”。",
+   "video": "/clip/e03.mp4",
+   "cover": "/art/c03.jpg"
+  },
+  {
+   "id": "e04",
+   "ep": 4,
+   "date": "2026-12-28T19:00:00+10:00",
+   "len": "1:10",
+   "q_en": "Why is my discharge like egg white?",
+   "q_zh": "白带像蛋清，是怎么回事？",
+   "s_en": "Clear and stretchy usually means ovulation is close. Itching, a strong smell or a change in colour is a reason to get checked.",
+   "s_zh": "透明、能拉丝，通常说明快要排卵了。发痒、有异味或者颜色变了，要去检查。",
+   "video": "/clip/e04.mp4",
+   "cover": "/art/c04.jpg"
+  },
+  {
+   "id": "e05",
+   "ep": 5,
+   "date": "2026-12-30T19:00:00+10:00",
+   "len": "1:07",
+   "q_en": "Is my period normal?",
+   "q_zh": "我的月经，算正常吗？",
+   "s_en": "Three to seven days is common. What tells me most is the rhythm: when it comes, and whether that keeps changing.",
+   "s_zh": "三到七天都很常见。我最看重的是节奏：什么时候来，是不是总在变。",
+   "video": "/clip/e05.mp4",
+   "cover": "/art/c05.jpg"
+  },
+  {
+   "id": "e06",
+   "ep": 6,
+   "date": "2027-01-01T19:00:00+10:00",
+   "len": "1:17",
+   "q_en": "Why is my period so light?",
+   "q_zh": "月经越来越少，是怎么回事？",
+   "s_en": "Chinese medicine pictures a sea of blood that fills for half the month, then goes out with the tide. If the flow is light, did it ever fill?",
+   "s_zh": "中医说有一片“血海”，半个月慢慢涨满，潮水退去就是月经。量少的时候，先问：它涨满过吗？",
+   "video": "/clip/e06.mp4",
+   "cover": "/art/c06.jpg"
+  },
+  {
+   "id": "e07",
+   "ep": 7,
+   "date": "2027-01-03T19:00:00+10:00",
+   "len": "1:13",
+   "q_en": "Are cramps normal?",
+   "q_zh": "来月经疼，是正常的吗？",
+   "s_en": "A mild ache on day one or two is common. Pain that stops your day isn't something you just have to put up with.",
+   "s_zh": "头一两天有点酸胀，很常见。疼到做不了事，不是忍一忍就该算了的。",
+   "video": "/clip/e07.mp4",
+   "cover": "/art/c07.jpg"
+  },
+  {
+   "id": "e08",
+   "ep": 8,
+   "date": "2027-01-05T19:00:00+10:00",
+   "len": "1:06",
+   "q_en": "Why does one side ache when you ovulate?",
+   "q_zh": "排卵的时候，为什么一边会疼？",
+   "s_en": "It's moving day. In Chinese medicine this is the moment yin turns into yang, and qi gives it the push.",
+   "s_zh": "这天是卵子搬家的日子。在中医里，这是阴转成阳的那一刻，推它一把的是气。",
+   "video": "/clip/e08.mp4",
+   "cover": "/art/c08.jpg"
+  },
+  {
+   "id": "e09",
+   "ep": 9,
+   "date": "2027-01-07T19:00:00+10:00",
+   "len": "1:26",
+   "q_en": "Why do you get warmer after ovulation?",
+   "q_zh": "为什么排卵以后，体温会升高？",
+   "s_en": "About 0.4 of a degree, thanks to progesterone. One messy chart doesn't mean much; two or three months together tell the story.",
+   "s_zh": "大约升 0.4 度，是孕酮的作用。一张乱的图别着急，两三个月放在一起才看得出来。",
+   "video": "/clip/e09.mp4",
+   "cover": "/art/c09.jpg"
+  },
+  {
+   "id": "e10",
+   "ep": 10,
+   "date": "2027-01-09T19:00:00+10:00",
+   "len": "1:18",
+   "q_en": "Can stress stop you ovulating?",
+   "q_zh": "压力大，会不排卵吗？",
+   "s_en": "In a really hard month the signal to ovulate can come late, or be too weak. No, this isn't me telling you to just relax.",
+   "s_zh": "特别难熬的那个月，排卵的信号会来得晚，或者太弱。我不是在叫你“放轻松就好”。",
+   "video": "/clip/e10.mp4",
+   "cover": "/art/c10.jpg"
+  },
+  {
+   "id": "e11",
+   "ep": 11,
+   "date": "2027-01-11T19:00:00+10:00",
+   "len": "1:20",
+   "q_en": "Why am I so snappy before my period?",
+   "q_zh": "来月经前，为什么脾气这么大？",
+   "s_en": "At high tide, whatever is blocked shows up. Do you snap, do you go quiet, or are you simply worn out?",
+   "s_zh": "潮水最高的时候，哪里堵着，就看得出来。你是一点就着，闷着叹气，还是累空了？",
+   "video": "/clip/e11.mp4",
+   "cover": "/art/c11.jpg"
+  },
+  {
+   "id": "e12",
+   "ep": 12,
+   "date": "2027-01-05T19:30:00+10:00",
+   "len": "1:29",
+   "q_en": "Your month has four seasons. Which one are you in?",
+   "q_zh": "你的一个月，有四个季节，你在哪一个？",
+   "s_en": "Think of your month as a circle. Each part of it needs something different, and I needle differently for each one.",
+   "s_zh": "把一个月画成一个圆。走到不同的地方，身体要的不一样，扎针也不一样。",
+   "video": "/clip/e12.mp4",
+   "cover": "/art/c12.jpg"
+  },
+  {
+   "id": "e13",
+   "ep": 13,
+   "date": "2027-01-06T19:30:00+10:00",
+   "len": "0:52",
+   "q_en": "What is your body busy with in period week?",
+   "q_zh": "来月经那几天，身体在忙什么？",
+   "s_en": "Two things at once: clearing out the old lining, while the next group of eggs has already started to grow.",
+   "s_zh": "同时忙两件事：清掉旧的内膜，下一批卵子也已经开始长了。",
+   "video": "/clip/e13.mp4",
+   "cover": "/art/c13.jpg"
+  },
+  {
+   "id": "e14",
+   "ep": 14,
+   "date": "2027-01-07T19:30:00+10:00",
+   "len": "0:55",
+   "q_en": "Why does the week after your period matter most?",
+   "q_zh": "为什么月经后那一周最重要？",
+   "s_en": "It looks as if nothing is going on, but this is building week. Blood for the lining, yin for the egg.",
+   "s_zh": "看起来什么都没发生，其实正在盖房子：血养内膜，阴养卵子。",
+   "video": "/clip/e14.mp4",
+   "cover": "/art/c14.jpg"
+  },
+  {
+   "id": "e15",
+   "ep": 15,
+   "date": "2027-01-09T10:30:00+10:00",
+   "len": "1:01",
+   "q_en": "Which days are your fertile days?",
+   "q_zh": "哪几天，最容易怀孕？",
+   "s_en": "The five days before ovulation, and the day itself. The last three are the best.",
+   "s_zh": "排卵前五天，加上排卵当天。最后三天最好。",
+   "video": "/clip/e15.mp4",
+   "cover": "/art/c15.jpg"
+  },
+  {
+   "id": "e16",
+   "ep": 16,
+   "date": "2027-01-11T19:30:00+10:00",
+   "len": "0:55",
+   "q_en": "How do you know when you ovulate?",
+   "q_zh": "怎么知道自己哪天排卵？",
+   "s_en": "Your body leaves three clues: discharge that turns clear and stretchy, a positive test strip, and a small rise in temperature.",
+   "s_zh": "身体会留下三条线索：白带变得能拉丝，试纸变强阳，体温升高一点。",
+   "video": "/clip/e16.mp4",
+   "cover": "/art/c16.jpg"
+  },
+  {
+   "id": "e17",
+   "ep": 17,
+   "date": "2027-01-12T19:30:00+10:00",
+   "len": "1:31",
+   "q_en": "What is your body waiting for after ovulation?",
+   "q_zh": "排卵以后，身体在等什么？",
+   "s_en": "Progesterone climbs and peaks about a week later. That's why the blood test is about seven days before your next period, not always day 21.",
+   "s_zh": "孕酮往上升，大约一个星期后最高。所以抽血是在下次月经前七天左右，不一定是第 21 天。",
+   "video": "/clip/e17.mp4",
+   "cover": "/art/c17.jpg"
+  },
+  {
+   "id": "e18",
+   "ep": 18,
+   "date": "2027-01-13T19:30:00+10:00",
+   "len": "0:54",
+   "q_en": "Trying for a baby? Which test, on which day?",
+   "q_zh": "想备孕，什么检查，哪天查？",
+   "s_en": "Some tests only make sense on the right day. You may not need them all, so ask your GP which ones suit you both.",
+   "s_zh": "有些检查要在对的日子查才有用。不一定每样都要查，问问 GP 哪些适合你们俩。",
+   "video": "/clip/e18.mp4",
+   "cover": "/art/c18.jpg"
+  },
+  {
+   "id": "e19",
+   "ep": 19,
+   "date": "2027-01-14T19:30:00+10:00",
+   "len": "0:50",
+   "q_en": "My AMH is low. Is it too late?",
+   "q_zh": "AMH 低，是不是就没机会了？",
+   "s_en": "AMH makes a guess at how many eggs are left. It can't tell you how good they are. If you want a baby and yours is low, talk to your doctor now.",
+   "s_zh": "AMH 只估计还剩多少颗，说不出好不好。想要孩子，AMH 又低，现在就和医生谈。",
+   "video": "/clip/e19.mp4",
+   "cover": "/art/c19.jpg"
+  },
+  {
+   "id": "e20",
+   "ep": 20,
+   "date": "2027-01-16T10:30:00+10:00",
+   "len": "0:57",
+   "q_en": "My FSH is high. What does that mean?",
+   "q_zh": "FSH 高，是什么意思？",
+   "s_en": "FSH is your brain calling your eggs to grow. When fewer of them answer, it calls louder.",
+   "s_zh": "FSH 是大脑在喊卵子长大。答应的少了，它就越喊越大声。",
+   "video": "/clip/e20.mp4",
+   "cover": "/art/c20.jpg"
+  },
+  {
+   "id": "e21",
+   "ep": 21,
+   "date": "2027-01-18T19:30:00+10:00",
+   "len": "0:58",
+   "q_en": "How long does it take to grow sperm?",
+   "q_zh": "精子，要养多久？",
+   "s_en": "About three months. So today's sperm set off about three months ago, and he needs time to get ready, too.",
+   "s_zh": "大约三个月。今天的精子，三个月前就出发了，所以他也要提前准备。",
+   "video": "/clip/e21.mp4",
+   "cover": "/art/c21.jpg"
+  },
+  {
+   "id": "e22",
+   "ep": 22,
+   "date": "2027-01-19T19:30:00+10:00",
+   "len": "0:00",
+   "q_en": "My tube is blocked. What now?",
+   "q_zh": "输卵管堵了，怎么办？",
+   "s_en": "If one side is open, there's still a way through. If a tube is scarred shut, needles won't open it, and IVF is often the quicker road.",
+   "s_zh": "有一边通，就还能走。已经长疤粘死的，扎针打不开，试管往往更快。",
+   "video": "/clip/e22.mp4",
+   "cover": "/art/c22.jpg",
+   "ready": false
+  },
+  {
+   "id": "e23",
+   "ep": 23,
+   "date": "2027-01-20T19:30:00+10:00",
+   "len": "0:45",
+   "q_en": "Months of trying, and nothing yet. Is that normal?",
+   "q_zh": "试了几个月还没怀上，正常吗？",
+   "s_en": "Even when the timing is right, it works for about one couple in five each month. If you're on month three, you're not late.",
+   "s_zh": "就算日子算对了，一个月里大约五对只有一对会怀上。才第三个月，不算慢。",
+   "video": "/clip/e23.mp4",
+   "cover": "/art/c23.jpg"
+  }
+ ],
+ "collections": {
+  "ttc": {
+   "page": "trying-to-conceive.html",
+   "t_en": "Trying for a baby: start here",
+   "t_zh": "备孕，从这里开始",
+   "d_en": "Start with the worrying. Then find your days, make sense of the tests, and get through the waiting.",
+   "d_zh": "先放下一些担心，再找到自己的日子，看懂检查报告，最后陪你等消息。",
+   "fan": [
+    "e01",
+    "e03",
+    "e09"
+   ],
+   "parts": [
+    {
+     "en": "Before you blame yourself",
+     "zh": "先别怪自己",
+     "v": [
+      {
+       "id": "e01"
+      },
+      {
+       "id": "e02"
+      },
+      {
+       "id": "e03"
+      },
+      {
+       "id": "e23"
+      }
+     ]
+    },
+    {
+     "en": "Finding your days",
+     "zh": "找到自己的日子",
+     "v": [
+      {
+       "id": "e04"
+      },
+      {
+       "id": "e15"
+      },
+      {
+       "id": "e16"
+      },
+      {
+       "id": "e09"
+      }
+     ]
+    },
+    {
+     "en": "Tests and results",
+     "zh": "检查和报告",
+     "v": [
+      {
+       "id": "e18"
+      },
+      {
+       "id": "e19"
+      },
+      {
+       "id": "e20"
+      },
+      {
+       "id": "e21"
+      },
+      {
+       "id": "e22"
+      }
+     ]
+    },
+    {
+     "en": "The waiting, and the hard months",
+     "zh": "等消息的日子，和难熬的那个月",
+     "v": [
+      {
+       "id": "e17"
+      },
+      {
+       "id": "e10"
+      }
+     ]
+    }
+   ]
+  },
+  "cycle": {
+   "page": "periods.html",
+   "t_en": "One month with Little Egg",
+   "t_zh": "跟小卵走完一个月",
+   "d_en": "The episodes in the order your body lives them, from day one of your period to the week before the next.",
+   "d_zh": "按身体经历的顺序排好，从来月经第一天，一直走到下一次月经前。",
+   "fan": [
+    "e05",
+    "e07",
+    "e08"
+   ],
+   "parts": [
+    {
+     "en": "The whole month",
+     "zh": "一整个月",
+     "v": [
+      {
+       "id": "e12"
+      }
+     ]
+    },
+    {
+     "en": "During your period",
+     "zh": "来月经那几天",
+     "v": [
+      {
+       "id": "e05"
+      },
+      {
+       "id": "e13"
+      },
+      {
+       "id": "e07"
+      },
+      {
+       "id": "e06"
+      }
+     ]
+    },
+    {
+     "en": "The week after",
+     "zh": "月经后那一周",
+     "v": [
+      {
+       "id": "e14"
+      },
+      {
+       "id": "e04"
+      }
+     ]
+    },
+    {
+     "en": "Ovulation",
+     "zh": "排卵",
+     "v": [
+      {
+       "id": "e08"
+      },
+      {
+       "id": "e16"
+      }
+     ]
+    },
+    {
+     "en": "The two weeks after",
+     "zh": "排卵后的两个星期",
+     "v": [
+      {
+       "id": "e17"
+      },
+      {
+       "id": "e09"
+      }
+     ]
+    },
+    {
+     "en": "The week before your period",
+     "zh": "来月经前的那个星期",
+     "v": [
+      {
+       "id": "e11"
+      }
+     ]
+    }
+   ]
+  },
+  "pms": {
+   "page": "pms.html",
+   "t_en": "PMS, from the beginning",
+   "t_zh": "看懂经前，从头讲起",
+   "d_en": "PMS shows up in one week, but it's built over the whole month. Watch the four episodes that lead up to it, or go straight to the last one.",
+   "d_zh": "经前综合征只出现在一个星期里，却是整个月攒出来的。先看前面四集，或者直接看最后一集。",
+   "jump": "e11",
+   "fan": [
+    "e06",
+    "e10",
+    "e11"
+   ],
+   "parts": [
+    {
+     "en": "What leads up to it",
+     "zh": "它是怎么来的",
+     "v": [
+      {
+       "id": "e06",
+       "why_en": "The tide: how the month fills and empties",
+       "why_zh": "潮水：一个月怎么涨、怎么退"
+      },
+      {
+       "id": "e08",
+       "why_en": "The turn: where qi can get stuck",
+       "why_zh": "转弯：气容易堵在哪里"
+      },
+      {
+       "id": "e09",
+       "why_en": "The climb: what happens after ovulation",
+       "why_zh": "升温：排卵以后发生了什么"
+      },
+      {
+       "id": "e10",
+       "why_en": "The load: what a stressful month does",
+       "why_zh": "压力：难熬的一个月会怎样"
+      }
+     ]
+    },
+    {
+     "en": "The week itself",
+     "zh": "就是这个星期",
+     "v": [
+      {
+       "id": "e11",
+       "why_en": "High tide: why it all shows up now",
+       "why_zh": "潮水最高：为什么都在这时候冒出来"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

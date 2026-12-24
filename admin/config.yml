@@ -58,3 +58,153 @@ collections:
               # 正文改成富文本编辑器：可直接在文中插入图片（上传）、也能贴视频/音频链接
               - { name: "body_zh", label: "正文（中文）", widget: "markdown", modes: ["rich_text","raw"], editor_components: ["image","code-block"] }
               - { name: "body_en", label: "Body (English)", widget: "markdown", modes: ["rich_text","raw"], editor_components: ["image","code-block"] }
+
+  # ------------------------------------------------------------
+  # 小卵日记视频：加新一集、改标题和上线日期、排合集
+  # 保存以后 Netlify 会自动重新生成妇科页面，等一两分钟再看
+  # ------------------------------------------------------------
+  - name: "little_egg"
+    label: "小卵日记视频 Little Egg"
+    files:
+      - name: "videos"
+        label: "视频和合集"
+        file: "content/videos.json"
+        fields:
+          - name: "videos"
+            label: "所有视频（每一集只在这里存一次）"
+            label_singular: "一集"
+            widget: "list"
+            summary: "{{fields.id}} · {{fields.q_zh}}"
+            fields:
+              - { name: "id", label: "编号（如 e12，不能重复）", widget: "string", pattern: ["^e[0-9]{2}$", "写成 e 加两位数字，如 e12"] }
+              - { name: "ep", label: "第几集", widget: "number", value_type: "int" }
+              - { name: "date", label: "发布日期（只作记录，网站上马上就能看）", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ssZ" }
+              - { name: "len", label: "时长（分:秒，如 1:32）", widget: "string" }
+              - { name: "q_zh", label: "标题（中文）", widget: "string" }
+              - { name: "q_en", label: "Title (English)", widget: "string" }
+              - { name: "s_zh", label: "一两句介绍（中文）", widget: "text" }
+              - { name: "s_en", label: "Short description (English)", widget: "text" }
+              - { name: "video", label: "视频文件（mp4，25MB 以内）", widget: "file" }
+              - { name: "cover", label: "小封面（竖图）", widget: "image" }
+          - name: "collections"
+            label: "合集"
+            widget: "object"
+            fields:
+              - name: "cycle"
+                label: "月经与周期"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - { name: "page", label: "所在页面（不要改）", widget: "hidden" }
+                  - { name: "t_zh", label: "合集标题（中文）", widget: "string" }
+                  - { name: "t_en", label: "Set title (English)", widget: "string" }
+                  - { name: "d_zh", label: "介绍（中文）", widget: "text" }
+                  - { name: "d_en", label: "Intro (English)", widget: "text" }
+                  - { name: "jump", label: "直接跳到哪一集（可空）", widget: "string", required: false }
+                  - { name: "fan", label: "封面组（不用改）", widget: "hidden", required: false }
+                  - name: "parts"
+                    label: "分段"
+                    label_singular: "一段"
+                    widget: "list"
+                    summary: "{{fields.zh}}"
+                    fields:
+                      - { name: "zh", label: "这一段叫什么（中文）", widget: "string" }
+                      - { name: "en", label: "Section name (English)", widget: "string" }
+                      - name: "v"
+                        label: "这一段放哪几集（可拖动排序）"
+                        label_singular: "一集"
+                        widget: "list"
+                        summary: "{{fields.id}}"
+                        fields:
+                          - { name: "id", label: "视频编号（如 e08）", widget: "string" }
+                          - { name: "why_zh", label: "为什么要看这一集（中文，可空）", widget: "string", required: false }
+                          - { name: "why_en", label: "Why watch it (English, optional)", widget: "string", required: false }
+              - name: "pms"
+                label: "经前 PMS"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - { name: "page", label: "所在页面（不要改）", widget: "hidden" }
+                  - { name: "t_zh", label: "合集标题（中文）", widget: "string" }
+                  - { name: "t_en", label: "Set title (English)", widget: "string" }
+                  - { name: "d_zh", label: "介绍（中文）", widget: "text" }
+                  - { name: "d_en", label: "Intro (English)", widget: "text" }
+                  - { name: "jump", label: "直接跳到哪一集（可空）", widget: "string", required: false }
+                  - { name: "fan", label: "封面组（不用改）", widget: "hidden", required: false }
+                  - name: "parts"
+                    label: "分段"
+                    label_singular: "一段"
+                    widget: "list"
+                    summary: "{{fields.zh}}"
+                    fields:
+                      - { name: "zh", label: "这一段叫什么（中文）", widget: "string" }
+                      - { name: "en", label: "Section name (English)", widget: "string" }
+                      - name: "v"
+                        label: "这一段放哪几集（可拖动排序）"
+                        label_singular: "一集"
+                        widget: "list"
+                        summary: "{{fields.id}}"
+                        fields:
+                          - { name: "id", label: "视频编号（如 e08）", widget: "string" }
+                          - { name: "why_zh", label: "为什么要看这一集（中文，可空）", widget: "string", required: false }
+                          - { name: "why_en", label: "Why watch it (English, optional)", widget: "string", required: false }
+              - name: "ttc"
+                label: "备孕"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - { name: "page", label: "所在页面（不要改）", widget: "hidden" }
+                  - { name: "t_zh", label: "合集标题（中文）", widget: "string" }
+                  - { name: "t_en", label: "Set title (English)", widget: "string" }
+                  - { name: "d_zh", label: "介绍（中文）", widget: "text" }
+                  - { name: "d_en", label: "Intro (English)", widget: "text" }
+                  - { name: "jump", label: "直接跳到哪一集（可空）", widget: "string", required: false }
+                  - { name: "fan", label: "封面组（不用改）", widget: "hidden", required: false }
+                  - name: "parts"
+                    label: "分段"
+                    label_singular: "一段"
+                    widget: "list"
+                    summary: "{{fields.zh}}"
+                    fields:
+                      - { name: "zh", label: "这一段叫什么（中文）", widget: "string" }
+                      - { name: "en", label: "Section name (English)", widget: "string" }
+                      - name: "v"
+                        label: "这一段放哪几集（可拖动排序）"
+                        label_singular: "一集"
+                        widget: "list"
+                        summary: "{{fields.id}}"
+                        fields:
+                          - { name: "id", label: "视频编号（如 e08）", widget: "string" }
+                          - { name: "why_zh", label: "为什么要看这一集（中文，可空）", widget: "string", required: false }
+                          - { name: "why_en", label: "Why watch it (English, optional)", widget: "string", required: false }
+      - name: "site"
+        label: "网址和联系方式"
+        file: "content/site.json"
+        fields:
+          - { name: "url", label: "网站网址（不带最后的斜线）", widget: "string" }
+          - { name: "booking", label: "预约链接（全站的预约按钮都用它）", widget: "string" }
+          - { name: "instagram", label: "Instagram 链接", widget: "string" }
+          - { name: "email", label: "邮箱（空着就不显示）", widget: "string", required: false }
+          - { name: "phone", label: "电话（空着就不显示）", widget: "string", required: false }
+      - name: "services"
+        label: "诊疗项目和诊所地址"
+        file: "content/services.json"
+        fields:
+          - name: "services"
+            label: "诊疗项目"
+            label_singular: "项目"
+            widget: "list"
+            summary: "{{fields.t.zh}}"
+            fields:
+              - { name: "t", label: "名称", widget: "object", fields: [ { name: "zh", label: "中文", widget: "string" }, { name: "en", label: "英文", widget: "string" } ] }
+              - { name: "d", label: "说明", widget: "object", fields: [ { name: "zh", label: "中文", widget: "text" }, { name: "en", label: "英文", widget: "text" } ] }
+          - name: "places"
+            label: "出诊地点"
+            label_singular: "地点"
+            widget: "list"
+            summary: "{{fields.t.zh}}"
+            fields:
+              - { name: "t", label: "名称", widget: "object", fields: [ { name: "zh", label: "中文", widget: "string" }, { name: "en", label: "英文", widget: "string" } ] }
+              - { name: "n", label: "哪天在", widget: "object", fields: [ { name: "zh", label: "中文", widget: "string" }, { name: "en", label: "英文", widget: "string" } ] }
+              - { name: "a", label: "地址", widget: "string" }
+          - { name: "clinicPhone", label: "诊所电话", widget: "string" }
