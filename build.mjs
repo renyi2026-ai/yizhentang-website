@@ -39,8 +39,14 @@ const CATS = [
 const ORDER = ['periods.html','pms.html','trying-to-conceive.html'];
 // ---- 长文章：content/articles.json 写日期、图、旁边的小视频；正文在 content/articles/名字.en.md 和 .zh.md ----
 const ARTS = JSON.parse(readFileSync('content/articles.json','utf8'));
-// 写了 parent 的是“深入篇”：只从主文章里点进去，不出现在知识分享、妇科总页和页脚
+// 写了 parent 的是“深入篇”：从主文章里点进去，也放在知识分享的“同行交流”里；不出现在妇科总页和页脚
 const TOP = ARTS.filter(a => !a.parent);
+const comments = peer => !process.env.PREVIEW ? '' : `<section class="cmts" id="comments"><h2>${peer?L('Discussion','同行讨论'):L('Comments','留言')}</h2>
+  <p>${peer?L('Practitioners are welcome to join in. Please use your real name, and leave out anything that could identify a patient.','欢迎同行一起讨论。请用真实姓名。讲到病案的时候，不要写出能认出患者的内容。'):L("Questions and thoughts are welcome. Please leave out private medical details. I can't assess your own case here, so for that please book a visit.",'欢迎提问，也欢迎说说你的想法。请不要写私人的病历细节。你自己的情况，我没有办法在这里判断，需要预约见面看。')}</p>
+  <p class="s">${L("I read every comment before it appears. Your email is never shown. I can't publish comments about treatment results, because Australian rules don't allow them on a practitioner's website.",'每条留言我都会先看过，再显示出来。你的邮箱不会公开。评价治疗效果的留言我不能放上来，因为澳洲不允许医师的网站这样做。')}</p>
+  <form onsubmit="return false"><label>${L('Name','姓名')}<input type="text" autocomplete="off"></label><label>${L('Email (not shown)','邮箱（不会公开）')}<input type="text" autocomplete="off"></label><label class="w">${L('Comment','留言')}<textarea rows="4"></textarea></label><button type="button" class="pbtn">${L('Send','发送')}</button></form>
+  <div class="cm"><b>${L('Example name','示例姓名')}</b><p>${peer?L('This is where a comment from another practitioner would appear.','同行的留言会显示在这里。'):L("This is where a reader's comment would appear.",'读者的留言会显示在这里。')}</p><div class="cm"><b>${L('Yi Ren','任意')}</b><p>${L('And my reply would sit underneath.','我的回复会显示在下面。')}</p></div></div>
+  <p class="s">${L('Sample only. The form is not connected yet.','这里只是样子，还没有接上。')}</p></section>`;
 const inl = s => e(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a class="lk" href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
 function parseArticle(src, images) {
   const bl = src.replace(/\r/g,'').trim().split(/\n{2,}/); const out = { title:bl.shift().replace(/^# /,''), lead:bl.shift().replace(/^\*|\*$/g,''), secs:[], end:'', abs:'' };
@@ -202,8 +208,8 @@ for (const a of ARTS) {
   <details class="toc" open><summary>${L('In this article','这篇讲什么')}</summary><ol>${a.en.secs.map((x,i)=>`<li><a href="#s${i+1}">${L(x.h,a.zh.secs[i].h)}</a>${up && x.subs.length>2 ? both(...[x,a.zh.secs[i]].map(y=>y.subs.map(([id,h])=>`<a class="tsub" href="#${id}">${e(h)}</a>`).join(''))) : ''}</li>`).join('')}</ol></details>
   ${a.en.secs.map((x,i)=>{ const vs=a.videos[i+1]; return `<section class="as${vs?' has':''}" id="s${i+1}"><h2>${L(x.h,a.zh.secs[i].h)}</h2>${vs?`<aside aria-label="Videos"><div class="stick">${vs.map(slot).join('')}</div></aside>`:''}<div class="tx">${both(x.html,a.zh.secs[i].html)}</div></section>`; }).join('\n  ')}
   ${subs.length?`<section class="deeper"><h2>${L('Go deeper','想再深入一点')}</h2>${subs.map(x=>`<a href="${x.file}"><b>${t(x.title)}</b><span class="n">${t(x.card)}</span><span class="m">${L(`Written for practitioners, ${x.mins.en} min read`,`写给同行，约 ${x.mins.zh} 分钟`)}</span></a>`).join('')}</section>`:''}
-  <div class="end">${both(`<p>${a.en.end}</p>`,`<p>${a.zh.end}</p>`)}<p>${up?`<a class="lk" href="${up.file}">${L('Back to the main article','回到主文章')}</a>`:`<a class="lk" href="../index.html#journal">${L('More from the journal','回到知识分享')}</a>`}</p></div>
-</div>${THEATRE}</article>
+  <div class="end">${both(`<p>${a.en.end}</p>`,`<p>${a.zh.end}</p>`)}<p>${up?`<a class="lk" href="${up.file}">${L('Back to the main article','回到主文章')}</a><a class="lk" style="margin-left:26px" href="../index.html#journal-peers">${L('More for practitioners','更多同行交流')}</a>`:`<a class="lk" href="../index.html#journal">${L('More from the journal','回到知识分享')}</a>`}</p></div>
+${comments(up)}</div>${THEATRE}</article>
 <section class="sec"><div class="wrap"><h2>${L("More in women's health",'妇科里的其他内容')}</h2><div class="more">${a.related.map(tile).join('')}</div></div></section>
 ` + foot);
 }
@@ -282,13 +288,13 @@ h = h.replace('<span data-en>The Practitioner</span><span data-zh>关于医师</
 h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600');
 { // 知识分享：像博客一样按日期排，最新一篇放大；长文章点开是单独一页
   const rep = (re,b2) => { const n = h; h = h.replace(re, () => b2); if (h === n) throw new Error('知识分享的脚本没对上：'+re); };
-  const list = TOP.map(a => ({ slug:a.slug, date:a.date, category:a.category, url:`womens-health/${a.file}`, cover:a.cover.replace(/^\//,''), title_en:a.title.en, title_zh:a.title.zh, excerpt_en:a.lead.en, excerpt_zh:a.lead.zh, min_en:a.mins.en, min_zh:a.mins.zh }));
+  const list = ARTS.map(a => ({ peer:!!a.parent, slug:a.slug, date:a.date, category:a.category, url:`womens-health/${a.file}`, cover:a.cover.replace(/^\//,''), title_en:a.title.en, title_zh:a.title.zh, excerpt_en:a.lead.en, excerpt_zh:a.lead.zh, min_en:a.mins.en, min_zh:a.mins.zh }));
   rep(/let POSTS_CACHE = \[\];/, `let POSTS_CACHE = [];\nconst ARTICLES = ${JSON.stringify(list)};`);
   rep(/const list=Array\.isArray\(raw\)\?raw:\(raw\.posts\|\|\[\]\);/, 'const list=[...ARTICLES,...(Array.isArray(raw)?raw:(raw.posts||[]))];');
   rep(/const en=dt\.toLocaleDateString\([^;]*;\s*const zh=[^;]*;/, "const en=dt.toLocaleDateString('en-AU',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}); const zh=dt.getUTCFullYear()+'年'+(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日';");
   rep(/function renderCards\(\)\{[\s\S]*?\n\}\n/, `function renderCards(){
   const grid=document.getElementById('blogGrid');
-  const list=CURRENT_CAT==='all'?POSTS_CACHE:POSTS_CACHE.filter(p=>p.category===CURRENT_CAT);
+  const list=POSTS_CACHE.filter(p=>!!p.peer===PEER&&(CURRENT_CAT==='all'||p.category===CURRENT_CAT));
   if(!list.length){ grid.innerHTML=emptyMsg(); return; }
   const two=(en,zh)=>'<span data-en>'+en+'</span><span data-zh>'+zh+'</span>';
   grid.innerHTML=list.map((p,i)=>{
@@ -303,7 +309,25 @@ h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant
 `);
   rep(/if\(!POSTS_CACHE\.length\)\{ bar\.innerHTML=''; return; \}/, "if(used.size<2){ bar.innerHTML=''; return; }   // 只有一类文章时不显示分类按钮");
   h = h.replace('class="blog-grid" id="blogGrid"','class="entries" id="blogGrid"');
+  // 知识分享分两类：科普 / 同行交流。地址 #journal-peers 直接打开第二类
+  rep(/const used=new Set\(POSTS_CACHE\.map/, 'const used=new Set(POSTS_CACHE.filter(p=>!!p.peer===PEER).map');
+  rep(/let CURRENT_CAT = "all";/, `let CURRENT_CAT = "all";
+let PEER = location.hash==='#journal-peers';
+function setPeer(v,go){
+  PEER=v; CURRENT_CAT='all';
+  document.querySelectorAll('.jtabs button').forEach((b,i)=>{ const on=(i===1)===v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=(i===1)!==v; });
+  if(POSTS_CACHE.length){ renderCatFilter(); renderCards(); }
+  if(go) document.getElementById('journal').scrollIntoView();
 }
+addEventListener('hashchange',()=>{ if(location.hash==='#journal-peers') setPeer(true,true); else if(location.hash==='#journal') setPeer(false); });`);
+  rep(/<div class="cat-filter" id="catFilter"><\/div>/, `<div class="jtabs" role="group" aria-label="Journal sections"><button type="button" class="on" aria-pressed="true" onclick="setPeer(false)">${L('For everyone','科普')}</button><button type="button" aria-pressed="false" onclick="setPeer(true)">${L('For practitioners','同行交流')}</button></div>
+    <p class="jnote">${L('Plain explanations of common conditions, and how I treat them.','用平常的话讲常见的问题，还有我怎么治。')}</p>
+    <p class="jnote" hidden>${L("How I tell patterns apart, choose points and think about herbs. If you are here about your own health, please start with “For everyone”.",'讲我怎么辨证、选穴和考虑用药。如果你是来了解自己的情况，请先看「科普」。')}</p>
+    <div class="cat-filter" id="catFilter"></div>`);
+  rep(/\nloadPosts\(\);/, `\nif(PEER) addEventListener('load',()=>setPeer(true,true));\nloadPosts();`);
+}
+h = h.replaceAll("'Cormorant Garamond',serif","'Cormorant Garamond','Noto Serif SC',serif");   // 中文标题也用衬线字
 writeFileSync('index.html', h);
 // 给搜索引擎的网站地图，和找不到页面时的提示页
 const urls = ['', 'womens-health/', ...pages.map(p=>'womens-health/'+p.file), ...ARTS.map(a=>'womens-health/'+a.file)];

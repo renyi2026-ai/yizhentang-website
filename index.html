@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=dab716c9">
-<link rel="stylesheet" href="assets/pages.css?v=50efb35f">
+<link rel="stylesheet" href="assets/pages.css?v=a593f8e3">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <meta name="robots" content="noindex">
@@ -174,10 +174,13 @@
     <div class="journal-head">
       <div>
         <p class="sec-tag"><span data-en>Journal</span><span data-zh>知识分享</span></p>
-        <h2 class="h2" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(32px,4vw,46px);color:var(--ivory)"><span data-en>Notes &amp; Research</span><span data-zh>知识与研究</span></h2>
+        <h2 class="h2" style="font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:600;font-size:clamp(32px,4vw,46px);color:var(--ivory)"><span data-en>Notes &amp; Research</span><span data-zh>知识与研究</span></h2>
         <p class="sub" style="margin-top:14px"><span data-en>Reflections from practice and summaries of current research, updated as I go.</span><span data-zh>来自临床的思考与当前研究整理，持续更新。</span></p>
       </div>
     </div>
+    <div class="jtabs" role="group" aria-label="Journal sections"><button type="button" class="on" aria-pressed="true" onclick="setPeer(false)"><span data-en>For everyone</span><span data-zh>科普</span></button><button type="button" aria-pressed="false" onclick="setPeer(true)"><span data-en>For practitioners</span><span data-zh>同行交流</span></button></div>
+    <p class="jnote"><span data-en>Plain explanations of common conditions, and how I treat them.</span><span data-zh>用平常的话讲常见的问题，还有我怎么治。</span></p>
+    <p class="jnote" hidden><span data-en>How I tell patterns apart, choose points and think about herbs. If you are here about your own health, please start with “For everyone”.</span><span data-zh>讲我怎么辨证、选穴和考虑用药。如果你是来了解自己的情况，请先看「科普」。</span></p>
     <div class="cat-filter" id="catFilter"></div>
     <div class="entries" id="blogGrid">
       <p class="journal-empty"><span data-en>Loading…</span><span data-zh>加载中…</span></p>
@@ -241,7 +244,7 @@
 /* 文章来自 posts/ 文件夹，由写作后台(Decap CMS)生成。
    posts/index.json 是文章清单；每篇文章是一个 .json 文件。 */
 let POSTS_CACHE = [];
-const ARTICLES = [{"slug":"pcos","date":"2026-12-27","category":"womens","url":"womens-health/pcos.html","cover":"art/articles/pcos-cover.jpg","title_en":"PCOS, now called PMOS: how Chinese medicine treats it","title_zh":"多囊卵巢综合征（PCOS）：中医怎么治","excerpt_en":"How I look at this condition, what acupuncture and herbs are doing, how I plan a course of treatment, roughly how long it takes, and why it matters beyond having a baby.","excerpt_zh":"我怎么看这个病，针灸和中药在做什么，一个疗程怎么安排，大概要多久，还有为什么它不只是备孕的事。","min_en":17,"min_zh":13}];
+const ARTICLES = [{"peer":false,"slug":"pcos","date":"2026-12-27","category":"womens","url":"womens-health/pcos.html","cover":"art/articles/pcos-cover.jpg","title_en":"PCOS, now called PMOS: how Chinese medicine treats it","title_zh":"多囊卵巢综合征（PCOS）：中医怎么治","excerpt_en":"How I look at this condition, what acupuncture and herbs are doing, how I plan a course of treatment, roughly how long it takes, and why it matters beyond having a baby.","excerpt_zh":"我怎么看这个病，针灸和中药在做什么，一个疗程怎么安排，大概要多久，还有为什么它不只是备孕的事。","min_en":17,"min_zh":13},{"peer":true,"slug":"pcos-in-depth","date":"2026-12-27","category":"womens","url":"womens-health/pcos-in-depth.html","cover":"art/articles/pcos-in-depth-cover.jpg","title_en":"PCOS in more depth: patterns, points, herbs and research","title_zh":"多囊卵巢综合征（PCOS）深入篇：辨证、穴位、方药和研究","excerpt_en":"How I look at PCOS in the clinic: the questions I ask, how I tell the patterns apart, how I choose points, and how I think about herbs. Written for practitioners, and for anyone who wants to read further.","excerpt_zh":"我在诊室里怎么看多囊卵巢综合征：怎么问病史，怎么辨证，怎么选穴，用药怎么考虑。写给同行，也写给想多了解一些的人。","min_en":24,"min_zh":17}];
 
 function isZhLang(){return document.body.classList.contains('lang-zh')}
 function fmtDate(d){ if(!d) return ''; try{ const dt=new Date(d);
@@ -263,6 +266,15 @@ const CATEGORIES = {
   research:      {en:"Research Notes",        zh:"研究笔记"}
 };
 let CURRENT_CAT = "all";
+let PEER = location.hash==='#journal-peers';
+function setPeer(v,go){
+  PEER=v; CURRENT_CAT='all';
+  document.querySelectorAll('.jtabs button').forEach((b,i)=>{ const on=(i===1)===v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=(i===1)!==v; });
+  if(POSTS_CACHE.length){ renderCatFilter(); renderCards(); }
+  if(go) document.getElementById('journal').scrollIntoView();
+}
+addEventListener('hashchange',()=>{ if(location.hash==='#journal-peers') setPeer(true,true); else if(location.hash==='#journal') setPeer(false); });
 
 async function loadPosts(){
   const grid=document.getElementById('blogGrid');
@@ -283,7 +295,7 @@ async function loadPosts(){
 function renderCatFilter(){
   const bar=document.getElementById('catFilter');
   // 只显示实际有文章的分类
-  const used=new Set(POSTS_CACHE.map(p=>p.category).filter(Boolean));
+  const used=new Set(POSTS_CACHE.filter(p=>!!p.peer===PEER).map(p=>p.category).filter(Boolean));
   if(used.size<2){ bar.innerHTML=''; return; }   // 只有一类文章时不显示分类按钮
   let html=`<button class="cat-btn ${CURRENT_CAT==='all'?'on':''}" onclick="filterCat('all')"><span data-en>All</span><span data-zh>全部</span></button>`;
   Object.keys(CATEGORIES).forEach(key=>{
@@ -298,7 +310,7 @@ function filterCat(key){ CURRENT_CAT=key; renderCatFilter(); renderCards(); }
 
 function renderCards(){
   const grid=document.getElementById('blogGrid');
-  const list=CURRENT_CAT==='all'?POSTS_CACHE:POSTS_CACHE.filter(p=>p.category===CURRENT_CAT);
+  const list=POSTS_CACHE.filter(p=>!!p.peer===PEER&&(CURRENT_CAT==='all'||p.category===CURRENT_CAT));
   if(!list.length){ grid.innerHTML=emptyMsg(); return; }
   const two=(en,zh)=>'<span data-en>'+en+'</span><span data-zh>'+zh+'</span>';
   grid.innerHTML=list.map((p,i)=>{
@@ -403,6 +415,7 @@ function mdToHtml(md){
   return html;
 }
 
+if(PEER) addEventListener('load',()=>setPeer(true,true));
 loadPosts();
 </script>
 
