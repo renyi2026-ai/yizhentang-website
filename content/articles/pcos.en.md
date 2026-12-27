@@ -46,13 +46,15 @@ Two women with the same diagnosis can also be very different. One is slim, ovula
 
 ## Why ovulation stops
 
-In Chinese medicine there are two common reasons.
+In Chinese medicine, the root is usually in the kidney. When kidney yin is low, follicles don't have enough to grow on, so they stop halfway. Many women look blocked, when really the body doesn't have enough to push things along.
+
+On top of that, there are two common reasons.
 
 The first is damp and phlegm. Weight creeps up, there is a lot of starch in the diet and not much movement, and the body can't clear its fluids. We call this damp. When it stays and thickens, we call it phlegm. I don't mean the kind you cough up. I mean fluid that should be moving and has stopped. You may feel heavy, puffy or swollen. Damp sinks, so it settles in the lower abdomen and around the ovaries. Follicles can grow, but they can't be released.
 
 The second is stress. After years of long hours, shift work or holding things in, qi stops moving freely. We call this liver qi stagnation. Some women then develop damp and phlegm as well. Others don't, but not enough qi and blood reach the ovaries, so the follicles don't mature.
 
-You can have both, and the balance can change. So if I see you this year and again next year, I may come to a different view.
+You can have more than one of these, and the balance can change. So if I see you this year and again next year, I may come to a different view.
 
 ### The Dai channel
 
@@ -91,11 +93,11 @@ When your periods don't come for months, there is no cycle to follow, so I work 
 
 | Where you are | What I do |
 | --- | --- |
-| No periods at all | No phases. I work on getting the ovaries moving first. I look at your tongue and pulse, and ask whether you've noticed stretchy, clear mucus or any feeling low in the abdomen |
-| Periods have started but aren't regular | I still work on getting the ovaries moving. When stretchy mucus appears, I adjust to that sign |
+| No periods at all | I nourish kidney yin first, so follicles have something to grow on. I look at your tongue and pulse, and ask how much vaginal discharge you have |
+| Discharge is increasing, or periods have started but aren't regular | I keep nourishing, and add a gentle push. This is when I start clearing damp and phlegm. When stretchy mucus appears, I adjust to that sign |
 | Periods are regular | I go back to treating by the phases of the cycle |
 
-Many women stay in the first stage for several months. It can feel as if nothing is happening, so I tell you early on which changes I'm watching for.
+Many women stay in the first stage for several months. It can feel as if nothing is happening, so I tell you early on which changes I'm watching for. You can also notice your discharge at home, write it down and tell me when you come back. If it has a smell or you feel itchy, please see your GP first to rule out an infection.
 
 ### Should you chart your temperature?
 
@@ -113,9 +115,10 @@ Herbs for this condition usually work in groups. You don't need to remember the 
 
 | Group | What it does |
 | --- | --- |
+| Nourish yin and the kidney | Gives follicles something to grow on |
+| Warm the kidney | Pushes follicles forward |
 | Clear phlegm | Breaks up the damp and phlegm around the ovaries and along the Dai |
 | Move qi | Once qi moves, damp and phlegm can leave |
-| Warm the kidney | Helps follicles keep growing |
 | Move blood | Improves blood supply to the ovaries |
 | Soothe the liver | For women under a lot of stress |
 | Strengthen the spleen, drain damp | Reduces new damp and looks after digestion |
@@ -124,7 +127,7 @@ If herbs are part of your treatment, there are two things I tell you first.
 
 First, some of the herbs that clear damp and phlegm are quite strong. Damp that stays for years turns to heat, and heat injures yin. Clearing too hard at that point does more harm than good. So while you are taking these herbs, I ask you to come back every one to two weeks.
 
-Second, the herbs will keep changing. That is normal, and it doesn't mean the earlier ones didn't work. In one teaching case the formula was changed 31 times. The herbs follow where the body is: clear damp and phlegm while there is still a lot of it, start to support once there is less, and add warming herbs when follicles are growing.
+Second, the herbs will keep changing. That is normal, and it doesn't mean the earlier ones didn't work. In one teaching case the formula was changed 31 times. The herbs follow where the body is: nourish yin while it is low, clear damp and phlegm once discharge increases, and bring in more warming herbs when ovulation is close.
 
 ## What the acupuncture does
 
@@ -233,6 +236,8 @@ When you eat matters as well. I suggest a bigger breakfast, a moderate lunch and
 
 In the teaching cases, exercise is often the turning point. It usually comes after a few months of treatment, once there is enough energy for it. So if you don't have the strength to exercise yet, I won't push you. We work on your energy first.
 
+Sleep matters a lot to me too. In Chinese medicine, kidney yin builds up when the mind is settled. So I ask what time you go to bed and how well you sleep, and I encourage you to go to bed a little earlier and avoid late nights.
+
 Treatment gives you the energy to change your habits. Changing your habits helps the treatment last.
 
 ## Beyond having a baby
@@ -270,8 +275,9 @@ A first course is usually three months. During that time I check how things are 
 ## References
 
 1. Lyttleton J. *Treatment of Infertility with Chinese Medicine*. 2nd ed. Churchill Livingstone; 2013.
-2. Jakubowicz D, et al. [Effects of caloric intake timing on insulin resistance and hyperandrogenism in lean women with polycystic ovary syndrome](https://pubmed.ncbi.nlm.nih.gov/23688334/). *Clinical Science*. 2013.
-3. Berni TR, et al. [Women with Polycystic Ovary Syndrome have an increased risk of major cardiovascular events: a population study](https://orca.cardiff.ac.uk/id/eprint/141702). *Journal of Clinical Endocrinology and Metabolism*. 2021.
+2. Xia Guicheng. *Xia Guicheng Shiyong Zhongyi Fukexue* 夏桂成实用中医妇科学 (Practical Chinese Medicine Gynaecology), chapter 10. China Press of Traditional Chinese Medicine. In Chinese.
+3. Jakubowicz D, et al. [Effects of caloric intake timing on insulin resistance and hyperandrogenism in lean women with polycystic ovary syndrome](https://pubmed.ncbi.nlm.nih.gov/23688334/). *Clinical Science*. 2013.
+4. Berni TR, et al. [Women with Polycystic Ovary Syndrome have an increased risk of major cardiovascular events: a population study](https://orca.cardiff.ac.uk/id/eprint/141702). *Journal of Clinical Endocrinology and Metabolism*. 2021.
 
 ---
 

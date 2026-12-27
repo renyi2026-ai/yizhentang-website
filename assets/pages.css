@@ -537,3 +537,5 @@ main.pg .deeper h2{font-size:clamp(26px,2.9vw,34px)}body.lang-zh main.pg .deeper
   .entry{grid-template-columns:minmax(0,1fr) 92px;gap:6px 18px;padding:24px 0}.entry time{grid-column:1;grid-row:1;padding:0}.entry .tx{grid-column:1;grid-row:2}.entry .pic{grid-column:2;grid-row:1/3;margin-top:6px}.entry h3{font-size:23px}.entry .ch{font-size:30px}
   .entry.lead{grid-template-columns:minmax(0,1fr);padding-bottom:32px;gap:8px}.entry.lead .pic{grid-column:1;grid-row:1;margin:0 0 10px}.entry.lead time{grid-column:1;grid-row:2}.entry.lead .tx{grid-column:1;grid-row:3}
 }
+@media(max-width:340px){.by>*{white-space:normal}}
+@media(min-width:820px){.art td{min-width:118px}}

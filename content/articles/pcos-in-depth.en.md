@@ -4,9 +4,9 @@
 
 The main article explains what PCOS is and roughly how treatment goes. This one goes further into how I assess it and how I treat it.
 
-I start with the questions I ask when I take a history, then the three channels most closely tied to this condition. After that I put the four common patterns side by side. For each one I explain how I recognise it, which points I choose, how I think about the herbs, and how often I review.
+My view is that the root of this condition is a weak kidney, and damp and phlegm are what shows on the surface. Many women look blocked, when really the body doesn't have enough to push things along. So I first check whether there is enough yin, and then decide when to clear damp and phlegm.
 
-At the end we look at four cases and compare them, and I go through what the research can and can't tell us.
+I go through what I ask when I take a history, the three channels most closely tied to this condition, how I tell the four common patterns apart, how I use vaginal discharge as a guide when periods don't come, and how I choose points and think about herbs. At the end we look at four cases and compare them, and I explain what the research can and can't tell us.
 
 ## What I ask when I take a history
 
@@ -18,9 +18,11 @@ When I take a history, I ask these three questions:
 2. Were your periods irregular from the start, or did that come later?
 3. If it came later, what happened that year?
 
-If periods have never been regular, I think of the kidney first. That usually points to the constitution she was born with.
+If periods have never been regular, the kidney has probably been on the weak side from the start.
 
-If they used to be regular and then changed, I look more at the spleen and liver. Common triggers are illness, weight gain, a change in routine, a lot of stress, or coming off the pill.
+If they used to be regular and then changed, I look at the spleen and liver as well as the kidney. Common triggers are illness, weight gain, a change in routine, a lot of stress, or coming off the pill.
+
+I also look at age. For a teenager, the aim is to get periods coming regularly. For a woman who is trying to conceive, that is the first step, and after that the focus is ovulation.
 
 Then I look at two more things: whether her weight has changed, and how much of this is stress. With those answers I have a fair idea which of the four patterns below she is closest to.
 
@@ -28,9 +30,13 @@ There is one situation I separate out early. Periods can also stop because of to
 
 ## How I read the signs
 
-In Chinese medicine terms, PCOS usually starts with the kidney, together with a problem in the spleen or the liver.
+I see PCOS mainly as a condition of not having enough, and the root is in the kidney.
 
-When the spleen is weak, fluids don't move well and slowly build up as damp and phlegm. These women often gain weight. When liver qi is held for a long time, qi and blood stop moving freely. These women may stay slim. Both can happen in the same person.
+When kidney yin is low, follicles don't have enough to grow on, so they stop halfway. Over time yang runs low too. Fluids are no longer pushed along, and they slowly build up as damp and phlegm. So many women look blocked, when really the body can't push.
+
+Weight gain, extra hair and lots of small follicles are the parts we can see. They are the damp and phlegm. Here I agree with Xia Guicheng, a well-known Chinese gynaecologist: damp and phlegm are on the surface, and the weak kidney is the root. A [review](https://core.ac.uk/download/41459625.pdf) of 63 Chinese medicine papers on this condition came to the same conclusion, with phlegm-damp and blood stasis as the secondary part.
+
+The spleen and liver play a part too. When the spleen is weak, fluids move even less and weight goes up easily. When liver qi is held for a long time, qi and blood stop moving freely, and these women may stay slim. Both can happen in the same person.
 
 Either way, the Chong and Ren channels end up affected. Follicles don't mature, or they mature and aren't released.
 
@@ -38,14 +44,16 @@ Here are some common signs, and what each one makes me think of:
 
 | Sign | What I consider |
 | --- | --- |
+| Irregular since the first period, or a family history | Weak kidney, from the constitution she was born with |
+| Follicles that don't grow | Not enough kidney yin |
+| Very little vaginal discharge all the time | Not enough kidney yin |
 | Periods far apart, or none | The Chong and Ren are not working as they should |
 | Swollen ovaries with many small follicles | Damp and phlegm |
 | Weight mostly around the waist | Damp and phlegm, with the Dai affected as well |
 | Ovulation comes back after a little weight loss | The damp has started to move, so the Chong and Ren have opened |
-| Follicles that don't grow | Not enough kidney essence |
-| Irregular since the first period, or a family history | Not enough kidney essence |
-| Acne | Damp-heat |
-| Started after long stress, or after stopping the pill | Stuck qi, sometimes with blood stasis |
+| Acne, constipation and yellowish discharge | Damp-heat in the liver channel |
+| Started after long stress, or after stopping the pill | Stuck qi |
+| Purplish period blood with clots | Blood stasis |
 
 ## The three channels involved
 
@@ -71,65 +79,83 @@ At the first visit I put the history, tongue and pulse together and see which of
 
 |  | Almost no periods | Periods still come, but irregular |
 | --- | --- | --- |
-| Weight has gone up | Pattern 1: a lot of damp and phlegm, heavily blocked → clear phlegm and damp first, with stronger herbs | Pattern 2: run down, a few periods a year → mainly support the kidney, clear phlegm alongside |
-| Weight has stayed normal | Pattern 3: liver qi is stuck and nothing is moving → stronger herbs for a short time, then something gentler | Pattern 4: clearly under stress, periods never on time → move liver qi and support the kidney |
+| Weight has gone up | Pattern 1: damp and phlegm are obvious, with a weak kidney underneath → check yin first, then clear damp and phlegm | Pattern 2: the kidney is clearly weak, a few periods a year → mainly support the kidney, clear phlegm alongside |
+| Weight has stayed normal | Pattern 3: liver qi is stuck and periods don't come at all → check yin first, then stronger herbs for a short time | Pattern 4: clearly under stress, periods never on time → move liver qi and support the kidney |
 
 In more detail, this is how I recognise each one:
 
 | Pattern | How I recognise it | Where I focus the needles | How long herbs are used |
 | --- | --- | --- | --- |
-| Pattern 1 | Clear weight gain, almost no periods | Dai, spleen, San Jiao | Several months, with a review every one to two weeks at first |
+| Pattern 1 | Clear weight gain, almost no periods | Kidney first, then Dai, spleen, San Jiao | Several months, with a review every one to two weeks at first |
 | Pattern 2 | Run down, a few periods a year, often irregular since the first one | Kidney, Chong and Ren | Gentle, so it can go on for longer |
-| Pattern 3 | Slim, but no periods at all | Liver, Dai, PC5 | A short time, then something gentler |
+| Pattern 3 | Slim, but no periods at all | Liver, Dai, PC5 | Strong herbs for a short time only, then something gentler |
 | Pattern 4 | Periods come but not on time, with clear stress | Liver, spleen, and calming the mind | Can go on for longer |
 
 These patterns are not fixed. After a while someone may move from one to another, and the treatment changes with her.
 
-Slim women can have damp and phlegm too. The ovaries look just as swollen, and there may be fat around the organs that doesn't show from outside. So even when weight is normal, I still consider whether phlegm needs clearing.
+Slim women can have damp and phlegm too. The ovaries look just as swollen, and there may be fat around the organs that doesn't show from outside.
 
-### The tongue changes how strong the herbs can be
+### In every pattern, I check yin first
 
-Damp and phlegm that stay for years turn to heat, and heat injures yin.
+Herbs that clear damp and phlegm are mostly drying, so they can easily injure yin. If there isn't enough yin to begin with, clearing damp hard from the start leaves follicles with even less to grow on.
 
-Take a woman close to forty who is overweight and has had irregular periods since her teens. We might expect a swollen, pale tongue. Then I look, and the centre is red and dry. Yin has already been injured, so the herbs that clear damp can't be too strong.
+So I look at two things first:
+
+- Vaginal discharge. If there is very little or none all the time, yin is probably low
+- The tongue. If it is red and dry, yin has already been injured
+
+Take a woman close to forty who is overweight and has had irregular periods since her teens. We might expect a swollen, pale tongue. Then I look, and the centre is red and dry. Yin needs nourishing first, and the herbs that clear damp can't be too strong.
 
 This is why two women who look alike may need very different strengths. When the herbs are strong, I like to see her again within one to two weeks to check that yin isn't being injured.
 
+### When damp-heat is obvious
+
+Some women have a lot of acne, constipation, dark urine, and heavy, yellowish discharge. Their ribs and breasts feel swollen before a period. The tongue is red with a thick yellow coating. This is damp-heat in the liver channel. Periods may not come for a long time, or may come and drag on for days.
+
+It can appear together with any of the four patterns. I clear the damp-heat and move liver qi first. Once the heat settles, I go back to the original plan.
+
+If discharge has a smell, or there is itching, I ask her to see her GP first to rule out an infection.
+
 ## What I follow when there is no cycle
 
-In most fertility care I treat the cycle in four phases. With PCOS there is often no cycle, so I can't go by the day. I go by what the body has been showing lately.
+In most fertility care I treat the cycle in four phases. When periods don't come at all, I can't go by the day.
 
-I watch for these three signs:
+Her body has usually stayed in the stage just after a period, when follicles haven't grown yet. So I look at vaginal discharge. How much there is tells me how far yin has built up:
 
-1. Stretchy, clear mucus, which means ovulation may be close
-2. A mild ache low on one side, which means the ovary may be active
-3. Sore breasts before a period, which suggests she may have ovulated this time
+| Discharge | What it tells me | What I do |
+| --- | --- | --- |
+| Very little, or none | Not enough yin yet | Nourish yin first and help the body settle. Only a little to clear phlegm |
+| Starting to appear | Yin is slowly building | Keep nourishing yin, and add a little to warm yang, move liver qi and move blood, as a gentle push. This is when I start clearing damp and phlegm |
+| More of it, slightly sticky, or a little stretchy | Ovulation may be close | Support yin and yang equally, to help her reach ovulation |
+
+After the third step, one of two things happens. She ovulates, or she slips back to an earlier step. So I watch this step closely.
+
+I ask her to notice her discharge at home, write it down and tell me when she comes back. I also ask about two other signs:
+
+1. A mild ache low on one side, which means the ovary may be active
+2. Sore breasts before a period, which suggests she may have ovulated this time
 
 I would normally treat sore breasts before a period as stuck liver qi. In someone who hasn't ovulated for months, it is a good sign.
 
-Treatment goes in roughly three steps:
-
-| Step | What her periods are doing | What I do |
-| --- | --- | --- |
-| Step 1 | None, or one every few months | No phases. One approach through the whole month, to get the ovary moving |
-| Step 2 | Some signs of ovulation, but no telling when | Adjust to the signs. If she seems to have ovulated, turn to supporting kidney yang. If not, keep clearing phlegm and damp |
-| Step 3 | Roughly predictable, even if it is every five or six weeks | Go back to treating the cycle in four phases |
-
 If she is trying to conceive, I tell her early on that when she sees stretchy, clear mucus, that is the day to have sex, with no need to wait. The next chance may be seven or eight weeks away.
+
+Once her periods are roughly predictable, even if they come every five or six weeks, I go back to treating the cycle in four phases. There is a lot to say about that, so I will write about it separately.
 
 ## How I choose acupuncture points
 
-I decide what this treatment is for, then choose the points. Each table below is a range to choose from. I only use some of them in any one visit.
+I decide what this treatment is for, then choose the points. If yin is still low, I use more kidney points first and fewer points that clear damp.
+
+Each table below is a range to choose from. I only use some of them in any one visit.
 
 ### Pattern 1: weight gain, almost no periods
 
 | Aim | Points |
 | --- | --- |
+| Support the kidney | KI3, SP6, CV6, BL23 |
 | Open the Dai | GB26, GB27 or GB28, GB41 with TE5 |
 | Strengthen the spleen, clear damp | SP3, SP5, SP9, SP15, ST40, BL20 |
 | Help fluids leave the body | TE6, TE9, BL28 |
 | Regulate the Chong | KI13, SP4, CV3 |
-| Support the kidney | KI3, SP6, CV6, BL23 |
 | Move qi and blood around the ovary | EX-CA1, KI14, ST28 |
 | Clear heat | LI11 |
 
@@ -164,7 +190,16 @@ I decide what this treatment is for, then choose the points. Each table below is
 
 ### What differs between the four
 
-The biggest difference is the Dai. In Patterns 1 and 3 I use more points on it, because that is where the block is clearest. Pattern 2 is mainly about support, so I keep just one Dai point and use more on the Chong and Ren. In Pattern 4 I leave the Dai out, because the problem is mostly in the liver and in stress, not at the waist.
+The biggest difference is the Dai. In Patterns 1 and 3 I use more points on it, because the block around the waist is clearest there. Pattern 2 is mainly about support, so I keep just one Dai point and use more on the Chong and Ren. In Pattern 4 I leave the Dai out, because the problem is mostly in the liver and in stress, not at the waist.
+
+### When ovulation is close
+
+When discharge increases and starts to stretch, I use a group of points to help ovulation: CV4, CV3, EX-CA1 and SP6. Then I add to it:
+
+- If she carries extra weight, ST40 and BL20
+- If her lower back aches, BL23 and CV6
+
+I only use this group when ovulation is close. I don't repeat it over and over, because that can use up yin. Afterwards I watch for seven to ten days. If she is charting her temperature, I look at whether it has gone up.
 
 ### Electroacupuncture
 
@@ -190,25 +225,52 @@ A formula for PCOS usually has twelve to eighteen herbs, working in groups. Thes
 
 | Purpose | Common herbs | Why they are used |
 | --- | --- | --- |
+| Nourish yin and the kidney | Shu Di 熟地, Shan Yao 山药, Shan Zhu Yu 山茱萸, Bai Shao 白芍 | To give follicles something to grow on |
+| Warm the kidney | Bu Gu Zhi 补骨脂, Yin Yang Huo 淫羊藿, Tu Si Zi 菟丝子, Xu Duan 续断 | To push follicles forward |
 | Clear phlegm | Cang Zhu 苍术, Dan Nan Xing 胆南星, Zao Jiao Ci 皂角刺, Zhe Bei Mu 浙贝母 | To break up what has collected around the ovary and along the Dai |
 | Move qi | Da Fu Pi 大腹皮, Chen Pi 陈皮, Xiang Fu 香附, Hou Po 厚朴 | Once qi moves, damp and phlegm can leave |
-| Warm the kidney | Bu Gu Zhi 补骨脂, Yin Yang Huo 淫羊藿, Tu Si Zi 菟丝子, Xu Duan 续断 | To help follicles keep growing |
 | Move blood | Ji Xue Teng 鸡血藤, Hong Hua 红花, Chuan Niu Xi 川牛膝 | To improve blood supply to the ovary |
 | Soothe the liver | Chai Hu 柴胡, Bai Shao 白芍 | For women under a lot of stress |
 | Strengthen the spleen, drain damp | Bai Zhu 白术, Fu Ling 茯苓, Ze Xie 泽泻, Dang Shen 党参 | To stop new damp forming and look after digestion |
 
-Which group comes first, and how strong it should be, depends on the pattern.
+To decide which group comes first and how strong it should be, I check yin first, and then look at the pattern.
+
+### Nourish yin first, then clear phlegm
+
+When periods don't come at all, I let vaginal discharge guide how I think about the herbs:
+
+| Discharge | Usual base formula | How it is adjusted |
+| --- | --- | --- |
+| Very little, or none | Liu Wei Di Huang Tang with Si Wu Tang | Chuan Xiong 川芎 is taken out, and sometimes Dang Gui 当归 as well, because they move too much and can use up yin |
+| Starting to appear | Zi Shen Sheng Gan Yin | Xu Duan 续断 and Tu Si Zi 菟丝子 to warm yang, with a little Yu Jin 郁金, Chi Shao 赤芍 and Hong Hua 红花 as a gentle push, then herbs to clear damp and phlegm |
+| More of it, slightly sticky, or a little stretchy | Bu Tian Wu Zi Zhong Yu Dan | Herbs that warm yang are raised to about the same level as those that nourish yin |
+
+While there is still very little discharge, I pay attention to three things:
+
+1. Settle the mind first. If she sleeps badly or feels agitated, yin can't build up. Common herbs are Lian Zi Xin 莲子心 and Suan Zao Ren 酸枣仁
+2. Help the body hold on to what it has. Common herbs are calcined Mu Li 牡蛎, Qian Shi 芡实, Wu Wei Zi 五味子 and Jin Ying Zi 金樱子
+3. Go easy on herbs that disperse outwards or drain downwards. Chai Hu 柴胡, Ze Xie 泽泻 and Che Qian Zi 车前子 all need care at this point
+
+If damp and phlegm are also obvious at this stage, I would only consider a little Yu Jin 郁金, Chen Pi 陈皮 and Fu Ling 茯苓.
+
+Herbs that nourish yin can be hard on digestion. If there is bloating or loose stools, herbs to strengthen the spleen are added, along the lines of Shen Ling Bai Zhu San or Xiang Sha Liu Jun Zi Tang.
+
+### During the period
+
+The days of the period are a good time to clear damp and phlegm. The body is already letting go, so I work with it. The aim is for the period to flow well and finish cleanly, while fluids and phlegm are cleared too. Common herbs are Fu Ling 茯苓, Yi Yi Ren 薏苡仁 and Ze Lan 泽兰. If she is restless or sleeping badly, Bai Zi Ren 柏子仁 and He Huan Pi 合欢皮 are added.
 
 ### Pattern 1: weight gain, almost no periods
 
-I think first of clearing phlegm and damp. The usual base is Cang Fu Dao Tan Tang with Bu Shen Hua Tan Tang. The herbs in it can be read like this:
+If there is very little discharge, or the tongue is red and dry, I nourish yin first, as above. Once discharge increases and the tongue coating is still thick and greasy, I think about clearing damp and phlegm.
+
+The usual base for that is Cang Fu Dao Tan Tang with Bu Shen Hua Tan Tang. The herbs in it can be read like this:
 
 | Aim | Herbs |
 | --- | --- |
+| Support the kidney | Shu Di 熟地, Shan Yao 山药, Yin Yang Huo 淫羊藿, Bu Gu Zhi 补骨脂 |
 | Strengthen the spleen | Cang Zhu 苍术, Fu Ling 茯苓, Sha Ren 砂仁 |
 | Move qi | Chen Pi 陈皮, Fo Shou 佛手 |
 | Clear phlegm | Dan Nan Xing 胆南星, Zhe Bei Mu 浙贝母, Zao Jiao Ci 皂角刺, Fa Ban Xia 法半夏 |
-| Support the kidney | Shu Di 熟地, Shan Yao 山药, Yin Yang Huo 淫羊藿, Bu Gu Zhi 补骨脂 |
 | Move blood | Ji Xue Teng 鸡血藤 |
 | Keep heat from building | A little Zhi Zi 栀子 |
 
@@ -216,7 +278,7 @@ It is then adjusted to the person:
 
 - If there is clear heat, more Zhi Zi is used
 - If the skin is inflamed and she is otherwise strong, Pu Gong Ying 蒲公英 and Zi Hua Di Ding 紫花地丁 are added
-- If yin is already injured, it is used for a shorter time, or alternated with a formula that nourishes yin
+- If the tongue turns red and dry, it is stopped, and treatment goes back to nourishing yin
 - If there are signs of ovulation but still a lot of damp, it is alternated with the formula for Pattern 2
 
 These herbs are fairly strong, so reviews are every one to two weeks at first, then monthly once things settle. The hardest part is clearing damp without injuring yin.
@@ -225,15 +287,15 @@ These herbs are fairly strong, so reviews are every one to two weeks at first, t
 
 Here the main aim is to support the kidney. The base is Gui Shao Di Huang Tang: Shu Di 熟地, Shan Zhu Yu 山茱萸, Shan Yao 山药, Dang Gui 当归, Bai Shao 白芍, Fu Ling 茯苓, Ze Xie 泽泻 and Mu Dan Pi 牡丹皮.
 
-Tu Si Zi 菟丝子 and Du Zhong 杜仲 are added for the kidney, Sha Ren 砂仁 to look after digestion, and a little Zhe Bei Mu 浙贝母 and Zao Jiao Ci 皂角刺 for phlegm. Fu Ling and Ze Xie are used a little more than usual, so fluids keep moving while the kidney is supported.
+Tu Si Zi 菟丝子 and Du Zhong 杜仲 are added for the kidney, and Sha Ren 砂仁 to look after digestion. While there is still very little discharge, less Ze Xie is used. Once discharge increases, a little Zhe Bei Mu 浙贝母 and Zao Jiao Ci 皂角刺 are added for phlegm, so that damp can slowly leave.
 
 This formula is gentle and can be used for longer. Once stretchy mucus appears, a few more warming herbs can be added. When periods become roughly predictable, treatment goes back to the four phases.
 
 ### Pattern 3: normal weight, no periods at all
 
-These women are slim, but the block is severe, so the herbs actually need to be stronger. Herbs that clear heat, open the bowels, move the urine and disperse are used together, with a few to protect the spleen and blood.
+These women are slim, but the block is severe. I still check yin first, and nourish it if it is low.
 
-This only suits short-term use. After that it changes to something gentler. If periods still don't come, it can be repeated.
+If yin is enough and periods still don't come, that is when stronger herbs are considered. Herbs that clear heat, open the bowels, move the urine and disperse are used together, with a few to protect the spleen and blood. This only suits short-term use. After that it changes to something gentler. If periods still don't come, it can be repeated.
 
 I haven't named the formula here, because one of the herbs traditionally used in it is restricted in Australia.
 
@@ -243,13 +305,33 @@ I think first of moving liver qi, and support the kidney at the same time. The b
 
 | Aim | Herbs |
 | --- | --- |
+| Support the kidney | Shu Di 熟地, Shan Zhu Yu 山茱萸, Tu Si Zi 菟丝子, Yin Yang Huo 淫羊藿 |
 | Nourish and move blood | Dang Gui 当归, Bai Shao 白芍, Chuan Xiong 川芎, Chuan Niu Xi 川牛膝 |
 | Move liver qi, mostly low in the abdomen | Chai Hu 柴胡, Xiang Fu 香附, Li Zhi He 荔枝核, Xia Ku Cao 夏枯草 |
 | Ease the mood | He Huan Pi 合欢皮 |
-| Support the kidney | Shu Di 熟地, Shan Zhu Yu 山茱萸, Tu Si Zi 菟丝子, Yin Yang Huo 淫羊藿 |
 | Nourish liver yin, so moving qi doesn't go too far | Gou Qi Zi 枸杞子, with Bai Shao 白芍 |
 
+When there is very little discharge, herbs that disperse or move strongly, such as Chai Hu and Chuan Xiong, are used less. If period blood is purplish with clots and her abdomen hurts during the period, there is blood stasis as well, and Tao Ren 桃仁, Hong Hua 红花 and Chi Shao 赤芍 are added.
+
 It can be used for longer. Once periods are regular, it is kept for the days after ovulation, and the rest of the month follows the four phases.
+
+### When damp-heat is obvious
+
+The usual base is Dan Zhi Xiao Yao San, with herbs that clear damp-heat from the liver channel, such as Long Dan Cao 龙胆草, Huang Qin 黄芩 and Che Qian Cao 车前草. These herbs are bitter and cold, so they are reduced once the heat settles.
+
+### Patent medicines
+
+Patent medicines can't be adjusted for each person. So I check whether one suits her constitution first, then decide whether to use it:
+
+| Constitution | What I consider |
+| --- | --- |
+| Low yin | Er Zhi Wan with Liu Wei Di Huang Wan |
+| Low yin with empty heat | Zhi Bai Di Huang Wan |
+| Damp sinking down, with a lot of discharge | Si Miao Wan |
+| Heart and spleen both weak, tired easily, poor sleep | Gui Pi Wan |
+| Low qi and blood | Ren Shen Yang Rong Wan |
+
+Please don't buy these for yourself from this table. Products with the same name can have different ingredients from one maker to another, and it may not suit you.
 
 ### If she becomes pregnant
 
@@ -308,8 +390,10 @@ If your weight went up after your periods changed, the best-supported step is st
 ## References
 
 1. Lyttleton J. *Treatment of Infertility with Chinese Medicine*. 2nd ed. Churchill Livingstone; 2013.
-2. Wu T, et al. [Improvement of endocrine and metabolic conditions in patients with polycystic ovary syndrome through acupuncture and its combined therapies: a systematic review and meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC11915742/). 2025.
-3. Liu YX, et al. [Experimental analysis of acupuncture's effects on hyperandrogenemia and related symptoms in PCOS patients](https://pmc.ncbi.nlm.nih.gov/articles/PMC12328377). *Frontiers in Medicine*. 2025.
+2. Xia Guicheng. *Xia Guicheng Shiyong Zhongyi Fukexue* 夏桂成实用中医妇科学 (Practical Chinese Medicine Gynaecology), chapter 10. China Press of Traditional Chinese Medicine. In Chinese.
+3. Zhu HM, Li JY, Hong YZ. [A review of pattern differentiation and herb use for PCOS in the Chinese medicine literature](https://core.ac.uk/download/41459625.pdf). 2015. In Chinese.
+4. Wu T, et al. [Improvement of endocrine and metabolic conditions in patients with polycystic ovary syndrome through acupuncture and its combined therapies: a systematic review and meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC11915742/). 2025.
+5. Liu YX, et al. [Experimental analysis of acupuncture's effects on hyperandrogenemia and related symptoms in PCOS patients](https://pmc.ncbi.nlm.nih.gov/articles/PMC12328377). *Frontiers in Medicine*. 2025.
 
 ---
 
