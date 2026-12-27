@@ -306,7 +306,7 @@ h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant
     return '<article class="entry'+(i?'':' lead')+'">'
       +'<time datetime="'+p.date+'">'+two(d.en,d.zh)+'</time>'
       +'<span class="pic">'+(p.cover?'<img src="'+p.cover+'" alt="">':'<span class="ch">'+(p.char||'針')+'</span>')+'</span>'
-      +'<span class="tx"><span class="who'+(p.peer?' pro':'')+'">'+(p.peer?two('For practitioners','同行交流 · 适合专业人士'):two('For everyone','科普 · 适合大众'))+'</span>'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
+      +'<span class="tx"><span class="aud'+(p.peer?' pro':'')+'">'+(p.peer?two('For practitioners','同行交流 · 适合专业人士'):two('For everyone','科普 · 适合大众'))+'</span>'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
       +'<h3><a '+go+'>'+two(esc(p.title_en),esc(p.title_zh).replace(/^(.*：)(.*)$/,"<span class=ib>$1</span><span class=ib>$2</span>"))+'</a></h3><span class="ex">'+two(esc(p.excerpt_en||''),esc(p.excerpt_zh||''))+'</span>'
       +((p.tags||[]).some(k=>TAGS[k])?'<span class="tags">'+p.tags.filter(k=>TAGS[k]).map(k=>'<a href="#tag-'+k+'"'+(k===TAG?' class="on" aria-current="true"':'')+' onclick="setTag(\\''+k+'\\',true);return false">'+two(TAGS[k].en,TAGS[k].zh)+'</a>').join('')+'</span>':'')+'</span></article>';
   }).join('');
