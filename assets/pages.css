@@ -435,3 +435,23 @@ section[id]{scroll-margin-top:75px}@media(max-width:860px){section[id]{scroll-ma
 @media(min-width:521px){.brand .cn{position:relative;top:3px}}
 @media(min-width:1101px) and (max-width:1180px){.brand .en{font-size:15.6px;gap:.55em}}
 @media(min-width:1340px){.brand .en{font-size:17.8px}.brand .cn{font-size:25px}body.lang-en .menu{font-size:16px;gap:17px}}
+
+/* 顶栏往下滑以后：变成同一个颜色的浅色，不用米白，免得和页面底色分不开。
+   以后每个大类有自己的颜色时，只要在 body.xx 里写四个值：--bar 深色，--bar-lo 浅色，--bar-lo-tx 字，--bar-lo-ln 底边线 */
+:root{--bar-lo:#c9cec1;--bar-lo-tx:#363d37;--bar-lo-ln:rgba(61,68,62,.16)}
+body.wh{--bar-lo:#dfccc4;--bar-lo-tx:#45352e;--bar-lo-ln:rgba(90,70,62,.16)}
+header.low{background:var(--bar-lo);border-bottom-color:var(--bar-lo-ln);backdrop-filter:none;-webkit-backdrop-filter:none}
+header.low .brand .cn,header.low .brand .en{color:var(--bar-lo-tx)}
+header.low .hamburger span{background:var(--bar-lo-tx)}
+header.low a:focus-visible,header.low button:focus-visible{outline-color:var(--bar-lo-tx)}
+body.wh header.low .brand::before{background-image:url(mark-rose.svg)}
+@media(min-width:1101px){
+header.low .menu>a:not(.book-btn),header.low .menu>.dd>a{color:var(--bar-lo-tx)}
+header.low .menu>a::after,header.low .menu>.dd>a::after{background:var(--bar-lo-tx)}
+header.low .lang-toggle{border-color:color-mix(in srgb,var(--bar-lo-tx) 34%,transparent)}
+header.low .lang-toggle button{color:var(--bar-lo-tx)}
+header.low .lang-toggle button.on{background:var(--bar);color:var(--bar-tx)}
+header.low .menu .book-btn{background:var(--bar);border-color:var(--bar);color:var(--bar-tx)}
+header.low .menu .book-btn:hover{background:var(--bar-lo-tx);border-color:var(--bar-lo-tx)}
+}
+@media(max-width:1100px){body.wh .lang-toggle button.on{background:var(--bar)}}
