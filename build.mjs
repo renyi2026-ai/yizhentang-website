@@ -1,5 +1,6 @@
 // 用 content/ 里的内容生成妇科内页。运行：node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { pages, phases, hub } from './content/pages.mjs';
 const { videos, collections } = JSON.parse(readFileSync('content/videos.json','utf8'));
 for (const c of Object.values(collections)) for (const q of c.parts) q.v = q.v.filter(i => videos.find(v => v.id===(i.id||i))?.ready !== false);
@@ -64,7 +65,7 @@ ${share(p.title,p.desc,'womens-health/'+(p===hub?'':p.file))}
 <a class="skip" href="#main">${L('Skip to content','跳到正文')}</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="../index.html"><span class="cn">意針堂</span><span class="en"><span>Yi’s Healing Path</span><small>Acupuncture &amp; Chinese Medicine</small></span></a>
+    <a class="brand" href="../index.html"><span class="cn">意針堂</span><span class="en"><span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small></span></a>
     <nav class="menu" aria-label="Main">
       ${menuItems('../index.html','',true)}
       <div class="lang-toggle"><button id="btn-zh" onclick="setLang('zh')">中</button><button id="btn-en" class="on" onclick="setLang('en')">EN</button></div>
@@ -86,7 +87,7 @@ const foot = `
 <footer class="after-meadow">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><div class="cn">意針堂</div><div class="en"><span>Yi’s Healing Path</span><small>Acupuncture &amp; Chinese Medicine</small></div>
+      <div class="foot-brand"><div class="cn">意針堂</div><div class="en"><span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small></div>
         <p>${L('General information only. It does not replace advice from your own health practitioner.','网站内容仅供一般了解，不能代替你自己的医生或治疗师的建议。')}</p></div>
       <div class="foot-col"><h5>${L("Women's health",'妇科')}</h5>${ORDER.map(f=>`<a href="${f}">${t(P[f].nav)}</a>`).join('')}</div>
       ${exploreCol('../index.html')}
@@ -200,8 +201,8 @@ h = h.replace(/function setLang\(lang\)\{[\s\S]*?\n\}\n/, '').replace(/document\
 sub(`<script>\n`, `<script src="assets/site.js"></script>\n<script>\n`);
 h = h.replace(/(<div class="portrait">\s*<img src=")data:image\/jpeg;base64,[^"]+/, '$1assets/yi-ren.jpg');
 h = h.replace(/(<h1[\s\S]*?)<span class="amp-bg">&amp;<\/span>/, '$1').replace(/(<h1[\s\S]{0,400}?)Acupuncture(?=\s*(<br>|<\/?span|$|\s))/, '$1Acupuncture &amp;');
-h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1<span>Yi’s Healing Path</span><small>Acupuncture &amp; Chinese Medicine</small>');
-h = h.replace(/<title>[^<]*/, '<title>意針堂 Yi’s Healing Path | Acupuncture &amp; Chinese Medicine, Brisbane').replace('<div class="en">Attuned Acupuncture &amp; Chinese Medicine</div>','<div class="en"><span>Yi’s Healing Path</span><small>Acupuncture &amp; Chinese Medicine</small></div>').replaceAll('Attuned Acupuncture &amp; Chinese Medicine','Yi’s Healing Path');
+h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1<span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small>');
+h = h.replace(/<title>[^<]*/, '<title>意針堂 Yi’s Healing Path | Acupuncture &amp; Chinese Medicine, Brisbane').replace('<div class="en">Attuned Acupuncture &amp; Chinese Medicine</div>','<div class="en"><span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small></div>').replaceAll('Attuned Acupuncture &amp; Chinese Medicine','Yi’s Healing Path');
 const ht = (h.match(/<title>([^<]*)/)||[])[1]?.replace(/&amp;/g,'&') || '意針堂 Yi’s Healing Path';
 h = h.replace(/\s*<link rel="icon"[^>]*>/g,'').replace('</head>', () => `<link rel="icon" href="assets/favicon.svg">\n<link rel="apple-touch-icon" href="assets/touch-icon.png">\n${share(ht,'Chinese medicine and acupuncture in Brisbane, with a focus on women\'s health.','')}\n</head>`);
 { // 妇科放到“特别关注领域”第一条
@@ -228,3 +229,9 @@ writeFileSync('404.html', `<!DOCTYPE html>
 <body class="lang-en"><main id="main" class="pg"><section class="sec"><div class="wrap"><h1>${L("This path doesn't lead anywhere",'这条路走不通')}</h1><p class="sub">${L('The page may have moved. The home page is a good place to start again.','页面可能搬走了，回首页重新找找看。')}</p><div class="btns"><a class="pbtn" href="/">${L('Back to home','回首页')}</a></div></div></section></main><script src="/assets/site.js"></script></body></html>
 `);
 console.log('ok', pages.length + 2, 'pages');
+// 样式和脚本有改动时换一个编号，浏览器就不会继续用旧的
+{
+  const ver = Object.fromEntries(['site.css','pages.css','site.js'].map(f => [f, createHash('md5').update(readFileSync('assets/'+f)).digest('hex').slice(0,8)]));
+  for (const f of ['index.html','404.html','womens-health/index.html', ...pages.map(p=>'womens-health/'+p.file)])
+    writeFileSync(f, readFileSync(f,'utf8').replace(/(assets\/)(site\.css|pages\.css|site\.js)(\?v=\w+)?"/g, (m,a,n) => `${a}${n}?v=${ver[n]}"`));
+}
