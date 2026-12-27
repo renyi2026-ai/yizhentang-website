@@ -29,14 +29,14 @@ export const pages = [
       { t: b("Your cycle", "你的周期"), p: b("When your period comes, how many days it stays, and whether that holds from month to month.", "月经什么时候来，来几天，每个月是不是差不多。") },
       { t: b("Your fertile signs", "快排卵的信号"), p: b("Stretchy, egg-white discharge usually means ovulation is close. If you hardly ever see it, tell me.", "分泌物像蛋清、能拉丝，通常说明快排卵了。如果很少见到，告诉我。") },
       { t: b("Your temperature chart", "体温表"), p: b("I'll often ask you to take your temperature every morning and bring me the chart. I look at two or three months together.", "我常会请你每天早上量体温，来的时候把表带给我。我会把两三个月放在一起看。") },
-      { t: b("Tests so far, for both of you", "两个人都查过什么"), p: b("“Normal” depends on what was checked. I'll ask about the tubes, hormones and a semen analysis, and what's worth raising with your GP.", "“都正常”，要看查的是哪些。我会问输卵管、激素和精液检查，再说说哪些值得跟 GP 提。") },
+      { t: b("Tests so far, for both of you", "两个人都查过什么"), p: b("“Normal” depends on what was checked. I'll ask about the tubes, hormones and a semen analysis, and what's worth raising with your GP.", "“都正常”，要看查的是哪些。我会问输卵管、激素和精液检查，再说说哪些值得跟家庭医生提。") },
       { t: b("Sleep, and the last few weeks", "睡眠，和最近这几个星期"), p: b("Chinese medicine links the heart and the womb. So I ask how you sleep, and what's been weighing on you.", "中医说心和胞宫相通。所以我会问你睡得好不好，最近有什么压在心上。") }
     ]
   },
   doc: {
-    h: b("See your GP as well", "这些情况，也要去看 GP"),
+    h: b("See your GP as well", "这些情况，也要去看家庭医生"),
     items: [
-      b("Before you start trying, or as early as you can. They'll go through folic acid, vaccinations and screening.", "开始备孕之前，或者越早越好。GP 会跟你谈叶酸、疫苗和筛查。"),
+      b("Before you start trying, or as early as you can. They'll go through folic acid, vaccinations and screening.", "开始备孕之前，或者越早越好。家庭医生会跟你谈叶酸、疫苗和筛查。"),
       b("You've been trying for 12 months, or for 6 months if you're over 35.", "已经试了 12 个月；如果你超过 35 岁，是 6 个月。"),
       b("Your period hasn't come for three months.", "三个月没来月经。"),
       b("Your temperature stays very low all month. It can be worth checking your thyroid.", "体温整个月都很低，可以查一查甲状腺。"),
@@ -60,7 +60,7 @@ export const pages = [
     { q: b("I'm doing IVF. Can I still come?", "我在做试管，还可以来吗？"),
       a: b("Yes, alongside your clinic. Let your fertility team know, and bring me your calendar so we can work around scans, egg collection and transfer. It doesn't replace anything they've asked you to do.", "可以，和诊所配合着来。先告诉你的生殖医生，再把日程带给我，我们避开超声、取卵和移植的安排。它不能代替诊所让你做的任何一步。") },
     { q: b("Should my partner come too?", "伴侣要一起来吗？"),
-      a: b("If they'd like to. Sperm take around three months to make, so it helps to think ahead together. A semen analysis through your GP is a simple early test.", "愿意的话可以一起。精子大约要三个月才长成，所以两个人一起提前准备更好。请 GP 开一个精液检查，是很简单的第一步。") },
+      a: b("If they'd like to. Sperm take around three months to make, so it helps to think ahead together. A semen analysis through your GP is a simple early test.", "愿意的话可以一起。精子大约要三个月才长成，所以两个人一起提前准备更好。请家庭医生开一个精液检查，是很简单的第一步。") },
     { q: b("When in my cycle should I book?", "该约在周期的哪一天？"),
       a: b("Any day is fine for a first visit. After that, I like the week after your period and the few days around ovulation.", "第一次来，哪天都可以。之后我比较喜欢月经刚走的那个星期，还有排卵前后那几天。") }
   ],
@@ -152,7 +152,7 @@ export const pages = [
     items: [
       b("It gets in the way of work, study or home.", "影响到工作、学习或家里。"),
       b("You feel low all month, not only before your period. Depression and thyroid trouble can look a lot like PMS.", "不只是经前，整个月都低落。抑郁和甲状腺的问题，有时看起来很像经前综合征。"),
-      b("Everything goes dark each month. Ask about PMDD, a more severe form of PMS, and don't wait for next month to do it.", "每个月都会整个人暗下来。问问医生是不是 PMDD，也就是更重的经前综合征，不要再等一个月。")
+      b("Everything goes dark each month. Ask about PMDD, a more severe form of PMS, and don't wait for next month to do it.", "每个月都会整个人暗下来。问问医生是不是经前焦虑障碍（PMDD），也就是更重的经前综合征，不要再等一个月。")
     ]
   },
   res: {
@@ -170,7 +170,7 @@ export const pages = [
     { q: b("When in my cycle should I book?", "该约在周期的哪一天？"),
       a: b("You don't have to wait for the bad week. How you go through the other three matters just as much, so any day is a fine place to begin.", "不用等到难受的那个星期。另外三个星期怎么过，一样重要，哪天开始都可以。") },
     { q: b("I take the pill or an antidepressant. Can I still come?", "我在吃避孕药或抗抑郁药，可以来吗？"),
-      a: b("Yes. Keep taking it, tell me what it is, and talk to your GP before you change anything.", "可以。照常吃，告诉我是什么药，要改动先跟 GP 商量。") }
+      a: b("Yes. Keep taking it, tell me what it is, and talk to your GP before you change anything.", "可以。照常吃，告诉我是什么药，要改动先跟家庭医生商量。") }
   ],
   refs: [
     ["Armour M, et al. Acupuncture and acupressure for premenstrual syndrome. Cochrane Database of Systematic Reviews, 2018.", "https://pubmed.ncbi.nlm.nih.gov/30105749/"],
@@ -193,8 +193,8 @@ export const hub = {
     { t: b("Every month", "每个月"), p: b("Pain, flow, timing and the week before.", "疼不疼，多不多，准不准，还有来之前的那个星期。"),
       l: [ { file: "periods.html", n: 7 }, { file: "pms.html", n: 5 }, { art: "pcos" }, { t: b("Endometriosis", "子宫内膜异位症") } ] },
     { t: b("Trying for a baby", "想要宝宝"), p: b("Finding your days, reading your signs, and care alongside your clinic.", "找到自己的日子，看懂身体的信号，和诊所配合着来。"),
-      l: [ { file: "trying-to-conceive.html", n: 7 }, { t: b("Alongside IVF", "配合试管 IVF") } ] },
-    { t: b("Pregnancy and after birth", "孕期与产后"), p: b("Alongside your GP, midwife or obstetrician.", "和你的 GP、助产士或产科医生一起。"),
+      l: [ { file: "trying-to-conceive.html", n: 7 }, { t: b("Alongside IVF", "配合试管婴儿（IVF）") } ] },
+    { t: b("Pregnancy and after birth", "孕期与产后"), p: b("Alongside your GP, midwife or obstetrician.", "和你的家庭医生、助产士或产科医生一起。"),
       l: [ { t: b("Pregnancy", "孕期") }, { t: b("After birth", "产后") } ] },
     { t: b("Perimenopause and menopause", "更年期"), p: b("Sleep, heat, mood, and a body that's changing its rhythm.", "睡眠、潮热、情绪，还有正在换节奏的身体。"),
       l: [ { t: b("Perimenopause and menopause", "围绝经期与更年期") } ] }

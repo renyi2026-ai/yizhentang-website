@@ -4,9 +4,9 @@
 
 PCOS, now called PMOS, is a hormone and metabolic condition that affects the whole body. The ovary is where it shows first, not where it starts. Chinese medicine usually traces it to one of two things, or both: fluid that has stopped moving, and stress held for years.
 
-When there is no cycle to follow, treatment is planned differently from other fertility care. Acupuncture, herbs and daily habits work together, and progress is read from signs in the body rather than from the day of the cycle. If periods have stopped, it often takes three to six months for the first one to come back.
+When there is no cycle to follow, treatment is planned differently from other fertility care. Acupuncture, herbs and daily habits work together, and I follow the signs the body shows rather than the day of the cycle. If periods have stopped, it often takes three to six months for the first one to come back.
 
-This article explains what the scan shows, how treatment is planned, what tends to change first, how it fits with medical care, and why PCOS matters beyond having a baby.
+In this article I explain what the scan shows, how treatment is planned, what tends to change first, how it fits with medical care, and why PCOS matters beyond having a baby.
 
 ## This is not an ovary problem
 
@@ -18,7 +18,7 @@ In May 2026 an international consensus renamed it. It is now PMOS, polyendocrine
 
 Both names will be in use during a three-year transition. If you already have a diagnosis, nothing changes and there is nothing you need to do.
 
-Why start here? Because it decides where treatment should push.
+I start here because it decides where treatment should push.
 
 The link that matters most is usually insulin resistance. The body responds less well to insulin, so it makes more. High insulin pushes the ovary to make more androgens. High androgens stop follicles maturing and being released.
 
@@ -70,7 +70,7 @@ There is one more piece, and it is what makes this condition different from othe
 
 Three channels serve the uterus and ovaries. The Chong and the Ren run vertically, up from the pelvis. The third, the Dai, runs horizontally. It circles the waist like a belt.
 
-A belt is where things collect. Damp sinks, and the Dai is what catches it. That is why a practitioner asks about your waist and not only your weight, and why two women with the same BMI can need completely different treatment.
+A belt is where things collect. Damp sinks, and the Dai is what catches it. That is why I ask about your waist as well as your weight, and why two women with the same BMI can need completely different treatment.
 
 At the front, the Dai dips downward. Its lowest point sits directly over the ovaries.
 
@@ -82,11 +82,14 @@ Chong and Ren run upward; Dai runs around the waist like a belt. Where Dai dips 
 
 ## Two questions at the first visit
 
-At a first appointment a practitioner asks two things.
+At your first visit I ask two things:
 
-The first question is whether your weight has changed, and when. Not what you weigh now — whether it moved, and at what point in your life. Someone who has carried the same weight since her teens is in a different position from someone who gained fifteen kilos in two years after an illness.
+1. Has your weight changed, and when?
+2. How much of this is stress?
 
-The second is how much of this is stress. Shift work, long hours, short temper, sore breasts, everything worse in the week before a period.
+With weight, what I want to know is not what you weigh now, but whether it changed and at what point in your life. Someone who has carried the same weight since her teens is in a different position from someone who gained fifteen kilos in two years after an illness.
+
+With stress, I listen for shift work, long hours, a short temper, sore breasts, and everything getting worse in the week before a period.
 
 One thing worth saying plainly: being slim does not rule out the damp picture. The ovaries still look swollen and cystic, and scans often still show fat around the internal organs. It is just less visible from outside.
 
@@ -104,11 +107,11 @@ When there is no cycle, there is nothing to time to. So the method changes.
 | Cycles appearing but irregular | Still mainly continuous, with additions when fertile mucus shows up |
 | Cycles regular | Switch to the four-phase method, the same as anyone else trying to conceive |
 
-Most people spend several months in the first stage. It can feel like nothing is being tracked, which is why it helps to know what is being watched instead.
+Most people spend several months in the first stage. It can feel like nothing is being tracked, so I tell you early on what I am watching instead.
 
 ### Temperature charting
 
-If your cycles have no pattern at all, don’t start charting your temperature yet. Charting a cycle with nothing in it produces anxiety and no information. Start when there is something to see, usually after the first few periods come back.
+If your cycles have no pattern at all, I suggest not charting your temperature yet. Charting a cycle with nothing in it produces anxiety and no information. Start when there is something to see, usually after the first few periods come back.
 
 The same goes for ovulation sticks.
 
@@ -131,9 +134,9 @@ A formula for this usually has twelve to eighteen herbs in it, working in severa
 
 Two things worth knowing.
 
-The strong clearing formulas are not gentle. They get reviewed every one to two weeks, because long-standing damp has often already turned to heat and started to injure yin, and pushing too hard makes that worse. If you are given one of these, expect more appointments, not fewer.
+Some of the formulas that clear phlegm and damp are quite strong. Damp that has been there for years has often turned to heat and started to injure yin, and clearing too hard makes that worse. So with these herbs, reviews are every one to two weeks.
 
-The formula will keep changing. That is normal and it does not mean the first one failed. In one teaching case the formula was changed 31 times. Each one answers where the body has got to: clear while there is something to clear, support once there isn’t, add warming herbs when a follicle looks like it is developing.
+The formula will keep changing. That is normal and it does not mean the first one failed. In one teaching case the formula was changed 31 times. Each change follows where the body has got to: clear damp while there is still a lot of it, support once there is less, and add warming herbs when a follicle seems to be growing.
 
 ## What the acupuncture does
 
@@ -143,11 +146,11 @@ It opens the channels that supply the ovary — the Chong, the Ren, and in this 
 
 It brings blood to the ovary. There is reasonable evidence that needling the lower abdomen changes ovarian blood flow and sympathetic nerve activity.
 
-And it settles the nervous system. This is not an extra. In the stress picture it is the main mechanism, and for everyone it affects the axis that drives the whole cycle.
+And it settles the nervous system. This matters most for women under a lot of stress, because the nervous system affects the hormones that run the cycle.
 
 ### Electroacupuncture
 
-A small current runs between two needles in the lower abdomen. It is used when we are reasonably sure ovulation hasn’t happened yet in that cycle, not afterwards.
+I run a very light current between two needles, usually one on the lower abdomen and one on the leg. I use it when I am fairly sure ovulation hasn’t happened yet, and stop once it has.
 
 ### How often, and for how long
 
@@ -158,7 +161,7 @@ A small current runs between two needles in the lower abdomen. It is used when w
 | Cycle coming back | Timed to the cycle instead, especially around the fertile window |
 | Cycle regular, trying to conceive | The same as anyone else trying to conceive |
 
-In the documented cases the number of treatments before the first period came back varied a lot. One woman needed fifteen over six months. That is the slower end, but it is not unusual, and it is better to know at the start than at month four.
+In the teaching cases the number of treatments before the first period came back varied a lot. One woman needed fifteen over six months. That is the slower end, but it is not unusual, and it is better to know at the start than at month four.
 
 ## How long it takes
 
@@ -188,15 +191,15 @@ The first bleed after a long gap is often not ovulation. It is usually the linin
 
 ### Setbacks
 
-In one documented case the cycle improved to five weeks, then went back to seven and a half with no ovulation, and only improved again from the ninth cycle. Progress here is not a straight line. A step backwards usually means looking at sleep, stress and diet before changing the formula.
+In one teaching case the cycle improved to five weeks, then went back to seven and a half with no ovulation, and only improved again from the ninth cycle. Progress here is not a straight line. When there is a step backwards, I look at sleep, stress and diet before I think about changing the formula.
 
 ## Alongside medical treatment
 
-Chinese medicine here works alongside medical care, not instead of it. We don’t advise anyone to stop prescribed medication.
+Chinese medicine here works alongside medical care, not instead of it. I don’t advise anyone to stop prescribed medication.
 
 +++ If you take metformin
 
-With metformin, the usual problem isn’t the drug, it’s tolerating it: urgent diarrhoea first thing in the morning, loose stools, nausea. If that is happening it gets treated first, before anything else, because someone who can’t absorb food won’t get much out of herbs and won’t build the nutritional base a pregnancy needs. In one case this took one formula and a few weeks, and only then could the fertility work really start. People who tend towards constipation often tolerate metformin well, and sometimes find it helps that too.
+With metformin, the usual problem isn’t the drug, it’s tolerating it: urgent diarrhoea first thing in the morning, loose stools, nausea. If that is happening it gets treated first, before anything else, because someone who can’t absorb food won’t get much out of herbs and won’t build the nutritional base a pregnancy needs. In one teaching case this step alone took a few weeks, and only then could the fertility work really start. People who tend towards constipation often tolerate metformin well, and sometimes find it helps that too.
 
 +++
 
@@ -256,7 +259,7 @@ The rest belongs with your GP: blood sugar, lipids, blood pressure, liver functi
 
 Bring recent blood tests if you have them — testosterone, DHEAS, SHBG, LH and FSH, fasting insulin or a glucose tolerance test, vitamin D — along with your ultrasound report and any record you keep of your cycles, even an incomplete one.
 
-Beyond the usual history, you will be asked:
+Beyond the usual history, I will ask you:
 
 - When your weight started to change, and by how much. Not what you weigh now
 - How long you were on the pill, and what happened when you stopped
@@ -264,7 +267,11 @@ Beyond the usual history, you will be asked:
 - How your digestion is, and whether any medication is affecting it
 - What your work and sleep actually look like in a normal week
 
-A first course is usually three months, with the formula adjusted every few weeks and a review at the end against the markers above. If nothing at all has shifted by then — not mood, not sleep, not mucus — I will say so plainly rather than carry the course on in hope.
+A first course is usually three months, with the formula adjusted every few weeks and a review at the end against the markers above. If nothing at all has shifted by then — not mood, not sleep, not mucus — I will tell you so plainly rather than keep going in hope.
+
+## References
+
+1. Lyttleton J. *Treatment of Infertility with Chinese Medicine*. 2nd ed. Churchill Livingstone; 2013.
 
 ---
 

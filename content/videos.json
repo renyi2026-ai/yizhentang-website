@@ -212,7 +212,7 @@
    "q_en": "Trying for a baby? Which test, on which day?",
    "q_zh": "想备孕，什么检查，哪天查？",
    "s_en": "Some tests only make sense on the right day. You may not need them all, so ask your GP which ones suit you both.",
-   "s_zh": "有些检查要在对的日子查才有用。不一定每样都要查，问问 GP 哪些适合你们俩。",
+   "s_zh": "有些检查要在对的日子查才有用。不一定每样都要查，问问家庭医生哪些适合你们俩。",
    "video": "/clip/e18.mp4",
    "cover": "/art/c18.jpg"
   },
@@ -222,9 +222,9 @@
    "date": "2027-01-14T19:30:00+10:00",
    "len": "0:50",
    "q_en": "My AMH is low. Is it too late?",
-   "q_zh": "AMH 低，是不是就没机会了？",
+   "q_zh": "抗缪勒管激素（AMH）低，是不是就没机会了？",
    "s_en": "AMH makes a guess at how many eggs are left. It can't tell you how good they are. If you want a baby and yours is low, talk to your doctor now.",
-   "s_zh": "AMH 只估计还剩多少颗，说不出好不好。想要孩子，AMH 又低，现在就和医生谈。",
+   "s_zh": "抗缪勒管激素只估计还剩多少颗，说不出好不好。想要孩子，这个数字又低，现在就和医生谈。",
    "video": "/clip/e19.mp4",
    "cover": "/art/c19.jpg"
   },
@@ -234,9 +234,9 @@
    "date": "2027-01-16T10:30:00+10:00",
    "len": "0:57",
    "q_en": "My FSH is high. What does that mean?",
-   "q_zh": "FSH 高，是什么意思？",
+   "q_zh": "促卵泡激素（FSH）高，是什么意思？",
    "s_en": "FSH is your brain calling your eggs to grow. When fewer of them answer, it calls louder.",
-   "s_zh": "FSH 是大脑在喊卵子长大。答应的少了，它就越喊越大声。",
+   "s_zh": "促卵泡激素是大脑在喊卵子长大。答应的少了，它就越喊越大声。",
    "video": "/clip/e20.mp4",
    "cover": "/art/c20.jpg"
   },

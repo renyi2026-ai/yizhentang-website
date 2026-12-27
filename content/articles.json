@@ -1,14 +1,14 @@
 [
  {
   "slug": "pcos", "category": "womens", "date": "2026-12-27",
-  "nav": {"en":"PCOS (PMOS)","zh":"多囊 PCOS（PMOS）"},
+  "nav": {"en":"PCOS (PMOS)","zh":"多囊卵巢综合征（PCOS）"},
   "cover": "/art/articles/pcos-cover.jpg",
   "images": ["/art/articles/pcos-ovary.jpg","/art/articles/pcos-channels.jpg"],
   "videos": {
-   "1": [{"en":"PCOS has a new name","zh":"PCOS 改名了"}],
-   "2": [{"en":"Cysts on your ovaries isn't the same thing as PCOS","zh":"卵巢上有囊，就是 PCOS 吗？"}, "e01"],
+   "1": [{"en":"PCOS has a new name","zh":"多囊卵巢综合征改名了"}],
+   "2": [{"en":"Cysts on your ovaries isn't the same thing as PCOS","zh":"B 超看到多囊，就是多囊卵巢综合征吗？"}, "e01"],
    "3": [{"en":"Two different roads to PCOS","zh":"卵巢为什么会停在那里？"}, "e10"],
-   "4": [{"en":"Two kinds of PCOS, and they're not treated the same way","zh":"两种 PCOS，治法不一样"}],
+   "4": [{"en":"Two kinds of PCOS, and they're not treated the same way","zh":"两种多囊卵巢综合征，治法不一样"}],
    "5": [{"en":"Why ovulation tests lie to you when you have PCOS","zh":"为什么排卵试纸会骗你？"}, "e09"],
    "7": [{"en":"What acupuncture and herbs actually do, and how long it takes","zh":"针灸和中药要做多久才有用？"}],
    "8": [{"en":"Can I still get pregnant if my periods don't come?","zh":"不来月经，还能怀孕吗？"}],
@@ -20,8 +20,8 @@
  {
   "slug": "pcos-in-depth", "parent": "pcos", "category": "womens", "date": "2026-12-27",
   "nav": {"en":"In more depth","zh":"深入篇"},
-  "card": {"en":"How practitioners read this condition: the channels, four patterns with their points and formulas, electroacupuncture settings, teaching cases and the research.","zh":"中医师怎么看这个病：经络、四种情况各自的穴位和方药、电针参数、课程病案，还有研究。"},
-  "note": {"en":"This page shows how practitioners think a case through. It isn't a way to choose your own herbs: the same formula can suit one person and be wrong for another, and it is usually adjusted every week or two. If you have PCOS, start with the main article and see a registered practitioner.","zh":"这一页讲的是医师怎么思考，不是让你照着自己选药。同一张方，适合这个人，不一定适合那个人，而且通常每一两周就要调。如果你有 PCOS，请先看主文章，再找注册医师看。"},
+  "card": {"en":"How I assess and treat this in more detail: the questions I ask, the channels, four patterns with their points and herbs, four cases compared, and the research.","zh":"更细地讲我怎么看、怎么治：问病史会问什么，三条经，四种情况各自的穴位和用药，四个病案的对比，还有研究。"},
+  "note": {"en":"This page explains how I think a case through. Please don't use it to choose your own herbs: the same formula can suit one person and be wrong for another. If you have PCOS, start with the main article and see a registered practitioner.","zh":"这一篇讲的是我怎么思考，请不要照着自己选药。同一张方，适合这个人，不一定适合另一个人。如果你有多囊卵巢综合征，请先看主文章，再找注册的中医师看。"},
   "images": ["/art/articles/pcos-channels-points.jpg"], "videos": {}, "related": ["periods.html","trying-to-conceive.html"]
  }
 ]
