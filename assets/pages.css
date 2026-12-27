@@ -417,3 +417,14 @@ section[id]{scroll-margin-top:75px}@media(max-width:860px){section[id]{scroll-ma
 }
 @media(max-width:520px){.row:not(:has(.y)){display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}.row:not(:has(.y)) .mini,.row:not(:has(.y)) .mini img{width:100%}.row:not(:has(.y)) .mini img{height:auto;aspect-ratio:9/16;object-fit:cover}}
 .hero h1 .nm{display:block}
+
+/* 英文名下面一行小字，说明这里是做什么的 */
+.brand .en>span,.foot-brand .en>span{display:block}
+.brand .en small,.foot-brand .en small{display:block;font-weight:600;font-size:.72em;line-height:1.1;letter-spacing:.01em;margin-top:4px;opacity:.92;white-space:nowrap}
+.brand .en{top:0}
+@media(min-width:521px){.brand{align-items:center}.brand .cn{position:relative;top:-1px}.brand::before{transform:none}}
+@media(max-width:520px){.brand,.brand .cn{align-self:center}.brand{align-items:center}.brand::before{transform:none}.brand .en small{font-size:12.5px;letter-spacing:0;margin-top:3px}}
+.foot-brand .en small{font-size:.86em;margin-top:6px;letter-spacing:.02em}
+@media(min-width:521px){.brand .en small{font-size:.77em}}
+@media(max-width:380px){.brand{gap:9px}.brand::before{width:31px;height:31px}.brand .cn{font-size:20px}.brand .en small{font-size:11.6px}}
+.foot-brand .en small{font-family:inherit;font-weight:400;font-size:.94em;opacity:1}

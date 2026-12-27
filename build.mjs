@@ -64,7 +64,7 @@ ${share(p.title,p.desc,'womens-health/'+(p===hub?'':p.file))}
 <a class="skip" href="#main">${L('Skip to content','跳到正文')}</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="../index.html"><span class="cn">意針堂</span><span class="en">Yi’s Healing Path</span></a>
+    <a class="brand" href="../index.html"><span class="cn">意針堂</span><span class="en"><span>Yi’s Healing Path</span><small>Acupuncture &amp; Chinese Medicine</small></span></a>
     <nav class="menu" aria-label="Main">
       ${menuItems('../index.html','',true)}
       <div class="lang-toggle"><button id="btn-zh" onclick="setLang('zh')">中</button><button id="btn-en" class="on" onclick="setLang('en')">EN</button></div>
@@ -86,7 +86,7 @@ const foot = `
 <footer class="after-meadow">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><div class="cn">意針堂</div><div class="en">Yi’s Healing Path</div>
+      <div class="foot-brand"><div class="cn">意針堂</div><div class="en"><span>Yi’s Healing Path</span><small>Acupuncture &amp; Chinese Medicine</small></div>
         <p>${L('General information only. It does not replace advice from your own health practitioner.','网站内容仅供一般了解，不能代替你自己的医生或治疗师的建议。')}</p></div>
       <div class="foot-col"><h5>${L("Women's health",'妇科')}</h5>${ORDER.map(f=>`<a href="${f}">${t(P[f].nav)}</a>`).join('')}</div>
       ${exploreCol('../index.html')}
@@ -200,8 +200,8 @@ h = h.replace(/function setLang\(lang\)\{[\s\S]*?\n\}\n/, '').replace(/document\
 sub(`<script>\n`, `<script src="assets/site.js"></script>\n<script>\n`);
 h = h.replace(/(<div class="portrait">\s*<img src=")data:image\/jpeg;base64,[^"]+/, '$1assets/yi-ren.jpg');
 h = h.replace(/(<h1[\s\S]*?)<span class="amp-bg">&amp;<\/span>/, '$1').replace(/(<h1[\s\S]{0,400}?)Acupuncture(?=\s*(<br>|<\/?span|$|\s))/, '$1Acupuncture &amp;');
-h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1Yi’s Healing Path');
-h = h.replace(/<title>[^<]*/, '<title>意針堂 Yi’s Healing Path | Acupuncture &amp; Chinese Medicine, Brisbane').replaceAll('Attuned Acupuncture &amp; Chinese Medicine','Yi’s Healing Path');
+h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1<span>Yi’s Healing Path</span><small>Acupuncture &amp; Chinese Medicine</small>');
+h = h.replace(/<title>[^<]*/, '<title>意針堂 Yi’s Healing Path | Acupuncture &amp; Chinese Medicine, Brisbane').replace('<div class="en">Attuned Acupuncture &amp; Chinese Medicine</div>','<div class="en"><span>Yi’s Healing Path</span><small>Acupuncture &amp; Chinese Medicine</small></div>').replaceAll('Attuned Acupuncture &amp; Chinese Medicine','Yi’s Healing Path');
 const ht = (h.match(/<title>([^<]*)/)||[])[1]?.replace(/&amp;/g,'&') || '意針堂 Yi’s Healing Path';
 h = h.replace(/\s*<link rel="icon"[^>]*>/g,'').replace('</head>', () => `<link rel="icon" href="assets/favicon.svg">\n<link rel="apple-touch-icon" href="assets/touch-icon.png">\n${share(ht,'Chinese medicine and acupuncture in Brisbane, with a focus on women\'s health.','')}\n</head>`);
 { // 妇科放到“特别关注领域”第一条
