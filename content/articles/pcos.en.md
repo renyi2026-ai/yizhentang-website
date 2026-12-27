@@ -2,6 +2,12 @@
 
 *What acupuncture and herbal medicine are aimed at, how a course of treatment is structured, how long it realistically takes, and why this matters beyond trying to conceive.*
 
+PCOS, now called PMOS, is a hormone and metabolic condition that affects the whole body. The ovary is where it shows first, not where it starts. Chinese medicine usually traces it to one of two things, or both: fluid that has stopped moving, and stress held for years.
+
+When there is no cycle to follow, treatment is planned differently from other fertility care. Acupuncture, herbs and daily habits work together, and progress is read from signs in the body rather than from the day of the cycle. If periods have stopped, it often takes three to six months for the first one to come back.
+
+This article explains what the scan shows, how treatment is planned, what tends to change first, how it fits with medical care, and why PCOS matters beyond having a baby.
+
 ## This is not an ovary problem
 
 The name PCOS isn’t so much wrong as dated. It reflects what was understood at the time. Now that more is known, the name misleads.
@@ -127,7 +133,7 @@ Two things worth knowing.
 
 The strong clearing formulas are not gentle. They get reviewed every one to two weeks, because long-standing damp has often already turned to heat and started to injure yin, and pushing too hard makes that worse. If you are given one of these, expect more appointments, not fewer.
 
-The formula will keep changing. That is normal and it does not mean the first one failed. In the published case material one woman went through 31 versions. Each one answers where the body has got to: clear while there is something to clear, support once there isn’t, add warming herbs when a follicle looks like it is developing.
+The formula will keep changing. That is normal and it does not mean the first one failed. In one teaching case the formula was changed 31 times. Each one answers where the body has got to: clear while there is something to clear, support once there isn’t, add warming herbs when a follicle looks like it is developing.
 
 ## What the acupuncture does
 

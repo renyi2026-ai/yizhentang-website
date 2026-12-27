@@ -29,8 +29,6 @@
 
   /* ---- 手机上：图放大，可以左右滑 ---- */
   $$('.zoom').forEach(z => { const word = z.textContent; z.addEventListener('click', () => { const big = z.parentElement.classList.toggle('big'); z.textContent = big ? (/[a-z]/i.test(word) ? 'Back to small' : '缩回去') : word; }); });
-  /* 手机上目录先收起来 */
-  if (innerWidth < 620) $('.toc')?.removeAttribute('open');
 
   /* ---- 小封面 → 点开播放 ---- */
   const minis = $$('.mini'), box = $('.theatre');

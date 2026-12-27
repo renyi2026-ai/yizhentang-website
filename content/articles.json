@@ -20,7 +20,7 @@
  {
   "slug": "pcos-in-depth", "parent": "pcos", "category": "womens", "date": "2026-12-27",
   "nav": {"en":"In more depth","zh":"深入篇"},
-  "card": {"en":"How practitioners read this condition: the three channels and their points, the herb groups and formulas, electroacupuncture settings, documented cases and the research.","zh":"中医师怎么看这个病：三条经和穴位、几组药和方子、电针参数、病案，还有研究。"},
+  "card": {"en":"How practitioners read this condition: the channels, four patterns with their points and formulas, electroacupuncture settings, teaching cases and the research.","zh":"中医师怎么看这个病：经络、四种情况各自的穴位和方药、电针参数、课程病案，还有研究。"},
   "note": {"en":"This page shows how practitioners think a case through. It isn't a way to choose your own herbs: the same formula can suit one person and be wrong for another, and it is usually adjusted every week or two. If you have PCOS, start with the main article and see a registered practitioner.","zh":"这一页讲的是医师怎么思考，不是让你照着自己选药。同一张方，适合这个人，不一定适合那个人，而且通常每一两周就要调。如果你有 PCOS，请先看主文章，再找注册医师看。"},
   "images": ["/art/articles/pcos-channels-points.jpg"], "videos": {}, "related": ["periods.html","trying-to-conceive.html"]
  }

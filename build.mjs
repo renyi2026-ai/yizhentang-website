@@ -43,7 +43,10 @@ const ARTS = JSON.parse(readFileSync('content/articles.json','utf8'));
 const TOP = ARTS.filter(a => !a.parent);
 const inl = s => e(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a class="lk" href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
 function parseArticle(src, images) {
-  const bl = src.replace(/\r/g,'').trim().split(/\n{2,}/); const out = { title:bl.shift().replace(/^# /,''), lead:bl.shift().replace(/^\*|\*$/g,''), secs:[], end:'' };
+  const bl = src.replace(/\r/g,'').trim().split(/\n{2,}/); const out = { title:bl.shift().replace(/^# /,''), lead:bl.shift().replace(/^\*|\*$/g,''), secs:[], end:'', abs:'' };
+  // 题目和副标题下面、第一个 ## 之前，是摘要；每篇都要有
+  while (bl.length && !/^## /.test(bl[0])) out.abs += `<p>${inl(bl.shift().trim())}</p>`;
+  if (!out.abs) throw new Error(`《${out.title}》开头还没有摘要`);
   let img = 0, done = false, cur;
   const table = rows => { const r = rows.map(x=>x.replace(/^\||\|$/g,'').split('|').map(c=>c.trim())); const h = r[0], body = r.slice(2), mx = !h[0];
     const cell = (c,i) => { const [a,z] = mx ? c.split(/\s*→\s*/) : [c]; return `<td data-h="${e(h[i+1])}">${z?`<span>${inl(a)}</span><b>${inl(z)}</b>`:inl(c)}</td>`; };
@@ -51,8 +54,8 @@ function parseArticle(src, images) {
   for (let i=0;i<bl.length;i++) { const x = bl[i].trim(), ls = x.split('\n');
     if (x === '---') { done = true; continue; }
     if (done) { out.end = inl(x.replace(/^\*|\*$/g,'')); continue; }
-    if (/^## /.test(x)) { out.secs.push(cur = { h:x.slice(3), html:'' }); continue; }
-    if (/^### /.test(x)) { cur.html += `<h3>${inl(x.slice(4))}</h3>`; continue; }
+    if (/^## /.test(x)) { out.secs.push(cur = { h:x.slice(3), html:'', subs:[] }); continue; }
+    if (/^### /.test(x)) { const id = `s${out.secs.length}-${cur.subs.length+1}${/[\u4e00-\u9fff]/.test(out.title)?'z':''}`; cur.subs.push([id,x.slice(4)]); cur.html += `<h3 id="${id}">${inl(x.slice(4))}</h3>`; continue; }
     const pic = x.match(/^\*Image: ([\s\S]*)\*$/);
     if (pic) { const f = images[img++]; if (!f) throw new Error('文章里的图比 articles.json 里写的多'); cur.html += `<figure><div class="fig"><img src="..${f}" alt="${e(pic[1])}" loading="lazy"></div><button class="zoom" type="button">${/[\u4e00-\u9fff]/.test(out.title)?'点开看大图':'Tap to enlarge'}</button><figcaption>${inl(bl[++i].trim())}</figcaption></figure>`; continue; }
     if (/^\+\+\+ /.test(x)) { cur.html += `<details class="fold"><summary>${inl(x.slice(4))}</summary><div>`; continue; }
@@ -189,14 +192,14 @@ const slot = v => { if (typeof v==='string') { const x=V[v]; return `<button cla
 const both = (en,zh) => `<div class="lg" data-en>${en}</div><div class="lg" data-zh lang="zh">${zh}</div>`;
 for (const a of ARTS) {
   const up = ARTS.find(x=>x.slug===a.parent), subs = ARTS.filter(x=>x.parent===a.slug);
-  const ld = { '@context':'https://schema.org','@type':'Article', headline:a.title.en, alternativeHeadline:a.title.zh, description:a.lead.en, datePublished:a.date, inLanguage:['en','zh'], image:SITE.url+a.images[0], author:{'@type':'Person',name:'Yi Ren',jobTitle:'Acupuncturist (AHPRA registered)'} };
+  const ld = { '@context':'https://schema.org','@type':'Article', headline:a.title.en, alternativeHeadline:a.title.zh, description:a.lead.en, abstract:a.en.abs.replace(/<[^>]+>/g,' ').trim(), datePublished:a.date, inLanguage:['en','zh'], image:SITE.url+a.images[0], author:{'@type':'Person',name:'Yi Ren',jobTitle:'Acupuncturist (AHPRA registered)'} };
   writeFileSync('womens-health/'+a.file, head({ title:a.title.en+' | Yi Ren, Acupuncturist, Brisbane', desc:a.lead.en, file:a.file }).replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>\n</head>`) + `
 <section class="ph aph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],...(up?[[up.nav,up.file]]:[]),[a.nav]])}
   <h1>${t(a.title).replace(/([^>]*：)([^<]*)/,'<span class="ib">$1</span><span class="ib">$2</span>')}</h1><p class="lead">${t(a.lead)}</p>
   <p class="by"><time datetime="${a.date}">${t(a.when)}</time><span>${L('Yi Ren, Acupuncturist','任意，注册针灸师')}</span><span>${L(`${a.mins.en} min read`,`约 ${a.mins.zh} 分钟读完`)}</span>${up?`<span>${L('For practitioners','写给同行')}</span>`:''}</p></div></div></section>
 <article class="art"><div class="wrap">
-  ${a.note?`<div class="before"><p>${t(a.note)}</p><p><a class="lk" href="${up.file}">${L('Go to the main article','去看主文章')}</a></p></div>`:''}
-  <details class="toc" open><summary>${L('In this article','这篇讲什么')}</summary><ol>${a.en.secs.map((x,i)=>`<li><a href="#s${i+1}">${L(x.h,a.zh.secs[i].h)}</a></li>`).join('')}</ol></details>
+  <section class="abs"><h2>${L('Abstract','摘要')}</h2>${both(a.en.abs,a.zh.abs)}${a.note?`<div class="before"><p>${t(a.note)}</p><p><a class="lk" href="${up.file}">${L('Go to the main article','去看主文章')}</a></p></div>`:''}</section>
+  <details class="toc" open><summary>${L('In this article','这篇讲什么')}</summary><ol>${a.en.secs.map((x,i)=>`<li><a href="#s${i+1}">${L(x.h,a.zh.secs[i].h)}</a>${up && x.subs.length>2 ? both(...[x,a.zh.secs[i]].map(y=>y.subs.map(([id,h])=>`<a class="tsub" href="#${id}">${e(h)}</a>`).join(''))) : ''}</li>`).join('')}</ol></details>
   ${a.en.secs.map((x,i)=>{ const vs=a.videos[i+1]; return `<section class="as${vs?' has':''}" id="s${i+1}"><h2>${L(x.h,a.zh.secs[i].h)}</h2>${vs?`<aside aria-label="Videos"><div class="stick">${vs.map(slot).join('')}</div></aside>`:''}<div class="tx">${both(x.html,a.zh.secs[i].html)}</div></section>`; }).join('\n  ')}
   ${subs.length?`<section class="deeper"><h2>${L('Go deeper','想再深入一点')}</h2>${subs.map(x=>`<a href="${x.file}"><b>${t(x.title)}</b><span class="n">${t(x.card)}</span><span class="m">${L(`Written for practitioners, ${x.mins.en} min read`,`写给同行，约 ${x.mins.zh} 分钟`)}</span></a>`).join('')}</section>`:''}
   <div class="end">${both(`<p>${a.en.end}</p>`,`<p>${a.zh.end}</p>`)}<p>${up?`<a class="lk" href="${up.file}">${L('Back to the main article','回到主文章')}</a>`:`<a class="lk" href="../index.html#journal">${L('More from the journal','回到知识分享')}</a>`}</p></div>
