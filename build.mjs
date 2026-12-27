@@ -13,9 +13,9 @@ const t = x => `<span data-en>${e(x.en)}</span><span data-zh>${e(x.zh)}</span>`;
 const L = (en,zh) => t({en,zh});
 const TLC = SITE.booking, IG = SITE.instagram;
 // 分享到 Facebook / 微信时显示的标题、说明和图
-const share = (title,desc,path) => `<link rel="canonical" href="${SITE.url}/${path}">
+const share = (title,desc,path) => `${SITE.trial ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${SITE.url}/${path}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="意針堂 Attuned Acupuncture &amp; Chinese Medicine">
+<meta property="og:site_name" content="意針堂 Yi’s Healing Path">
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(desc)}">
 <meta property="og:url" content="${SITE.url}/${path}">
@@ -64,7 +64,7 @@ ${share(p.title,p.desc,'womens-health/'+(p===hub?'':p.file))}
 <a class="skip" href="#main">${L('Skip to content','跳到正文')}</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="../index.html"><span class="cn">意針堂</span><span class="en"><span>Attuned Acupuncture</span> <span>&amp; Chinese Medicine</span></span></a>
+    <a class="brand" href="../index.html"><span class="cn">意針堂</span><span class="en">Yi’s Healing Path</span></a>
     <nav class="menu" aria-label="Main">
       ${menuItems('../index.html','',true)}
       <div class="lang-toggle"><button id="btn-zh" onclick="setLang('zh')">中</button><button id="btn-en" class="on" onclick="setLang('en')">EN</button></div>
@@ -86,12 +86,12 @@ const foot = `
 <footer class="after-meadow">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><div class="cn">意針堂</div><div class="en">Attuned Acupuncture &amp; Chinese Medicine</div>
+      <div class="foot-brand"><div class="cn">意針堂</div><div class="en">Yi’s Healing Path</div>
         <p>${L('General information only. It does not replace advice from your own health practitioner.','网站内容仅供一般了解，不能代替你自己的医生或治疗师的建议。')}</p></div>
       <div class="foot-col"><h5>${L("Women's health",'妇科')}</h5>${ORDER.map(f=>`<a href="${f}">${t(P[f].nav)}</a>`).join('')}</div>
       ${exploreCol('../index.html')}
     </div>
-    <div class="foot-bottom"><span>© 2026 意針堂 Attuned Acupuncture &amp; Chinese Medicine</span><span>${L('AHPRA Registered Acupuncturist · Brisbane','AHPRA 注册针灸师 · Brisbane')}</span></div>
+    <div class="foot-bottom"><span>© 2026 意針堂 Yi’s Healing Path</span><span>${L('AHPRA Registered Acupuncturist · Brisbane','AHPRA 注册针灸师 · Brisbane')}</span></div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
@@ -155,7 +155,7 @@ writeFileSync('womens-health/index.html', head(hub) + `
 // 首页：只改几处
 let h = readFileSync(existsSync('source/home.html') ? 'source/home.html' : '/home/claude/renyi2026-ai/yizhentang-website/index.html','utf8');
 const sub = (a,b2) => { if (!h.includes(a)) throw new Error('首页找不到：'+a.slice(0,70)); h = h.replace(a, () => b2); };
-h = h.replace('<span data-en>Attuned<br>','<span data-en>Attuned <br>').replace('<br>Chinese&nbsp;Medicine',' <br>Chinese&nbsp;Medicine').replace('<span data-zh>意針堂<br>','<span data-zh>意針堂 <br>');
+h = h.replace('<span data-en>Attuned<br>','<span data-en><span class="nm">Yi’s Healing Path</span> ').replace('<br>Chinese&nbsp;Medicine',' <br>Chinese&nbsp;Medicine').replace('<span data-zh>意針堂<br>','<span data-zh>意針堂 <br>');
 h = h.replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="assets/site.css">\n<link rel="stylesheet" href="assets/pages.css">');
 { const n = h.length; h = h.replace(/(<nav class="menu">)[\s\S]*?(\s*<div class="lang-toggle">)/, (m,x,y) => `${x}\n      ${menuItems('','womens-health/',false)}${y}`); if (h.length === n) throw new Error('首页菜单没找到'); }
 sub(`Specialising in women's health and gynaecology, guiding`, `With a focus on women's health, guiding`);
@@ -200,8 +200,9 @@ h = h.replace(/function setLang\(lang\)\{[\s\S]*?\n\}\n/, '').replace(/document\
 sub(`<script>\n`, `<script src="assets/site.js"></script>\n<script>\n`);
 h = h.replace(/(<div class="portrait">\s*<img src=")data:image\/jpeg;base64,[^"]+/, '$1assets/yi-ren.jpg');
 h = h.replace(/(<h1[\s\S]*?)<span class="amp-bg">&amp;<\/span>/, '$1').replace(/(<h1[\s\S]{0,400}?)Acupuncture(?=\s*(<br>|<\/?span|$|\s))/, '$1Acupuncture &amp;');
-h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1<span>Attuned Acupuncture</span> <span>&amp; Chinese Medicine</span>');
-const ht = (h.match(/<title>([^<]*)/)||[])[1]?.replace(/&amp;/g,'&') || 'Attuned Acupuncture & Chinese Medicine';
+h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1Yi’s Healing Path');
+h = h.replace(/<title>[^<]*/, '<title>意針堂 Yi’s Healing Path | Acupuncture &amp; Chinese Medicine, Brisbane').replaceAll('Attuned Acupuncture &amp; Chinese Medicine','Yi’s Healing Path');
+const ht = (h.match(/<title>([^<]*)/)||[])[1]?.replace(/&amp;/g,'&') || '意針堂 Yi’s Healing Path';
 h = h.replace(/\s*<link rel="icon"[^>]*>/g,'').replace('</head>', () => `<link rel="icon" href="assets/favicon.svg">\n<link rel="apple-touch-icon" href="assets/touch-icon.png">\n${share(ht,'Chinese medicine and acupuncture in Brisbane, with a focus on women\'s health.','')}\n</head>`);
 { // 妇科放到“特别关注领域”第一条
   const it = h.match(/ {10}<div class="interest-item">[\s\S]*?<\/div>\n/g); if (it?.length !== 4) throw new Error('特别关注领域条数不对');
@@ -219,9 +220,9 @@ writeFileSync('index.html', h);
 // 给搜索引擎的网站地图，和找不到页面时的提示页
 const urls = ['', 'womens-health/', ...pages.map(p=>'womens-health/'+p.file)];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${SITE.url}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync('robots.txt', `User-agent: *\nDisallow: /admin/\nSitemap: ${SITE.url}/sitemap.xml\n`);
+writeFileSync('robots.txt', `User-agent: *\nDisallow: /admin/\nDisallow: /source/\nSitemap: ${SITE.url}/sitemap.xml\n`);
 writeFileSync('404.html', `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | 意針堂 Attuned Acupuncture</title><meta name="robots" content="noindex">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | 意針堂 Yi’s Healing Path</title><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&family=Cormorant+Garamond:wght@600&family=Spectral&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/pages.css"><link rel="icon" href="/assets/favicon.svg"></head>
 <body class="lang-en"><main id="main" class="pg"><section class="sec"><div class="wrap"><h1>${L("This path doesn't lead anywhere",'这条路走不通')}</h1><p class="sub">${L('The page may have moved. The home page is a good place to start again.','页面可能搬走了，回首页重新找找看。')}</p><div class="btns"><a class="pbtn" href="/">${L('Back to home','回首页')}</a></div></div></section></main><script src="/assets/site.js"></script></body></html>
 `);

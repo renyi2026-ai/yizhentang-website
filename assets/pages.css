@@ -416,3 +416,4 @@ section[id]{scroll-margin-top:75px}@media(max-width:860px){section[id]{scroll-ma
   .ph+section::before{-webkit-mask-image:none;mask-image:none;height:clamp(60px,7vw,100px)}
 }
 @media(max-width:520px){.row:not(:has(.y)){display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}.row:not(:has(.y)) .mini,.row:not(:has(.y)) .mini img{width:100%}.row:not(:has(.y)) .mini img{height:auto;aspect-ratio:9/16;object-fit:cover}}
+.hero h1 .nm{display:block}

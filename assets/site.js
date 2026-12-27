@@ -1,6 +1,7 @@
-/* 所有页面共用：中英切换（跨页面记住）、手机菜单、小封面点开播放 */
+/* 所有页面共用：中英切换（同一次浏览里跨页面记住，重新打开回到英文）、手机菜单、小封面点开播放 */
 {
   const store = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
+  const visit = { get(k){ try{ return sessionStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ sessionStorage.setItem(k,v) }catch(e){} } };
   const $ = (s,r=document) => r.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
 
   /* ---- 语言 ---- */
@@ -10,9 +11,9 @@
     document.documentElement.lang = lang==='zh' ? 'zh' : 'en';
     $('#btn-zh')?.classList.toggle('on', lang==='zh');
     $('#btn-en')?.classList.toggle('on', lang!=='zh');
-    store.set('lang', lang);
+    visit.set('lang', lang);
   };
-  if (store.get('lang')==='zh') setLang('zh');
+  if (visit.get('lang')==='zh') setLang('zh');
 
   /* ---- 手机菜单 ---- */
   const burger = $('.hamburger'), menu = $('.menu');
