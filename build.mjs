@@ -78,7 +78,7 @@ ${share(p.title,p.desc,'womens-health/'+(p===hub?'':p.file))}
 const foot = `
 <section class="sec who"><div class="wrap">
   <img class="me" src="../assets/yi-ren.jpg" alt="Yi Ren" width="150" height="186" loading="lazy">
-  <div><h2>${L('Yi Ren, Acupuncturist','任怡，注册针灸师')}</h2>
+  <div><h2>${L('Yi Ren, Acupuncturist','任意，注册针灸师')}</h2>
   <p>${L('AHPRA-registered, seeing people at TLC Acupuncture in Brisbane, in English and Mandarin. Bring your questions, your chart, or just a rough idea of your dates.','AHPRA 注册针灸师，在布里斯班 TLC Acupuncture 出诊，中英文都可以。带上你的问题、体温表，或者大概记得的日期就好。')}</p></div>
   <div class="btns"><a class="pbtn" href="${TLC}" target="_blank" rel="noopener">${L('Book at TLC Acupuncture','在 TLC 预约')}</a></div>
 </div></section>
@@ -184,7 +184,7 @@ const svc = `<section class="svc" id="services"><div class="wrap">
 const tel = clinicPhone.replace(/\s/g,'');
 const contact = `<section class="contact" id="contact"><div class="wrap contact-grid">
     <div><p class="sec-tag">${L('Contact','联系我们')}</p><h2>${L('Book or ask a question','预约和咨询')}</h2>
-      <p class="sub">${L('Yi sees people at TLC Acupuncture in Brisbane, in English and Mandarin. Book online, or call the clinic and ask for Yi Ren.','任怡在布里斯班的 TLC Acupuncture 出诊，中英文都可以。你可以在线预约，也可以打电话给诊所，说找 Yi Ren。')}</p>
+      <p class="sub">${L('Yi sees people at TLC Acupuncture in Brisbane, in English and Mandarin. Book online, or call the clinic and ask for Yi Ren.','任意（Yi Ren）在布里斯班的 TLC Acupuncture 出诊，中英文都可以。你可以在线预约，也可以打电话给诊所，说找 Yi Ren。')}</p>
       <div class="btns"><a class="pbtn" href="${TLC}" target="_blank" rel="noopener">${L('Book at TLC Acupuncture','在 TLC 预约')}</a><a class="pbtn line" href="tel:${tel}">${L('Call '+clinicPhone,'致电 '+clinicPhone)}</a></div></div>
     <div class="places">${places.map(x=>`<div><h3>${t(x.t)}</h3><p class="when">${t(x.n)}</p><p>${x.a}</p><a class="lk" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent('TLC Acupuncture '+x.a)}" target="_blank" rel="noopener">${L('Open in Maps','在地图里打开')}</a></div>`).join('')}</div>
   </div></section>`;
