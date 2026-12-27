@@ -1,0 +1,8 @@
+{
+  "pcos":       { "en": "PCOS / PMOS",         "zh": "多囊卵巢综合征（PCOS / PMOS）" },
+  "fertility":  { "en": "Fertility",           "zh": "备孕与不孕" },
+  "periods":    { "en": "Periods",             "zh": "月经问题" },
+  "metabolism": { "en": "Insulin resistance",  "zh": "胰岛素抵抗" },
+  "points":     { "en": "Channels and points", "zh": "经络与穴位" },
+  "herbs":      { "en": "Chinese herbs",       "zh": "中药" }
+}

@@ -39,6 +39,8 @@ const CATS = [
 const ORDER = ['periods.html','pms.html','trying-to-conceive.html'];
 // ---- 长文章：content/articles.json 写日期、图、旁边的小视频；正文在 content/articles/名字.en.md 和 .zh.md ----
 const ARTS = JSON.parse(readFileSync('content/articles.json','utf8'));
+const TAGS = JSON.parse(readFileSync('content/tags.json','utf8'));   // 主题标签：文章在 articles.json 里用 tags 写名字
+for (const a of ARTS) for (const k of a.tags||[]) if (!TAGS[k]) throw new Error(`${a.slug} 的标签没有定义：${k}`);
 // 写了 parent 的是“深入篇”：从主文章里点进去，也放在知识分享的“同行交流”里；不出现在妇科总页和页脚
 const TOP = ARTS.filter(a => !a.parent);
 const comments = peer => !process.env.PREVIEW ? '' : `<section class="cmts" id="comments"><h2>${peer?L('Discussion','同行讨论'):L('Comments','留言')}</h2>
@@ -198,7 +200,7 @@ const slot = v => { if (typeof v==='string') { const x=V[v]; return `<button cla
 const both = (en,zh) => `<div class="lg" data-en>${en}</div><div class="lg" data-zh lang="zh">${zh}</div>`;
 for (const a of ARTS) {
   const up = ARTS.find(x=>x.slug===a.parent), subs = ARTS.filter(x=>x.parent===a.slug);
-  const ld = { '@context':'https://schema.org','@type':'Article', headline:a.title.en, alternativeHeadline:a.title.zh, description:a.lead.en, abstract:a.en.abs.replace(/<[^>]+>/g,' ').trim(), datePublished:a.date, inLanguage:['en','zh'], image:SITE.url+a.images[0], author:{'@type':'Person',name:'Yi Ren',jobTitle:'Acupuncturist (AHPRA registered)'} };
+  const ld = { '@context':'https://schema.org','@type':'Article', headline:a.title.en, alternativeHeadline:a.title.zh, description:a.lead.en, abstract:a.en.abs.replace(/<[^>]+>/g,' ').trim(), datePublished:a.date, keywords:(a.tags||[]).map(k=>TAGS[k].en), inLanguage:['en','zh'], image:SITE.url+a.images[0], author:{'@type':'Person',name:'Yi Ren',jobTitle:'Acupuncturist (AHPRA registered)'} };
   writeFileSync('womens-health/'+a.file, head({ title:a.title.en+' | Yi Ren, Acupuncturist, Brisbane', desc:a.lead.en, file:a.file }).replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>\n</head>`) + `
 <section class="ph aph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],...(up?[[up.nav,up.file]]:[]),[a.nav]])}
   <h1>${t(a.title).replace(/([^>]*：)([^<]*)/,'<span class="ib">$1</span><span class="ib">$2</span>')}</h1><p class="lead">${t(a.lead)}</p>
@@ -208,6 +210,7 @@ for (const a of ARTS) {
   <details class="toc" open><summary>${L('In this article','这篇讲什么')}</summary><ol>${a.en.secs.map((x,i)=>`<li><a href="#s${i+1}">${L(x.h,a.zh.secs[i].h)}</a>${up && x.subs.length>2 ? both(...[x,a.zh.secs[i]].map(y=>y.subs.map(([id,h])=>`<a class="tsub" href="#${id}">${e(h)}</a>`).join(''))) : ''}</li>`).join('')}</ol></details>
   ${a.en.secs.map((x,i)=>{ const vs=a.videos[i+1]; return `<section class="as${vs?' has':''}" id="s${i+1}"><h2>${L(x.h,a.zh.secs[i].h)}</h2>${vs?`<aside aria-label="Videos"><div class="stick">${vs.map(slot).join('')}</div></aside>`:''}<div class="tx">${both(x.html,a.zh.secs[i].html)}</div></section>`; }).join('\n  ')}
   ${subs.length?`<section class="deeper"><h2>${L('Go deeper','想再深入一点')}</h2>${subs.map(x=>`<a href="${x.file}"><b>${t(x.title)}</b><span class="n">${t(x.card)}</span><span class="m">${L(`Written for practitioners, ${x.mins.en} min read`,`写给同行，约 ${x.mins.zh} 分钟`)}</span></a>`).join('')}</section>`:''}
+  ${a.tags?.length?`<nav class="topics" aria-label="Topics"><b>${L('Topics','相关主题')}</b><span class="tags">${a.tags.map(k=>`<a href="../index.html#tag-${k}">${t(TAGS[k])}</a>`).join('')}</span></nav>`:''}
   <div class="end">${both(`<p>${a.en.end}</p>`,`<p>${a.zh.end}</p>`)}<p>${up?`<a class="lk" href="${up.file}">${L('Back to the main article','回到主文章')}</a><a class="lk" style="margin-left:26px" href="../index.html#journal-peers">${L('More for practitioners','更多同行交流')}</a>`:`<a class="lk" href="../index.html#journal">${L('More from the journal','回到知识分享')}</a>`}</p></div>
 ${comments(up)}</div>${THEATRE}</article>
 <section class="sec"><div class="wrap"><h2>${L("More in women's health",'妇科里的其他内容')}</h2><div class="more">${a.related.map(tile).join('')}</div></div></section>
@@ -288,8 +291,8 @@ h = h.replace('<span data-en>The Practitioner</span><span data-zh>关于医师</
 h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600');
 { // 知识分享：像博客一样按日期排，最新一篇放大；长文章点开是单独一页
   const rep = (re,b2) => { const n = h; h = h.replace(re, () => b2); if (h === n) throw new Error('知识分享的脚本没对上：'+re); };
-  const list = ARTS.map(a => ({ peer:!!a.parent, slug:a.slug, date:a.date, category:a.category, url:`womens-health/${a.file}`, cover:a.cover.replace(/^\//,''), title_en:a.title.en, title_zh:a.title.zh, excerpt_en:a.lead.en, excerpt_zh:a.lead.zh, min_en:a.mins.en, min_zh:a.mins.zh }));
-  rep(/let POSTS_CACHE = \[\];/, `let POSTS_CACHE = [];\nconst ARTICLES = ${JSON.stringify(list)};`);
+  const list = ARTS.map(a => ({ peer:!!a.parent, slug:a.slug, tags:a.tags||[], date:a.date, category:a.category, url:`womens-health/${a.file}`, cover:a.cover.replace(/^\//,''), title_en:a.title.en, title_zh:a.title.zh, excerpt_en:a.lead.en, excerpt_zh:a.lead.zh, min_en:a.mins.en, min_zh:a.mins.zh }));
+  rep(/let POSTS_CACHE = \[\];/, `let POSTS_CACHE = [];\nconst ARTICLES = ${JSON.stringify(list)};\nconst TAGS = ${JSON.stringify(TAGS)};`);
   rep(/const list=Array\.isArray\(raw\)\?raw:\(raw\.posts\|\|\[\]\);/, 'const list=[...ARTICLES,...(Array.isArray(raw)?raw:(raw.posts||[]))];');
   rep(/const en=dt\.toLocaleDateString\([^;]*;\s*const zh=[^;]*;/, "const en=dt.toLocaleDateString('en-AU',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}); const zh=dt.getUTCFullYear()+'年'+(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日';");
   rep(/function renderCards\(\)\{[\s\S]*?\n\}\n/, `function renderCards(){
@@ -299,11 +302,13 @@ h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant
   const two=(en,zh)=>'<span data-en>'+en+'</span><span data-zh>'+zh+'</span>';
   grid.innerHTML=list.map((p,i)=>{
     const gi=POSTS_CACHE.indexOf(p), d=fmtDate(p.date), c=CATEGORIES[p.category];
-    return '<a class="entry'+(i?'':' lead')+'" '+(p.url?'href="'+p.url+'"':'href="#journal" onclick="openPost('+gi+');return false"')+'>'
+    const go=p.url?'href="'+p.url+'"':'href="#journal" onclick="openPost('+gi+');return false"';
+    return '<article class="entry'+(i?'':' lead')+'">'
       +'<time datetime="'+p.date+'">'+two(d.en,d.zh)+'</time>'
       +'<span class="pic">'+(p.cover?'<img src="'+p.cover+'" alt="">':'<span class="ch">'+(p.char||'針')+'</span>')+'</span>'
       +'<span class="tx"><span class="who'+(p.peer?' pro':'')+'">'+(p.peer?two('For practitioners','同行交流 · 适合专业人士'):two('For everyone','科普 · 适合大众'))+'</span>'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
-      +'<h3>'+two(esc(p.title_en),esc(p.title_zh).replace(/^(.*：)(.*)$/,"<span class=ib>$1</span><span class=ib>$2</span>"))+'</h3><span class="ex">'+two(esc(p.excerpt_en||''),esc(p.excerpt_zh||''))+'</span></span></a>';
+      +'<h3><a '+go+'>'+two(esc(p.title_en),esc(p.title_zh).replace(/^(.*：)(.*)$/,"<span class=ib>$1</span><span class=ib>$2</span>"))+'</a></h3><span class="ex">'+two(esc(p.excerpt_en||''),esc(p.excerpt_zh||''))+'</span>'
+      +((p.tags||[]).some(k=>TAGS[k])?'<span class="tags">'+p.tags.filter(k=>TAGS[k]).map(k=>'<a href="#tag-'+k+'"'+(k===TAG?' class="on" aria-current="true"':'')+' onclick="setTag(\\''+k+'\\',true);return false">'+two(TAGS[k].en,TAGS[k].zh)+'</a>').join('')+'</span>':'')+'</span></article>';
   }).join('');
 }
 `);
@@ -313,21 +318,34 @@ h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant
   rep(/const used=new Set\(POSTS_CACHE\.map/, 'const used=new Set(POSTS_CACHE.filter(inView).map');
   rep(/let CURRENT_CAT = "all";/, `let CURRENT_CAT = "all";
 let VIEW = location.hash==='#journal-peers' ? 2 : 0;   // 0 全部  1 科普  2 同行交流
-const inView = p => !VIEW || !!p.peer===(VIEW===2);
+const tagOf = h => { const k=(h.match(/^#tag-([\\w-]+)$/)||[])[1]; return k&&Object.hasOwn(TAGS,k)?k:''; };
+let TAG = tagOf(location.hash);   // 点了主题标签，就只看这个主题的文章
+const inView = p => TAG ? (p.tags||[]).includes(TAG) : !VIEW || !!p.peer===(VIEW===2);
+function showTag(){
+  const el=document.getElementById('jtag'); el.hidden=!TAG; if(!TAG) return;
+  const n=POSTS_CACHE.filter(inView).length, x=TAGS[TAG];
+  el.innerHTML='<span data-en>Topic: <b>'+x.en+'</b>, '+n+(n===1?' article':' articles')+'</span><span data-zh>主题：<b>'+x.zh+'</b>，'+n+' 篇</span><button type="button" onclick="setView(0)"><span data-en>Show all articles</span><span data-zh>看全部文章</span></button>';
+}
+function setTag(k,go){
+  setView(0); TAG=k; history.replaceState(null,'','#tag-'+k);
+  if(POSTS_CACHE.length){ renderCatFilter(); renderCards(); showTag(); }
+  if(go) document.getElementById('journal').scrollIntoView();
+}
 function setView(v,go){
-  VIEW=v; CURRENT_CAT='all';
+  if(TAG){ TAG=''; history.replaceState(null,'','#journal'); }
+  VIEW=v; CURRENT_CAT='all'; showTag();
   document.querySelectorAll('.jtabs button').forEach((b,i)=>{ b.classList.toggle('on',i===v); b.setAttribute('aria-pressed',i===v); });
-  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=i!==v; });
+  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=i+1!==v; });
   if(POSTS_CACHE.length){ renderCatFilter(); renderCards(); }
   if(go) document.getElementById('journal').scrollIntoView();
 }
-addEventListener('hashchange',()=>{ if(location.hash==='#journal-peers') setView(2,true); else if(location.hash==='#journal') setView(0); });`);
+addEventListener('hashchange',()=>{ const k=tagOf(location.hash); if(k) setTag(k,true); else if(location.hash==='#journal-peers') setView(2,true); else if(location.hash==='#journal') setView(0); });`);
   rep(/<div class="cat-filter" id="catFilter"><\/div>/, `<div class="jtabs" role="group" aria-label="Journal sections"><button type="button" class="on" aria-pressed="true" onclick="setView(0)">${L('All','全部')}</button><button type="button" aria-pressed="false" onclick="setView(1)">${L('For everyone','科普')}</button><button type="button" aria-pressed="false" onclick="setView(2)">${L('For practitioners','同行交流')}</button></div>
-    <p class="jnote">${L('Each article is marked for who it is written for.','每一篇都标注了适合谁看。')}</p>
     <p class="jnote" hidden>${L('Plain explanations of common conditions, and how I treat them.','用平常的话讲常见的问题，还有我怎么治。')}</p>
     <p class="jnote" hidden>${L("How I tell patterns apart, choose points and think about herbs. If you are here about your own health, please start with “For everyone”.",'讲我怎么辨证、选穴和考虑用药。如果你是来了解自己的情况，请先看「科普」。')}</p>
+    <p class="jtag" id="jtag" hidden></p>
     <div class="cat-filter" id="catFilter"></div>`);
-  rep(/\nloadPosts\(\);/, `\nif(VIEW) addEventListener('load',()=>setView(VIEW,true));\nloadPosts();`);
+  rep(/\nloadPosts\(\);/, `\nif(TAG) addEventListener('load',()=>{ const k=TAG; let n=0; (function go(){ if(!POSTS_CACHE.length&&n++<40) return setTimeout(go,100); setTag(k,true); })(); });\nelse if(VIEW) addEventListener('load',()=>setView(VIEW,true));\nloadPosts();`);
 }
 h = h.replaceAll("'Cormorant Garamond',serif","'Cormorant Garamond','Noto Serif SC',serif");   // 中文标题也用衬线字
 writeFileSync('index.html', h);

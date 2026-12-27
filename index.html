@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=dab716c9">
-<link rel="stylesheet" href="assets/pages.css?v=0cabc125">
+<link rel="stylesheet" href="assets/pages.css?v=35f0fda6">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <meta name="robots" content="noindex">
@@ -179,9 +179,9 @@
       </div>
     </div>
     <div class="jtabs" role="group" aria-label="Journal sections"><button type="button" class="on" aria-pressed="true" onclick="setView(0)"><span data-en>All</span><span data-zh>全部</span></button><button type="button" aria-pressed="false" onclick="setView(1)"><span data-en>For everyone</span><span data-zh>科普</span></button><button type="button" aria-pressed="false" onclick="setView(2)"><span data-en>For practitioners</span><span data-zh>同行交流</span></button></div>
-    <p class="jnote"><span data-en>Each article is marked for who it is written for.</span><span data-zh>每一篇都标注了适合谁看。</span></p>
     <p class="jnote" hidden><span data-en>Plain explanations of common conditions, and how I treat them.</span><span data-zh>用平常的话讲常见的问题，还有我怎么治。</span></p>
     <p class="jnote" hidden><span data-en>How I tell patterns apart, choose points and think about herbs. If you are here about your own health, please start with “For everyone”.</span><span data-zh>讲我怎么辨证、选穴和考虑用药。如果你是来了解自己的情况，请先看「科普」。</span></p>
+    <p class="jtag" id="jtag" hidden></p>
     <div class="cat-filter" id="catFilter"></div>
     <div class="entries" id="blogGrid">
       <p class="journal-empty"><span data-en>Loading…</span><span data-zh>加载中…</span></p>
@@ -245,7 +245,8 @@
 /* 文章来自 posts/ 文件夹，由写作后台(Decap CMS)生成。
    posts/index.json 是文章清单；每篇文章是一个 .json 文件。 */
 let POSTS_CACHE = [];
-const ARTICLES = [{"peer":false,"slug":"pcos","date":"2026-12-27","category":"womens","url":"womens-health/pcos.html","cover":"art/articles/pcos-cover.jpg","title_en":"PCOS, now called PMOS: how Chinese medicine treats it","title_zh":"多囊卵巢综合征（PCOS）：中医怎么治","excerpt_en":"How I look at this condition, what acupuncture and herbs are doing, how I plan a course of treatment, roughly how long it takes, and why it matters beyond having a baby.","excerpt_zh":"我怎么看这个病，针灸和中药在做什么，一个疗程怎么安排，大概要多久，还有为什么它不只是备孕的事。","min_en":17,"min_zh":13},{"peer":true,"slug":"pcos-in-depth","date":"2026-12-27","category":"womens","url":"womens-health/pcos-in-depth.html","cover":"art/articles/pcos-in-depth-cover.jpg","title_en":"PCOS in more depth: patterns, points, herbs and research","title_zh":"多囊卵巢综合征（PCOS）深入篇：辨证、穴位、方药和研究","excerpt_en":"How I look at PCOS in the clinic: the questions I ask, how I tell the patterns apart, how I choose points, and how I think about herbs. Written for practitioners, and for anyone who wants to read further.","excerpt_zh":"我在诊室里怎么看多囊卵巢综合征：怎么问病史，怎么辨证，怎么选穴，用药怎么考虑。写给同行，也写给想多了解一些的人。","min_en":24,"min_zh":17}];
+const ARTICLES = [{"peer":false,"slug":"pcos","tags":["pcos","fertility","periods","metabolism"],"date":"2026-12-27","category":"womens","url":"womens-health/pcos.html","cover":"art/articles/pcos-cover.jpg","title_en":"PCOS, now called PMOS: how Chinese medicine treats it","title_zh":"多囊卵巢综合征（PCOS）：中医怎么治","excerpt_en":"How I look at this condition, what acupuncture and herbs are doing, how I plan a course of treatment, roughly how long it takes, and why it matters beyond having a baby.","excerpt_zh":"我怎么看这个病，针灸和中药在做什么，一个疗程怎么安排，大概要多久，还有为什么它不只是备孕的事。","min_en":17,"min_zh":13},{"peer":true,"slug":"pcos-in-depth","tags":["pcos","fertility","periods","points","herbs"],"date":"2026-12-27","category":"womens","url":"womens-health/pcos-in-depth.html","cover":"art/articles/pcos-in-depth-cover.jpg","title_en":"PCOS in more depth: patterns, points, herbs and research","title_zh":"多囊卵巢综合征（PCOS）深入篇：辨证、穴位、方药和研究","excerpt_en":"How I look at PCOS in the clinic: the questions I ask, how I tell the patterns apart, how I choose points, and how I think about herbs. Written for practitioners, and for anyone who wants to read further.","excerpt_zh":"我在诊室里怎么看多囊卵巢综合征：怎么问病史，怎么辨证，怎么选穴，用药怎么考虑。写给同行，也写给想多了解一些的人。","min_en":24,"min_zh":17}];
+const TAGS = {"pcos":{"en":"PCOS / PMOS","zh":"多囊卵巢综合征（PCOS / PMOS）"},"fertility":{"en":"Fertility","zh":"备孕与不孕"},"periods":{"en":"Periods","zh":"月经问题"},"metabolism":{"en":"Insulin resistance","zh":"胰岛素抵抗"},"points":{"en":"Channels and points","zh":"经络与穴位"},"herbs":{"en":"Chinese herbs","zh":"中药"}};
 
 function isZhLang(){return document.body.classList.contains('lang-zh')}
 function fmtDate(d){ if(!d) return ''; try{ const dt=new Date(d);
@@ -268,15 +269,28 @@ const CATEGORIES = {
 };
 let CURRENT_CAT = "all";
 let VIEW = location.hash==='#journal-peers' ? 2 : 0;   // 0 全部  1 科普  2 同行交流
-const inView = p => !VIEW || !!p.peer===(VIEW===2);
+const tagOf = h => { const k=(h.match(/^#tag-([\w-]+)$/)||[])[1]; return k&&Object.hasOwn(TAGS,k)?k:''; };
+let TAG = tagOf(location.hash);   // 点了主题标签，就只看这个主题的文章
+const inView = p => TAG ? (p.tags||[]).includes(TAG) : !VIEW || !!p.peer===(VIEW===2);
+function showTag(){
+  const el=document.getElementById('jtag'); el.hidden=!TAG; if(!TAG) return;
+  const n=POSTS_CACHE.filter(inView).length, x=TAGS[TAG];
+  el.innerHTML='<span data-en>Topic: <b>'+x.en+'</b>, '+n+(n===1?' article':' articles')+'</span><span data-zh>主题：<b>'+x.zh+'</b>，'+n+' 篇</span><button type="button" onclick="setView(0)"><span data-en>Show all articles</span><span data-zh>看全部文章</span></button>';
+}
+function setTag(k,go){
+  setView(0); TAG=k; history.replaceState(null,'','#tag-'+k);
+  if(POSTS_CACHE.length){ renderCatFilter(); renderCards(); showTag(); }
+  if(go) document.getElementById('journal').scrollIntoView();
+}
 function setView(v,go){
-  VIEW=v; CURRENT_CAT='all';
+  if(TAG){ TAG=''; history.replaceState(null,'','#journal'); }
+  VIEW=v; CURRENT_CAT='all'; showTag();
   document.querySelectorAll('.jtabs button').forEach((b,i)=>{ b.classList.toggle('on',i===v); b.setAttribute('aria-pressed',i===v); });
-  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=i!==v; });
+  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=i+1!==v; });
   if(POSTS_CACHE.length){ renderCatFilter(); renderCards(); }
   if(go) document.getElementById('journal').scrollIntoView();
 }
-addEventListener('hashchange',()=>{ if(location.hash==='#journal-peers') setView(2,true); else if(location.hash==='#journal') setView(0); });
+addEventListener('hashchange',()=>{ const k=tagOf(location.hash); if(k) setTag(k,true); else if(location.hash==='#journal-peers') setView(2,true); else if(location.hash==='#journal') setView(0); });
 
 async function loadPosts(){
   const grid=document.getElementById('blogGrid');
@@ -317,11 +331,13 @@ function renderCards(){
   const two=(en,zh)=>'<span data-en>'+en+'</span><span data-zh>'+zh+'</span>';
   grid.innerHTML=list.map((p,i)=>{
     const gi=POSTS_CACHE.indexOf(p), d=fmtDate(p.date), c=CATEGORIES[p.category];
-    return '<a class="entry'+(i?'':' lead')+'" '+(p.url?'href="'+p.url+'"':'href="#journal" onclick="openPost('+gi+');return false"')+'>'
+    const go=p.url?'href="'+p.url+'"':'href="#journal" onclick="openPost('+gi+');return false"';
+    return '<article class="entry'+(i?'':' lead')+'">'
       +'<time datetime="'+p.date+'">'+two(d.en,d.zh)+'</time>'
       +'<span class="pic">'+(p.cover?'<img src="'+p.cover+'" alt="">':'<span class="ch">'+(p.char||'針')+'</span>')+'</span>'
       +'<span class="tx"><span class="who'+(p.peer?' pro':'')+'">'+(p.peer?two('For practitioners','同行交流 · 适合专业人士'):two('For everyone','科普 · 适合大众'))+'</span>'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
-      +'<h3>'+two(esc(p.title_en),esc(p.title_zh).replace(/^(.*：)(.*)$/,"<span class=ib>$1</span><span class=ib>$2</span>"))+'</h3><span class="ex">'+two(esc(p.excerpt_en||''),esc(p.excerpt_zh||''))+'</span></span></a>';
+      +'<h3><a '+go+'>'+two(esc(p.title_en),esc(p.title_zh).replace(/^(.*：)(.*)$/,"<span class=ib>$1</span><span class=ib>$2</span>"))+'</a></h3><span class="ex">'+two(esc(p.excerpt_en||''),esc(p.excerpt_zh||''))+'</span>'
+      +((p.tags||[]).some(k=>TAGS[k])?'<span class="tags">'+p.tags.filter(k=>TAGS[k]).map(k=>'<a href="#tag-'+k+'"'+(k===TAG?' class="on" aria-current="true"':'')+' onclick="setTag(\''+k+'\',true);return false">'+two(TAGS[k].en,TAGS[k].zh)+'</a>').join('')+'</span>':'')+'</span></article>';
   }).join('');
 }
 
@@ -417,7 +433,8 @@ function mdToHtml(md){
   return html;
 }
 
-if(VIEW) addEventListener('load',()=>setView(VIEW,true));
+if(TAG) addEventListener('load',()=>{ const k=TAG; let n=0; (function go(){ if(!POSTS_CACHE.length&&n++<40) return setTimeout(go,100); setTag(k,true); })(); });
+else if(VIEW) addEventListener('load',()=>setView(VIEW,true));
 loadPosts();
 </script>
 
