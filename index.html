@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=dab716c9">
-<link rel="stylesheet" href="assets/pages.css?v=a593f8e3">
+<link rel="stylesheet" href="assets/pages.css?v=0cabc125">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <meta name="robots" content="noindex">
@@ -178,8 +178,9 @@
         <p class="sub" style="margin-top:14px"><span data-en>Reflections from practice and summaries of current research, updated as I go.</span><span data-zh>来自临床的思考与当前研究整理，持续更新。</span></p>
       </div>
     </div>
-    <div class="jtabs" role="group" aria-label="Journal sections"><button type="button" class="on" aria-pressed="true" onclick="setPeer(false)"><span data-en>For everyone</span><span data-zh>科普</span></button><button type="button" aria-pressed="false" onclick="setPeer(true)"><span data-en>For practitioners</span><span data-zh>同行交流</span></button></div>
-    <p class="jnote"><span data-en>Plain explanations of common conditions, and how I treat them.</span><span data-zh>用平常的话讲常见的问题，还有我怎么治。</span></p>
+    <div class="jtabs" role="group" aria-label="Journal sections"><button type="button" class="on" aria-pressed="true" onclick="setView(0)"><span data-en>All</span><span data-zh>全部</span></button><button type="button" aria-pressed="false" onclick="setView(1)"><span data-en>For everyone</span><span data-zh>科普</span></button><button type="button" aria-pressed="false" onclick="setView(2)"><span data-en>For practitioners</span><span data-zh>同行交流</span></button></div>
+    <p class="jnote"><span data-en>Each article is marked for who it is written for.</span><span data-zh>每一篇都标注了适合谁看。</span></p>
+    <p class="jnote" hidden><span data-en>Plain explanations of common conditions, and how I treat them.</span><span data-zh>用平常的话讲常见的问题，还有我怎么治。</span></p>
     <p class="jnote" hidden><span data-en>How I tell patterns apart, choose points and think about herbs. If you are here about your own health, please start with “For everyone”.</span><span data-zh>讲我怎么辨证、选穴和考虑用药。如果你是来了解自己的情况，请先看「科普」。</span></p>
     <div class="cat-filter" id="catFilter"></div>
     <div class="entries" id="blogGrid">
@@ -266,15 +267,16 @@ const CATEGORIES = {
   research:      {en:"Research Notes",        zh:"研究笔记"}
 };
 let CURRENT_CAT = "all";
-let PEER = location.hash==='#journal-peers';
-function setPeer(v,go){
-  PEER=v; CURRENT_CAT='all';
-  document.querySelectorAll('.jtabs button').forEach((b,i)=>{ const on=(i===1)===v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
-  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=(i===1)!==v; });
+let VIEW = location.hash==='#journal-peers' ? 2 : 0;   // 0 全部  1 科普  2 同行交流
+const inView = p => !VIEW || !!p.peer===(VIEW===2);
+function setView(v,go){
+  VIEW=v; CURRENT_CAT='all';
+  document.querySelectorAll('.jtabs button').forEach((b,i)=>{ b.classList.toggle('on',i===v); b.setAttribute('aria-pressed',i===v); });
+  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=i!==v; });
   if(POSTS_CACHE.length){ renderCatFilter(); renderCards(); }
   if(go) document.getElementById('journal').scrollIntoView();
 }
-addEventListener('hashchange',()=>{ if(location.hash==='#journal-peers') setPeer(true,true); else if(location.hash==='#journal') setPeer(false); });
+addEventListener('hashchange',()=>{ if(location.hash==='#journal-peers') setView(2,true); else if(location.hash==='#journal') setView(0); });
 
 async function loadPosts(){
   const grid=document.getElementById('blogGrid');
@@ -295,7 +297,7 @@ async function loadPosts(){
 function renderCatFilter(){
   const bar=document.getElementById('catFilter');
   // 只显示实际有文章的分类
-  const used=new Set(POSTS_CACHE.filter(p=>!!p.peer===PEER).map(p=>p.category).filter(Boolean));
+  const used=new Set(POSTS_CACHE.filter(inView).map(p=>p.category).filter(Boolean));
   if(used.size<2){ bar.innerHTML=''; return; }   // 只有一类文章时不显示分类按钮
   let html=`<button class="cat-btn ${CURRENT_CAT==='all'?'on':''}" onclick="filterCat('all')"><span data-en>All</span><span data-zh>全部</span></button>`;
   Object.keys(CATEGORIES).forEach(key=>{
@@ -310,7 +312,7 @@ function filterCat(key){ CURRENT_CAT=key; renderCatFilter(); renderCards(); }
 
 function renderCards(){
   const grid=document.getElementById('blogGrid');
-  const list=POSTS_CACHE.filter(p=>!!p.peer===PEER&&(CURRENT_CAT==='all'||p.category===CURRENT_CAT));
+  const list=POSTS_CACHE.filter(p=>inView(p)&&(CURRENT_CAT==='all'||p.category===CURRENT_CAT));
   if(!list.length){ grid.innerHTML=emptyMsg(); return; }
   const two=(en,zh)=>'<span data-en>'+en+'</span><span data-zh>'+zh+'</span>';
   grid.innerHTML=list.map((p,i)=>{
@@ -318,7 +320,7 @@ function renderCards(){
     return '<a class="entry'+(i?'':' lead')+'" '+(p.url?'href="'+p.url+'"':'href="#journal" onclick="openPost('+gi+');return false"')+'>'
       +'<time datetime="'+p.date+'">'+two(d.en,d.zh)+'</time>'
       +'<span class="pic">'+(p.cover?'<img src="'+p.cover+'" alt="">':'<span class="ch">'+(p.char||'針')+'</span>')+'</span>'
-      +'<span class="tx">'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
+      +'<span class="tx"><span class="who'+(p.peer?' pro':'')+'">'+(p.peer?two('For practitioners','同行交流 · 适合专业人士'):two('For everyone','科普 · 适合大众'))+'</span>'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
       +'<h3>'+two(esc(p.title_en),esc(p.title_zh).replace(/^(.*：)(.*)$/,"<span class=ib>$1</span><span class=ib>$2</span>"))+'</h3><span class="ex">'+two(esc(p.excerpt_en||''),esc(p.excerpt_zh||''))+'</span></span></a>';
   }).join('');
 }
@@ -415,7 +417,7 @@ function mdToHtml(md){
   return html;
 }
 
-if(PEER) addEventListener('load',()=>setPeer(true,true));
+if(VIEW) addEventListener('load',()=>setView(VIEW,true));
 loadPosts();
 </script>
 

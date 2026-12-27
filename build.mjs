@@ -294,7 +294,7 @@ h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant
   rep(/const en=dt\.toLocaleDateString\([^;]*;\s*const zh=[^;]*;/, "const en=dt.toLocaleDateString('en-AU',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}); const zh=dt.getUTCFullYear()+'年'+(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日';");
   rep(/function renderCards\(\)\{[\s\S]*?\n\}\n/, `function renderCards(){
   const grid=document.getElementById('blogGrid');
-  const list=POSTS_CACHE.filter(p=>!!p.peer===PEER&&(CURRENT_CAT==='all'||p.category===CURRENT_CAT));
+  const list=POSTS_CACHE.filter(p=>inView(p)&&(CURRENT_CAT==='all'||p.category===CURRENT_CAT));
   if(!list.length){ grid.innerHTML=emptyMsg(); return; }
   const two=(en,zh)=>'<span data-en>'+en+'</span><span data-zh>'+zh+'</span>';
   grid.innerHTML=list.map((p,i)=>{
@@ -302,30 +302,32 @@ h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant
     return '<a class="entry'+(i?'':' lead')+'" '+(p.url?'href="'+p.url+'"':'href="#journal" onclick="openPost('+gi+');return false"')+'>'
       +'<time datetime="'+p.date+'">'+two(d.en,d.zh)+'</time>'
       +'<span class="pic">'+(p.cover?'<img src="'+p.cover+'" alt="">':'<span class="ch">'+(p.char||'針')+'</span>')+'</span>'
-      +'<span class="tx">'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
+      +'<span class="tx"><span class="who'+(p.peer?' pro':'')+'">'+(p.peer?two('For practitioners','同行交流 · 适合专业人士'):two('For everyone','科普 · 适合大众'))+'</span>'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
       +'<h3>'+two(esc(p.title_en),esc(p.title_zh).replace(/^(.*：)(.*)$/,"<span class=ib>$1</span><span class=ib>$2</span>"))+'</h3><span class="ex">'+two(esc(p.excerpt_en||''),esc(p.excerpt_zh||''))+'</span></span></a>';
   }).join('');
 }
 `);
   rep(/if\(!POSTS_CACHE\.length\)\{ bar\.innerHTML=''; return; \}/, "if(used.size<2){ bar.innerHTML=''; return; }   // 只有一类文章时不显示分类按钮");
   h = h.replace('class="blog-grid" id="blogGrid"','class="entries" id="blogGrid"');
-  // 知识分享分两类：科普 / 同行交流。地址 #journal-peers 直接打开第二类
-  rep(/const used=new Set\(POSTS_CACHE\.map/, 'const used=new Set(POSTS_CACHE.filter(p=>!!p.peer===PEER).map');
+  // 主页上全部显示，每篇标注适合谁看；也可以只看科普或只看同行交流。地址 #journal-peers 直接打开同行交流
+  rep(/const used=new Set\(POSTS_CACHE\.map/, 'const used=new Set(POSTS_CACHE.filter(inView).map');
   rep(/let CURRENT_CAT = "all";/, `let CURRENT_CAT = "all";
-let PEER = location.hash==='#journal-peers';
-function setPeer(v,go){
-  PEER=v; CURRENT_CAT='all';
-  document.querySelectorAll('.jtabs button').forEach((b,i)=>{ const on=(i===1)===v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
-  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=(i===1)!==v; });
+let VIEW = location.hash==='#journal-peers' ? 2 : 0;   // 0 全部  1 科普  2 同行交流
+const inView = p => !VIEW || !!p.peer===(VIEW===2);
+function setView(v,go){
+  VIEW=v; CURRENT_CAT='all';
+  document.querySelectorAll('.jtabs button').forEach((b,i)=>{ b.classList.toggle('on',i===v); b.setAttribute('aria-pressed',i===v); });
+  document.querySelectorAll('.jnote').forEach((n,i)=>{ n.hidden=i!==v; });
   if(POSTS_CACHE.length){ renderCatFilter(); renderCards(); }
   if(go) document.getElementById('journal').scrollIntoView();
 }
-addEventListener('hashchange',()=>{ if(location.hash==='#journal-peers') setPeer(true,true); else if(location.hash==='#journal') setPeer(false); });`);
-  rep(/<div class="cat-filter" id="catFilter"><\/div>/, `<div class="jtabs" role="group" aria-label="Journal sections"><button type="button" class="on" aria-pressed="true" onclick="setPeer(false)">${L('For everyone','科普')}</button><button type="button" aria-pressed="false" onclick="setPeer(true)">${L('For practitioners','同行交流')}</button></div>
-    <p class="jnote">${L('Plain explanations of common conditions, and how I treat them.','用平常的话讲常见的问题，还有我怎么治。')}</p>
+addEventListener('hashchange',()=>{ if(location.hash==='#journal-peers') setView(2,true); else if(location.hash==='#journal') setView(0); });`);
+  rep(/<div class="cat-filter" id="catFilter"><\/div>/, `<div class="jtabs" role="group" aria-label="Journal sections"><button type="button" class="on" aria-pressed="true" onclick="setView(0)">${L('All','全部')}</button><button type="button" aria-pressed="false" onclick="setView(1)">${L('For everyone','科普')}</button><button type="button" aria-pressed="false" onclick="setView(2)">${L('For practitioners','同行交流')}</button></div>
+    <p class="jnote">${L('Each article is marked for who it is written for.','每一篇都标注了适合谁看。')}</p>
+    <p class="jnote" hidden>${L('Plain explanations of common conditions, and how I treat them.','用平常的话讲常见的问题，还有我怎么治。')}</p>
     <p class="jnote" hidden>${L("How I tell patterns apart, choose points and think about herbs. If you are here about your own health, please start with “For everyone”.",'讲我怎么辨证、选穴和考虑用药。如果你是来了解自己的情况，请先看「科普」。')}</p>
     <div class="cat-filter" id="catFilter"></div>`);
-  rep(/\nloadPosts\(\);/, `\nif(PEER) addEventListener('load',()=>setPeer(true,true));\nloadPosts();`);
+  rep(/\nloadPosts\(\);/, `\nif(VIEW) addEventListener('load',()=>setView(VIEW,true));\nloadPosts();`);
 }
 h = h.replaceAll("'Cormorant Garamond',serif","'Cormorant Garamond','Noto Serif SC',serif");   // 中文标题也用衬线字
 writeFileSync('index.html', h);
