@@ -1,34 +1,3 @@
 {
-  "posts": [
-    {
-      "slug": "acupuncture-insomnia",
-      "date": "2026-08-15",
-      "char": "眠",
-      "cover": "",
-      "title_en": "Acupuncture & Insomnia: what the research says",
-      "title_zh": "针灸与失眠：研究怎么说",
-      "excerpt_en": "A look at recent trials on acupuncture for sleep, and how it fits alongside good sleep habits.",
-      "excerpt_zh": "梳理近期针灸改善睡眠的研究，以及它如何与良好的睡眠习惯相配合。",
-      "body_en": "Sleep is one of the most common concerns I see in clinic — trouble falling asleep, waking through the night, or waking unrefreshed. Acupuncture offers a gentle, drug-free way to support the body back toward restful sleep.\n\n## How it may help\n\nFrom a Chinese medicine perspective, insomnia often reflects a disharmony between the Heart and the mind, frequently tied to stress and an overactive nervous system. Treatment aims to calm the mind and restore the body's natural rhythm of activity and rest.\n\nIn modern terms, acupuncture appears to shift the nervous system toward a 'rest-and-digest' state, supporting the body's own ability to wind down.\n\n## What the research suggests\n\nSeveral reviews have found acupuncture may improve sleep quality and reduce the time it takes to fall asleep, with very few side effects. It is often most helpful alongside good sleep habits rather than as a stand-alone fix.\n\n## Simple habits that help\n\n- A consistent sleep and wake time\n- Reducing screens in the hour before bed\n- Gentle movement earlier in the day\n- A calm wind-down routine\n\nIf sleep is a struggle for you, acupuncture may be a supportive part of a wider approach. Feel free to reach out with any questions.",
-      "body_zh": "睡眠是我在诊室最常遇到的困扰之一——入睡困难、夜里易醒，或醒来仍感疲惫。针灸提供一种温和、无药物的方式，帮助身体回到安稳的睡眠。\n\n## 针灸如何帮助\n\n从中医角度看，失眠常反映心神失和，多与压力和过度活跃的神经系统有关。治疗着重于安神定志，恢复身体自然的作息节律。\n\n以现代语言来说，针灸似乎能帮助神经系统转向'休息与消化'的状态，支持身体自我平复的能力。\n\n## 研究怎么说\n\n多篇综述发现，针灸可能改善睡眠质量、缩短入睡时间，且副作用很少。它通常在配合良好睡眠习惯时最有帮助，而非单独使用。\n\n## 有帮助的简单习惯\n\n- 固定的作息时间\n- 睡前一小时减少屏幕\n- 白天早些时候适度活动\n- 平静的睡前放松流程\n\n如果睡眠让你困扰，针灸或许可以作为整体调理的一部分。有任何疑问都欢迎与我联系。",
-      "category": "stress",
-      "tags_en": "Insomnia, Sleep, Anxiety",
-      "tags_zh": "失眠, 睡眠, 焦虑"
-    },
-    {
-      "slug": "understanding-anxiety-tcm",
-      "date": "2026-08-10",
-      "char": "焦",
-      "cover": "",
-      "category": "stress",
-      "tags_en": "Anxiety, Emotions, Qi",
-      "tags_zh": "焦虑, 情志, 气机",
-      "title_en": "Understanding anxiety through a TCM lens",
-      "title_zh": "从中医视角理解焦虑",
-      "excerpt_en": "Why Chinese medicine connects the mind, the Heart, and the smooth flow of qi.",
-      "excerpt_zh": "为什么中医将情绪、心神与气机的通畅联系在一起。",
-      "body_en": "In Chinese medicine, emotional wellbeing is never separate from the body. Anxiety is understood as a disturbance of the shen (mind-spirit), often linked to the Heart and to stagnation in the smooth flow of qi.\n\n## The mind and the body as one\n\nWhen qi flows freely, we feel settled and clear. When it stagnates — often through prolonged stress — the mind can become restless and the body tense. Acupuncture aims to restore that flow.\n\n## A gentle, supportive approach\n\nTreatment is never about forcing calm, but about creating the conditions in which the body can settle on its own.",
-      "body_zh": "在中医里，情绪与身体从不分离。焦虑被理解为神的失调，常与心相关，也与气机不畅有关。\n\n## 身心一体\n\n当气顺畅流动，我们感到安定清明；当气郁滞——常因长期压力——思绪会变得纷乱，身体也随之紧张。针灸旨在恢复这种流动。\n\n## 温和、支持性的方式\n\n治疗从不是强迫平静，而是创造让身体自行安定下来的条件。"
-    }
-  ]
+  "posts": []
 }

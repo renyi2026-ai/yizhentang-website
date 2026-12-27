@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=dab716c9">
-<link rel="stylesheet" href="assets/pages.css?v=c85897f6">
+<link rel="stylesheet" href="assets/pages.css?v=6ac2383c">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <meta name="robots" content="noindex">
@@ -136,7 +136,7 @@
         <div class="scope-num">01</div>
         <h3><span data-en>Women's Health</span><span data-zh>妇科与女性健康</span></h3>
         <p><span data-en>Menstrual irregularities and cycle-related symptoms, menopause support, and fertility preparation alongside IVF and assisted-reproduction cycles.</span><span data-zh>月经不调及经期相关不适、更年期支持，以及备孕调理与 IVF／辅助生殖周期的针灸支持。</span></p>
-        <div class="kidlinks"><a href="womens-health/index.html"><span data-en>All women's health</span><span data-zh>妇科总页</span></a><a href="womens-health/periods.html"><span data-en>Your cycle and periods</span><span data-zh>月经与周期</span></a><a href="womens-health/pms.html"><span data-en>PMS</span><span data-zh>经前综合征</span></a><a href="womens-health/trying-to-conceive.html"><span data-en>Trying to conceive</span><span data-zh>备孕</span></a></div>
+        <div class="kidlinks"><a href="womens-health/index.html"><span data-en>All women's health</span><span data-zh>妇科总页</span></a><a href="womens-health/periods.html"><span data-en>Your cycle and periods</span><span data-zh>月经与周期</span></a><a href="womens-health/pms.html"><span data-en>PMS</span><span data-zh>经前综合征</span></a><a href="womens-health/trying-to-conceive.html"><span data-en>Trying to conceive</span><span data-zh>备孕</span></a><a href="womens-health/pcos.html"><span data-en>PCOS (PMOS)</span><span data-zh>多囊 PCOS（PMOS）</span></a></div>
         <span class="zh-big">妇</span>
       </div>
       <div class="scope-card" id="muscles">
@@ -179,7 +179,7 @@
       </div>
     </div>
     <div class="cat-filter" id="catFilter"></div>
-    <div class="blog-grid" id="blogGrid">
+    <div class="entries" id="blogGrid">
       <p class="journal-empty"><span data-en>Loading…</span><span data-zh>加载中…</span></p>
     </div>
   </div>
@@ -233,7 +233,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=e7267dce"></script>
+<script src="assets/site.js?v=9637833c"></script>
 <script>
 
 
@@ -241,11 +241,11 @@
 /* 文章来自 posts/ 文件夹，由写作后台(Decap CMS)生成。
    posts/index.json 是文章清单；每篇文章是一个 .json 文件。 */
 let POSTS_CACHE = [];
+const ARTICLES = [{"slug":"pcos","date":"2026-12-27","category":"womens","url":"womens-health/pcos.html","cover":"art/articles/pcos-cover.jpg","title_en":"PCOS, now called PMOS: how Chinese medicine treats it","title_zh":"PCOS（现在叫 PMOS）：中医怎么治","excerpt_en":"What acupuncture and herbal medicine are aimed at, how a course of treatment is structured, how long it realistically takes, and why this matters beyond trying to conceive.","excerpt_zh":"针灸和中药针对的是什么、一个疗程怎么安排、实际要多久，以及为什么这件事不只关乎备孕。","min_en":15,"min_zh":11}];
 
 function isZhLang(){return document.body.classList.contains('lang-zh')}
 function fmtDate(d){ if(!d) return ''; try{ const dt=new Date(d);
-  const en=dt.toLocaleDateString('en-AU',{year:'numeric',month:'short'});
-  const zh=(dt.getFullYear()+'年'+(dt.getMonth()+1)+'月'); return {en,zh}; }catch(e){return {en:d,zh:d}} }
+  const en=dt.toLocaleDateString('en-AU',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}); const zh=dt.getUTCFullYear()+'年'+(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日'; return {en,zh}; }catch(e){return {en:d,zh:d}} }
 
 /* 分类定义（中英对照）。想加新分类，在这里加一行即可，
    后台文章里的 category 值要和这里的 key 对上。 */
@@ -270,7 +270,7 @@ async function loadPosts(){
     const res=await fetch('posts/index.json',{cache:'no-store'});
     if(!res.ok) throw new Error('no index');
     const raw=await res.json();
-    const list=Array.isArray(raw)?raw:(raw.posts||[]);
+    const list=[...ARTICLES,...(Array.isArray(raw)?raw:(raw.posts||[]))];
     list.sort((a,b)=> (b.date||'').localeCompare(a.date||''));
     POSTS_CACHE=list;
     renderCatFilter();
@@ -284,7 +284,7 @@ function renderCatFilter(){
   const bar=document.getElementById('catFilter');
   // 只显示实际有文章的分类
   const used=new Set(POSTS_CACHE.map(p=>p.category).filter(Boolean));
-  if(!POSTS_CACHE.length){ bar.innerHTML=''; return; }
+  if(used.size<2){ bar.innerHTML=''; return; }   // 只有一类文章时不显示分类按钮
   let html=`<button class="cat-btn ${CURRENT_CAT==='all'?'on':''}" onclick="filterCat('all')"><span data-en>All</span><span data-zh>全部</span></button>`;
   Object.keys(CATEGORIES).forEach(key=>{
     if(used.has(key)){
@@ -298,27 +298,16 @@ function filterCat(key){ CURRENT_CAT=key; renderCatFilter(); renderCards(); }
 
 function renderCards(){
   const grid=document.getElementById('blogGrid');
-  let list=POSTS_CACHE;
-  if(CURRENT_CAT!=='all') list=list.filter(p=>p.category===CURRENT_CAT);
+  const list=CURRENT_CAT==='all'?POSTS_CACHE:POSTS_CACHE.filter(p=>p.category===CURRENT_CAT);
   if(!list.length){ grid.innerHTML=emptyMsg(); return; }
-  grid.innerHTML=list.map(p=>{
-    const gi=POSTS_CACHE.indexOf(p);       // 用全局索引，筛选后也能正确打开
-    const d=fmtDate(p.date);
-    const thumb = p.cover
-      ? `<div class="post-thumb"><img src="${p.cover}" alt=""></div>`
-      : `<div class="post-thumb"><span class="ch">${p.char||'針'}</span></div>`;
-    const cat = p.category&&CATEGORIES[p.category]
-      ? `<div class="post-cat"><span data-en>${CATEGORIES[p.category].en}</span><span data-zh>${CATEGORIES[p.category].zh}</span></div>` : '';
-    const tags = tagsHtml(p);
-    return `<div class="post-card" onclick="openPost(${gi})">
-      ${thumb}
-      <div class="post-body">
-        ${cat}
-        <h3><span data-en>${esc(p.title_en)}</span><span data-zh>${esc(p.title_zh)}</span></h3>
-        ${tags}
-        <p class="excerpt"><span data-en>${esc(p.excerpt_en||'')}</span><span data-zh>${esc(p.excerpt_zh||'')}</span></p>
-        <span class="more"><span data-en>Read →</span><span data-zh>阅读 →</span></span>
-      </div></div>`;
+  const two=(en,zh)=>'<span data-en>'+en+'</span><span data-zh>'+zh+'</span>';
+  grid.innerHTML=list.map((p,i)=>{
+    const gi=POSTS_CACHE.indexOf(p), d=fmtDate(p.date), c=CATEGORIES[p.category];
+    return '<a class="entry'+(i?'':' lead')+'" '+(p.url?'href="'+p.url+'"':'href="#journal" onclick="openPost('+gi+');return false"')+'>'
+      +'<time datetime="'+p.date+'">'+two(d.en,d.zh)+'</time>'
+      +'<span class="pic">'+(p.cover?'<img src="'+p.cover+'" alt="">':'<span class="ch">'+(p.char||'針')+'</span>')+'</span>'
+      +'<span class="tx">'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
+      +'<h3>'+two(esc(p.title_en),esc(p.title_zh).replace(/^(.*：)(.*)$/,"<span class=ib>$1</span><span class=ib>$2</span>"))+'</h3><span class="ex">'+two(esc(p.excerpt_en||''),esc(p.excerpt_zh||''))+'</span></span></a>';
   }).join('');
 }
 
