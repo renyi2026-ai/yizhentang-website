@@ -230,8 +230,11 @@ const sub = (a,b2) => { if (!h.includes(a)) throw new Error('首页找不到：'
 h = h.replace('<span data-en>Attuned<br>','<span data-en><span class="nm">Yi’s Healing Path</span> ').replace('<br>Chinese&nbsp;Medicine',' <br>Chinese&nbsp;Medicine').replace('<span data-zh>意針堂<br>','<span data-zh>意針堂 <br>');
 h = h.replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="assets/site.css">\n<link rel="stylesheet" href="assets/pages.css">');
 { const n = h.length; h = h.replace(/(<nav class="menu">)[\s\S]*?(\s*<div class="lang-toggle">)/, (m,x,y) => `${x}\n      ${menuItems('','womens-health/',false)}${y}`); if (h.length === n) throw new Error('首页菜单没找到'); }
-sub(`Specialising in women's health and gynaecology, guiding`, `With a focus on women's health, guiding`);
-sub(`Specialising in women's health and holistic care.`, `With a focus on women's health and whole-person care.`);
+// 身心都看，不只写女性健康
+sub(`Traditional Chinese medicine for the modern body. Specialising in women's health and gynaecology, guiding the body back to its own natural rhythm.`, `Chinese medicine for body and mind. From women's health and pain to stress and sleep, guiding you back to your own natural rhythm.`);
+sub('以传统中医智慧回应现代身体的失衡。专注女性健康与妇科调理，让每一次治疗都回到身体本来的节律。', '以传统中医智慧回应现代身心的失衡。从女性健康、疼痛，到情绪与睡眠，让每一次治疗都回到身心本来的节律。');
+sub(`Traditional Chinese medicine for the modern body. Specialising in women's health and holistic care.`, `Chinese medicine for body and mind. Women's health, pain, stress and sleep.`);
+sub('以传统中医智慧，回应现代身体的失衡。专注女性健康与整体调理。', '以传统中医智慧，回应现代身心的失衡。女性健康、疼痛、情绪与睡眠。');
 sub(`意針堂 · Dr Yi Ren</span>`, `意針堂 · Dr Yi Ren (Acupuncturist)</span>`);
 sub(`<span data-en>Book with Dr Yi Ren @ TLC Acupuncture today</span>`, `<span data-en>Book with Dr Yi Ren (Acupuncturist) @ TLC Acupuncture</span>`);
 sub(`<span data-zh>立即预约 Dr Yi Ren @ TLC Acupuncture</span>`, `<span data-zh>立即预约 Dr Yi Ren（针灸师）@ TLC Acupuncture</span>`);
@@ -275,10 +278,11 @@ h = h.replace(/function setLang\(lang\)\{[\s\S]*?\n\}\n/, '').replace(/document\
 sub(`<script>\n`, `<script src="assets/site.js"></script>\n<script>\n`);
 h = h.replace(/(<div class="portrait">\s*<img src=")data:image\/jpeg;base64,[^"]+/, '$1assets/yi-ren.jpg');
 h = h.replace(/(<h1[\s\S]*?)<span class="amp-bg">&amp;<\/span>/, '$1').replace(/(<h1[\s\S]{0,400}?)Acupuncture(?=\s*(<br>|<\/?span|$|\s))/, '$1Acupuncture &amp;');
+sub('Acupuncture &amp; <br>Chinese&nbsp;Medicine', '<span class="l">Acupuncture</span> <span class="l am">&amp;</span> <br><span class="l">Chinese&nbsp;Medicine</span>'); // 英文大标题：电脑上 & 和 Chinese Medicine 各起一行，离针远一点
 h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1<span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small>');
 h = h.replace(/<title>[^<]*/, '<title>意針堂 Yi’s Healing Path | Acupuncture &amp; Chinese Medicine, Brisbane').replace('<div class="en">Attuned Acupuncture &amp; Chinese Medicine</div>','<div class="en"><span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small></div>').replaceAll('Attuned Acupuncture &amp; Chinese Medicine','Yi’s Healing Path');
 const ht = (h.match(/<title>([^<]*)/)||[])[1]?.replace(/&amp;/g,'&') || '意針堂 Yi’s Healing Path';
-h = h.replace(/\s*<link rel="icon"[^>]*>/g,'').replace('</head>', () => `<link rel="icon" href="assets/favicon.svg">\n<link rel="apple-touch-icon" href="assets/touch-icon.png">\n${share(ht,'Chinese medicine and acupuncture in Brisbane, with a focus on women\'s health.','')}\n</head>`);
+h = h.replace(/\s*<link rel="icon"[^>]*>/g,'').replace('</head>', () => `<link rel="icon" href="assets/favicon.svg">\n<link rel="apple-touch-icon" href="assets/touch-icon.png">\n${share(ht,'Chinese medicine and acupuncture in Brisbane, for body and mind: women\'s health, pain, stress and sleep.','')}\n</head>`);
 { // 妇科放到“特别关注领域”第一条
   const it = h.match(/ {10}<div class="interest-item">[\s\S]*?<\/div>\n/g); if (it?.length !== 4) throw new Error('特别关注领域条数不对');
   h = h.replace(it.join(''), () => [it[2],it[0],it[1],it[3]].join(''));
