@@ -86,12 +86,12 @@ for (const a of ARTS) {
   for (const v of Object.values(a.videos).flat()) if (typeof v==='string' && !V[v]) throw new Error(`${a.slug} 旁边写了 ${v}，但视频列表里没有`);
 }
 // R：首页在哪；W：妇科页在哪
-const menuItems = (R,W,here) => `<a href="${R}#about">${L('About','关于')}</a>
-      <div class="dd"><a${here?' class="here"':''} href="${R}#scope">${L('What we treat','治疗范围')}</a><div class="panel">${CATS.map(c=>`<div><a class="cat" href="${c.page ? W+'index.html' : R+'#'+c.id}"><b>${t(c.t)}</b><span class="n">${t(c.n)}</span></a></div>`).join('')}</div></div>
+const menuItems = (R,W,here) => `<div class="dd"><a${here?' class="here"':''} href="${R}#scope">${L('What we treat','治疗范围')}</a><div class="panel">${CATS.map(c=>`<div><a class="cat" href="${c.page ? W+'index.html' : R+'#'+c.id}"><b>${t(c.t)}</b><span class="n">${t(c.n)}</span></a></div>`).join('')}</div></div>
       <a href="${R}#services">${L('Services','诊疗项目')}</a>
+      <a href="${R}#about">${L('About','关于')}</a>
       <a href="${R}#journal">${L('Journal','知识分享')}</a>
       <a href="${R}#contact">${L('Contact','联系我们')}</a>`;
-const exploreCol = R => `<div class="foot-col"><h5>${L('Explore','导航')}</h5><a href="${R}#about">${L('About','关于医师')}</a><a href="${R}#scope">${L('What we treat','治疗范围')}</a><a href="${R}#services">${L('Services','诊疗项目')}</a><a href="${R}#journal">${L('Journal','知识分享')}</a><a href="${R}#contact">${L('Contact','联系我们')}</a></div>`;
+const exploreCol = R => `<div class="foot-col"><h5>${L('Explore','导航')}</h5><a href="${R}#scope">${L('What we treat','治疗范围')}</a><a href="${R}#services">${L('Services','诊疗项目')}</a><a href="${R}#about">${L('About','关于医师')}</a><a href="${R}#journal">${L('Journal','知识分享')}</a><a href="${R}#contact">${L('Contact','联系我们')}</a></div>`;
 
 const head = p => `<!DOCTYPE html>
 <html lang="en">
@@ -252,6 +252,9 @@ const svc = `<section class="svc" id="services"><div class="wrap">
 
 `;
 { const n = h.length; h = h.replace(/(<!--[^>]*-->\s*)?<section class="journal"/, m => svc + m); if (h.length === n) throw new Error('知识分享那一段没找到'); }
+// 顺序：第一屏 → 治疗范围 → 诊疗方法 → 关于 → 知识分享 → 联系
+{ const m = h.match(/(<!--[^>]*-->\s*)?<section class="about"[\s\S]*?<\/section>\s*/); if (!m) throw new Error('关于那一段没找到');
+  h = h.replace(m[0], ''); const n = h.length; h = h.replace(/(<!--[^>]*-->\s*)?<section class="journal"/, x => m[0] + x); if (h.length === n) throw new Error('知识分享那一段没找到'); }
 // 联系我们：预约全部去 TLC，不再用自己的日历
 const tel = clinicPhone.replace(/\s/g,'');
 const contact = `<section class="contact" id="contact"><div class="wrap contact-grid">
