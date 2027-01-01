@@ -609,4 +609,5 @@ main.pg .gl h2{font-size:clamp(25px,2.8vw,32px);margin-bottom:12px}body.lang-zh 
 .gl .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;margin-top:20px;padding:16px 20px;background:var(--w1);border-radius:5px;color:var(--wt)}
 .gl .go span{grid-column:1/3;font-size:14.5px;opacity:.8}.gl .go span span{font-size:inherit;opacity:1}.gl .go b{font:500 21px/1.3 'Cormorant Garamond','Noto Serif SC',serif}body.lang-zh .gl .go b{font-size:17.5px}.gl .go i{font-style:normal;font-size:14.5px;opacity:.8;white-space:nowrap}
 .gl .go:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-
+.art .fig img{height:auto}.gl .go b span,.gl .go i span{font-size:inherit;opacity:1}
+.art .as[id]{scroll-margin-top:104px}@media(max-width:860px){.art .as[id]{scroll-margin-top:92px}}

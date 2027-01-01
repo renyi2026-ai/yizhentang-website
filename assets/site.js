@@ -15,6 +15,13 @@
   };
   if (visit.get('lang')==='zh') setLang('zh');
 
+  /* ---- 从别的页面点进某一节：等字体和图都好了，再对准一次；读者自己滑动过就不动 ---- */
+  if (location.hash.length>1) {
+    let moved = false; const mine = () => { moved = true; }; ['wheel','touchstart','keydown','mousedown'].forEach(k => addEventListener(k, mine, {once:true, passive:true}));
+    const aim = () => { const x = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (x && !moved) x.scrollIntoView({behavior:'instant', block:'start'}); };
+    aim(); addEventListener('load', () => { aim(); document.fonts?.ready.then(aim); setTimeout(aim, 500); });
+  }
+
   /* ---- 手机菜单 ---- */
   const burger = $('.hamburger'), menu = $('.menu');
   burger?.addEventListener('click', () => { const open = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', open); });

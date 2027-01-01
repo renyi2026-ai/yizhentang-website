@@ -54,6 +54,8 @@ const comments = peer => !process.env.PREVIEW ? '' : `<section class="cmts" id="
   <div class="cm"><b>${L('Example name','示例姓名')}</b><p>${peer?L('This is where a comment from another practitioner would appear.','同行的留言会显示在这里。'):L("This is where a reader's comment would appear.",'读者的留言会显示在这里。')}</p><div class="cm"><b>${L('Yi Ren','任意')}</b><p>${L('And my reply would sit underneath.','我的回复会显示在下面。')}</p></div></div>
   <p class="s">${L('Sample only. The form is not connected yet.','这里只是样子，还没有接上。')}</p></section>`;
 const inl = s => e(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,x,u)=>`<a class="lk" href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${x}</a>`).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+// 图的宽高写进页面，图还没加载完的时候位置也不会跳
+const dims = f => { const b = readFileSync('.'+f); for (let i=2; i<b.length;) { if (b[i]!==0xff) { i++; continue; } const k=b[i+1]; if (k>=0xc0 && k<=0xcf && ![0xc4,0xc8,0xcc].includes(k)) return ` width="${b.readUInt16BE(i+7)}" height="${b.readUInt16BE(i+5)}"`; i += 2+b.readUInt16BE(i+2); } return ''; };
 function parseArticle(src, images) {
   const bl = src.replace(/\r/g,'').trim().split(/\n{2,}/); const out = { title:bl.shift().replace(/^# /,''), lead:bl.shift().replace(/^\*|\*$/g,''), secs:[], end:'', abs:'' };
   // 题目和副标题下面、第一个 ## 之前，是摘要；每篇都要有
@@ -70,7 +72,7 @@ function parseArticle(src, images) {
     if (/^## /.test(x)) { out.secs.push(cur = { h:x.slice(3), html:'', subs:[] }); continue; }
     if (/^### /.test(x)) { const id = `s${out.secs.length}-${cur.subs.length+1}${/[\u4e00-\u9fff]/.test(out.title)?'z':''}`; cur.subs.push([id,x.slice(4)]); cur.html += `<h3 id="${id}">${inl(x.slice(4))}</h3>`; continue; }
     const pic = x.match(/^\*Image: ([\s\S]*)\*$/);
-    if (pic) { const f = images[img++]; if (!f) throw new Error('文章里的图比 articles.json 里写的多'); cur.html += `<figure><div class="fig"><img src="..${f}" alt="${e(pic[1])}" loading="lazy"></div><button class="zoom" type="button">${/[\u4e00-\u9fff]/.test(out.title)?'点开看大图':'Tap to enlarge'}</button><figcaption>${inl(bl[++i].trim())}</figcaption></figure>`; continue; }
+    if (pic) { const f = images[img++]; if (!f) throw new Error('文章里的图比 articles.json 里写的多'); cur.html += `<figure><div class="fig"><img src="..${f}" alt="${e(pic[1])}"${dims(f)} loading="lazy"></div><button class="zoom" type="button">${/[\u4e00-\u9fff]/.test(out.title)?'点开看大图':'Tap to enlarge'}</button><figcaption>${inl(bl[++i].trim())}</figcaption></figure>`; continue; }
     if (/^> /.test(x)) { cur.html += warn(x); continue; }
     if (/^\+\+\+ /.test(x)) { cur.html += `<details class="fold"><summary>${inl(x.slice(4))}</summary><div>`; continue; }
     if (x === '+++') { cur.html += '</div></details>'; continue; }
@@ -88,6 +90,8 @@ for (const a of ARTS) {
   a.file = a.slug+'.html'; const en0 = readFileSync(`content/articles/${a.slug}.en.md`,'utf8'), zh0 = readFileSync(`content/articles/${a.slug}.zh.md`,'utf8');
   a.en = parseArticle(en0,a.images); a.zh = parseArticle(zh0,a.images);
   if (a.en.secs.length !== a.zh.secs.length) throw new Error(`${a.slug}：中英文的段落数对不上`);
+  // 每一节大概几分钟，开篇链接到某一节的时候用
+  { const cut = x => x.replace(/\r/g,'').split(/\n(?=## )/).slice(1), ez = cut(zh0), ee = cut(en0); a.secMins = ee.map((x,i)=>({ en:Math.max(1,Math.round(x.split(/\s+/).length/220)), zh:Math.max(1,Math.round(ez[i].replace(/[^\u4e00-\u9fff]/g,'').length/380)) })); }
   a.mins = { en:Math.round(en0.split(/\s+/).length/220), zh:Math.round(zh0.replace(/[^\u4e00-\u9fff]/g,'').length/380) };
   a.title = { en:a.en.title, zh:a.zh.title }; a.lead = { en:a.en.lead, zh:a.zh.lead }; a.when = fullDate(a.date);
   for (const v of Object.values(a.videos).flat()) if (typeof v==='string' && !V[v]) throw new Error(`${a.slug} 旁边写了 ${v}，但视频列表里没有`);
@@ -205,21 +209,22 @@ ${p.phases?`<section class="sec"><div class="wrap"><h2>${t(phases.h)}</h2><p cla
 const slot = v => { if (typeof v==='string') { const x=V[v]; return `<button class="mini vs" type="button" data-id="${v}" data-src="${clip(v)}"><img src="${cov(v,'../')}" alt="" width="98" height="174" loading="lazy"><span class="no" hidden>${L(`Episode ${x.ep}`,`第 ${x.ep} 集`)}</span><span class="q" hidden>${L(x.q_en,x.q_zh)}</span><span class="s" hidden>${L(x.s_en,x.s_zh)}</span><span class="vt"><b>${L(x.q_en,x.q_zh)}</b><span class="m">${x.len}</span></span></button>`; }
   return `<div class="vs soon"><span class="cv" aria-hidden="true"></span><span class="vt"><b>${t(v)}</b><span class="m">${L('Video on its way','视频准备中')}</span></span></div>`; };
 const both = (en,zh) => `<div class="lg" data-en>${en}</div><div class="lg" data-zh lang="zh">${zh}</div>`;
+const low = x => /^[A-Z]{2}/.test(x) ? x : x.toLowerCase();
 for (const a of ARTS) {
-  const up = ARTS.find(x=>x.slug===a.parent), g = GUIDES.find(x=>x.slug===a.series), subs = ARTS.filter(x=>x.parent===a.slug);
+  const up = ARTS.find(x=>x.slug===a.parent), g = GUIDES.find(x=>x.slug===a.series), ug = up && GUIDES.find(x=>x.slug===up.series), subs = ARTS.filter(x=>x.parent===a.slug);
   const ld = { '@context':'https://schema.org','@type':'Article', headline:a.title.en, alternativeHeadline:a.title.zh, description:a.lead.en, abstract:a.en.abs.replace(/<[^>]+>/g,' ').trim(), datePublished:a.date, keywords:(a.tags||[]).map(k=>TAGS[k].en), inLanguage:['en','zh'], image:SITE.url+a.images[0], author:{'@type':'Person',name:'Yi Ren',jobTitle:'Acupuncturist (AHPRA registered)'} };
   writeFileSync('womens-health/'+a.file, head({ title:a.title.en+' | Yi Ren, Acupuncturist, Brisbane', desc:a.lead.en, file:a.file }).replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>\n</head>`) + `
-<section class="ph aph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],...(up?[[up.nav,up.file]]:[]),...(g?[[g.nav,g.file]]:[]),[a.nav]])}
+<section class="ph aph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],...(ug?[[ug.nav,ug.file]]:[]),...(up?[[up.nav,up.file]]:[]),...(g?[[g.nav,g.file]]:[]),[a.nav]])}
   <h1>${t(a.title).replace(/([^>]*：)([^<]*)/,'<span class="ib">$1</span><span class="ib">$2</span>')}</h1><p class="lead">${t(a.lead)}</p>
   <p class="by"><time datetime="${a.date}">${t(a.when)}</time><span>${L('Yi Ren, Acupuncturist','任意，注册针灸师')}</span><span>${L(`${a.mins.en} min read`,`约 ${a.mins.zh} 分钟读完`)}</span>${up?`<span>${L('For practitioners','写给同行')}</span>`:''}</p></div></div></section>
 <article class="art"><div class="wrap">
   <section class="abs"><h2>${L('Abstract','摘要')}</h2>${both(a.en.abs,a.zh.abs)}${a.note?`<div class="before"><p>${t(a.note)}</p><p><a class="lk" href="${up.file}">${L('Go to the main article','去看主文章')}</a></p></div>`:''}</section>
   <details class="toc" open><summary>${L('In this article','这篇讲什么')}</summary><ol>${a.en.secs.map((x,i)=>`<li><a href="#s${i+1}">${L(x.h,a.zh.secs[i].h)}</a>${up && x.subs.length>2 ? both(...[x,a.zh.secs[i]].map(y=>y.subs.map(([id,h])=>`<a class="tsub" href="#${id}">${e(h)}</a>`).join(''))) : ''}</li>`).join('')}</ol></details>
   ${a.en.secs.map((x,i)=>{ const vs=a.videos[i+1]; return `<section class="as${vs?' has':''}" id="s${i+1}"><h2>${L(x.h,a.zh.secs[i].h)}</h2>${vs?`<aside aria-label="Videos"><div class="stick">${vs.map(slot).join('')}</div></aside>`:''}<div class="tx">${both(x.html,a.zh.secs[i].html)}</div></section>`; }).join('\n  ')}
-  ${g?`<section class="deeper"><h2>${L('More on period pain','痛经的其他几篇')}</h2>${g.parts.filter(q=>q.art!==a.slug).map(q=>{const x=ARTS.find(y=>y.slug===q.art);return `<a href="${x.file}"><b>${t(x.title)}</b><span class="n">${t(x.lead)}</span><span class="m">${L(`${x.mins.en} min read`,`约 ${x.mins.zh} 分钟`)}</span></a>`}).join('')}</section>`:''}
+  ${g&&g.parts.some(q=>q.art!==a.slug)?`<section class="deeper"><h2>${L(`More on ${low(g.nav.en)}`,`${g.nav.zh}的其他几篇`)}</h2>${g.parts.filter(q=>q.art!==a.slug).map(q=>{const x=ARTS.find(y=>y.slug===q.art);return `<a href="${x.file}"><b>${t(x.title)}</b><span class="n">${t(x.lead)}</span><span class="m">${L(`${x.mins.en} min read`,`约 ${x.mins.zh} 分钟`)}</span></a>`}).join('')}</section>`:''}
   ${subs.length?`<section class="deeper"><h2>${L('Go deeper','想再深入一点')}</h2>${subs.map(x=>`<a href="${x.file}"><b>${t(x.title)}</b><span class="n">${t(x.card)}</span><span class="m">${L(`Written for practitioners, ${x.mins.en} min read`,`写给同行，约 ${x.mins.zh} 分钟`)}</span></a>`).join('')}</section>`:''}
   ${a.tags?.length?`<nav class="topics" aria-label="Topics"><b>${L('Topics','相关主题')}</b><span class="tags">${a.tags.map(k=>`<a href="../index.html#tag-${k}">${t(TAGS[k])}</a>`).join('')}</span></nav>`:''}
-  <div class="end">${both(`<p>${a.en.end}</p>`,`<p>${a.zh.end}</p>`)}<p>${up?`<a class="lk" href="${up.file}">${L('Back to the main article','回到主文章')}</a><a class="lk" style="margin-left:26px" href="../index.html#journal-peers">${L('More for practitioners','更多同行交流')}</a>`:`${g?`<a class="lk" style="margin-right:26px" href="${g.file}">${L(`Back to ${g.nav.en.toLowerCase()}`,`回到${g.nav.zh}`)}</a>`:''}<a class="lk" href="../index.html#journal">${L('More from the journal','回到知识分享')}</a>`}</p></div>
+  <div class="end">${both(`<p>${a.en.end}</p>`,`<p>${a.zh.end}</p>`)}<p>${up?`<a class="lk" href="${up.file}">${L('Back to the main article','回到主文章')}</a><a class="lk" style="margin-left:26px" href="../index.html#journal-peers">${L('More for practitioners','更多同行交流')}</a>`:`${g?`<a class="lk" style="margin-right:26px" href="${g.file}">${L(`Back to ${low(g.nav.en)}`,`回到${g.nav.zh}`)}</a>`:''}<a class="lk" href="../index.html#journal">${L('More from the journal','回到知识分享')}</a>`}</p></div>
 ${comments(up)}</div>${THEATRE}</article>
 <section class="sec"><div class="wrap"><h2>${L("More in women's health",'妇科里的其他内容')}</h2><div class="more">${a.related.map(tile).join('')}</div></div></section>
 ` + foot);
@@ -230,8 +235,8 @@ for (const g of GUIDES) writeFileSync('womens-health/'+g.file, head({ title:g.na
   <h1>${t(g.nav)}</h1><p class="lead">${t(g.lead)}</p></div></div></section>
 <article class="art guide"><div class="wrap">
   <p class="gi">${t(g.intro)}</p>
-  <figure><div class="fig"><img src="..${g.image}" alt="${e(g.alt.en)}"></div><dl class="three">${g.three.map(x=>`<div><dt>${t(x.w)}</dt><dd>${t(x.f)}</dd><dd class="k">${t(x.k)}</dd></div>`).join('')}</dl></figure>
-  <div class="gl">${g.parts.map(q=>{const a=ARTS.find(x=>x.slug===q.art);return `<section><h2>${t(q.h)}</h2><p>${t(q.p)}</p><a class="go" href="${a.file}"><span>${L('Read the article','看这一篇')}</span><b>${t(a.title)}</b><i>${L(`${a.mins.en} min`,`约 ${a.mins.zh} 分钟`)}</i></a></section>`}).join('')}</div>
+  <figure><div class="fig"><img src="..${g.image}" alt="${e(g.alt.en)}"${dims(g.image)}></div><dl class="three">${g.three.map(x=>`<div><dt>${t(x.w)}</dt><dd>${t(x.f)}</dd><dd class="k">${t(x.k)}</dd></div>`).join('')}</dl></figure>
+  <div class="gl">${g.parts.map(q=>{const a=ARTS.find(x=>x.slug===q.art);const m=q.sec?a.secMins[q.sec-1]:a.mins;return `<section><h2>${t(q.h)}</h2><p>${t(q.p)}</p><a class="go" href="${a.file}${q.sec?'#s'+q.sec:''}"><span>${q.sec?L('Read this section','看这一节'):L('Read the article','看这一篇')}</span><b>${q.sec?L(a.en.secs[q.sec-1].h,a.zh.secs[q.sec-1].h):t(a.title)}</b><i>${L(`${m.en} min`,`约 ${m.zh} 分钟`)}</i></a></section>`}).join('')}${g.parts.every(q=>q.sec)?[...new Set(g.parts.map(q=>q.art))].map(k=>{const a=ARTS.find(x=>x.slug===k);return `<section><h2>${L('Or read it all','想从头看完整篇')}</h2><a class="go" href="${a.file}"><span>${L('Read the full article','看整篇文章')}</span><b>${t(a.title)}</b><i>${L(`${a.mins.en} min`,`约 ${a.mins.zh} 分钟`)}</i></a></section>`}).join(''):''}</div>
   <div class="end"><p>${L('General information only, not a diagnosis or a treatment plan.','以上是一般性信息，不构成诊断或治疗方案。')}</p></div>
 </div></article>
 ` + foot);
@@ -239,7 +244,7 @@ const sets = (R,W) => `<div class="sets">${['cycle','pms','ttc'].map(k=>{const c
 writeFileSync('womens-health/index.html', head(hub) + `
 <section class="ph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH]])}<h1>${t(hub.h1)}</h1><p class="lead">${t(hub.lead)}</p>
 <div class="btns"><a class="pbtn" href="#stages">${L('Find your stage','找到你的阶段')}</a><a class="pbtn line" href="#little-egg">${L('Watch Little Egg','看小卵日记')}</a></div></div></div></section>
-<section class="sec" id="stages"><div class="wrap"><h2>${L('Where are you now?','你现在在哪个阶段？')}</h2><div class="life">${hub.stages.map(s=>`<section><h3>${t(s.t)}</h3><p>${t(s.p)}</p><ul>${s.l.map(i=>i.guide?(g=>`<li class="wob"><a href="${g.file}"><span>${t(g.nav)}</span><span class="n">${L(`Short guide and ${g.parts.length} articles`,`一分钟开篇和 ${g.parts.length} 篇文章`)}</span></a></li>`)(GUIDES.find(g=>g.slug===i.guide)):i.art?(a=>`<li class="wob"><a href="${a.file}"><span>${t(a.nav)}</span><span class="n">${L('Article','文章')}</span></a></li>`)(ARTS.find(a=>a.slug===i.art)):i.file?`<li class="wob"><a href="${i.file}"><span>${t(P[i.file].nav)}</span><span class="n">${L(`Guide and ${count(collections[P[i.file].col])} videos`,`文章和 ${count(collections[P[i.file].col])} 个短片`)}</span></a></li>`:`<li class="wob"><div><span>${t(i.t)}</span><span class="n">${L('Guide on its way','文章准备中')}</span></div></li>`).join('')}</ul></section>`).join('')}</div></div></section>
+<section class="sec" id="stages"><div class="wrap"><h2>${L('Where are you now?','你现在在哪个阶段？')}</h2><div class="life">${hub.stages.map(s=>`<section><h3>${t(s.t)}</h3><p>${t(s.p)}</p><ul>${s.l.map(i=>i.guide?(g=>`<li class="wob"><a href="${g.file}"><span>${t(g.nav)}</span><span class="n">${(n=>L(`Short guide and ${n>1?n+' articles':'one article'}`,n>1?`一分钟开篇和 ${n} 篇文章`:'一分钟开篇和长文章'))(new Set(g.parts.map(q=>q.art)).size)}</span></a></li>`)(GUIDES.find(g=>g.slug===i.guide)):i.art?(a=>`<li class="wob"><a href="${a.file}"><span>${t(a.nav)}</span><span class="n">${L('Article','文章')}</span></a></li>`)(ARTS.find(a=>a.slug===i.art)):i.file?`<li class="wob"><a href="${i.file}"><span>${t(P[i.file].nav)}</span><span class="n">${L(`Guide and ${count(collections[P[i.file].col])} videos`,`文章和 ${count(collections[P[i.file].col])} 个短片`)}</span></a></li>`:`<li class="wob"><div><span>${t(i.t)}</span><span class="n">${L('Guide on its way','文章准备中')}</span></div></li>`).join('')}</ul></section>`).join('')}</div></div></section>
 <section class="sec alt" id="little-egg"><div class="wrap"><div><div><h2>${L("Little Egg's diaries",'小卵日记')}</h2><p class="sub">${L("Little stories about your body, about a minute each. They come in sets, so you can watch one after another.",'讲身体的小故事，每集一分钟左右。按主题排成合集，可以一集接一集地看。')}</p></div></div>${sets('../','')}</div></section>
 ` + foot);
 

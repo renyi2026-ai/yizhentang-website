@@ -111,7 +111,8 @@
   ]
  },
  {
-  "slug": "pcos",
+  "slug": "treating-pcos",
+  "series": "pcos",
   "category": "womens",
   "date": "2026-12",
   "tags": [
@@ -121,8 +122,8 @@
    "metabolism"
   ],
   "nav": {
-   "en": "PCOS (PMOS)",
-   "zh": "多囊卵巢综合征（PCOS）"
+   "en": "How I treat it",
+   "zh": "中医怎么治"
   },
   "cover": "/art/articles/pcos-cover.jpg",
   "images": [
@@ -195,7 +196,7 @@
  },
  {
   "slug": "pcos-in-depth",
-  "parent": "pcos",
+  "parent": "treating-pcos",
   "category": "womens",
   "date": "2026-12",
   "tags": [
