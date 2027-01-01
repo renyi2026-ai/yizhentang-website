@@ -611,3 +611,7 @@ main.pg .gl h2{font-size:clamp(25px,2.8vw,32px);margin-bottom:12px}body.lang-zh 
 .gl .go:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .art .fig img{height:auto}.gl .go b span,.gl .go i span{font-size:inherit;opacity:1}
 .art .as[id]{scroll-margin-top:104px}@media(max-width:860px){.art .as[id]{scroll-margin-top:92px}}
+/* 开篇里的短片：每一段文章链接下面，小封面横着排 */
+.gv{margin-top:22px}.gv .gvh{display:block;font-size:14.5px;color:var(--tx2);margin-bottom:12px}.gv>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.gv .vs{display:flex;gap:16px;align-items:center;text-align:left;width:auto}.gv .mini.vs img,.gv .vs .cv{width:54px!important;height:96px!important;flex:none}.gv .vs .cv::after{width:20px;height:24px;margin:-13px 0 0 -10px}.gv .vs .vt{margin:0}
+@media(max-width:600px){.gv>div{grid-template-columns:1fr}}

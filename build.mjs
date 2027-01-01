@@ -229,16 +229,20 @@ ${comments(up)}</div>${THEATRE}</article>
 <section class="sec"><div class="wrap"><h2>${L("More in women's health",'妇科里的其他内容')}</h2><div class="more">${a.related.map(tile).join('')}</div></div></section>
 ` + foot);
 }
-// ---- 小系列的开篇：一分钟看完，再点进去 ----
+// ---- 小系列的开篇：一分钟看完，再点进去看文章，或者直接看短片 ----
+// 短片跟着文章走：articles.json 里把「准备中」换成真的一集，文章和开篇会一起出现。guides.json 里的 watch 写取文章哪几节的短片，不写就取整篇
+// 开篇只放已经做好的；这一段一集都还没做好，就先放一个「准备中」
+const watch = q => { const a=ARTS.find(x=>x.slug===q.art), all=(q.watch||Object.keys(a.videos)).flatMap(k=>a.videos[k]||[]), on=[...new Set(all.filter(v=>typeof v==='string'))], l=on.length?on:all.slice(0,1);
+  return l.length?`<div class="gv"><span class="gvh">${!on.length?L('Short video','短片'):L(l.length>1?'Or watch the short videos':'Or watch the short video','或者直接看短片')}</span><div>${l.map(slot).join('')}</div></div>`:''; };
 for (const g of GUIDES) writeFileSync('womens-health/'+g.file, head({ title:g.nav.en+' | Yi Ren, Acupuncturist, Brisbane', desc:g.desc.en, file:g.file }) + `
 <section class="ph aph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],[g.nav]])}
   <h1>${t(g.nav)}</h1><p class="lead">${t(g.lead)}</p></div></div></section>
 <article class="art guide"><div class="wrap">
   <p class="gi">${t(g.intro)}</p>
   <figure><div class="fig"><img src="..${g.image}" alt="${e(g.alt.en)}"${dims(g.image)}></div><dl class="three">${g.three.map(x=>`<div><dt>${t(x.w)}</dt><dd>${t(x.f)}</dd><dd class="k">${t(x.k)}</dd></div>`).join('')}</dl></figure>
-  <div class="gl">${g.parts.map(q=>{const a=ARTS.find(x=>x.slug===q.art);const m=q.sec?a.secMins[q.sec-1]:a.mins;return `<section><h2>${t(q.h)}</h2><p>${t(q.p)}</p><a class="go" href="${a.file}${q.sec?'#s'+q.sec:''}"><span>${q.sec?L('Read this section','看这一节'):L('Read the article','看这一篇')}</span><b>${q.sec?L(a.en.secs[q.sec-1].h,a.zh.secs[q.sec-1].h):t(a.title)}</b><i>${L(`${m.en} min`,`约 ${m.zh} 分钟`)}</i></a></section>`}).join('')}${g.parts.every(q=>q.sec)?[...new Set(g.parts.map(q=>q.art))].map(k=>{const a=ARTS.find(x=>x.slug===k);return `<section><h2>${L('Or read it all','想从头看完整篇')}</h2><a class="go" href="${a.file}"><span>${L('Read the full article','看整篇文章')}</span><b>${t(a.title)}</b><i>${L(`${a.mins.en} min`,`约 ${a.mins.zh} 分钟`)}</i></a></section>`}).join(''):''}</div>
+  <div class="gl">${g.parts.map(q=>{const a=ARTS.find(x=>x.slug===q.art);const m=q.sec?a.secMins[q.sec-1]:a.mins;return `<section><h2>${t(q.h)}</h2><p>${t(q.p)}</p><a class="go" href="${a.file}${q.sec?'#s'+q.sec:''}"><span>${q.sec?L('Read this section','看这一节'):L('Read the article','看这一篇')}</span><b>${q.sec?L(a.en.secs[q.sec-1].h,a.zh.secs[q.sec-1].h):t(a.title)}</b><i>${L(`${m.en} min`,`约 ${m.zh} 分钟`)}</i></a>${watch(q)}</section>`}).join('')}${g.parts.every(q=>q.sec)?[...new Set(g.parts.map(q=>q.art))].map(k=>{const a=ARTS.find(x=>x.slug===k);return `<section><h2>${L('Or read it all','想从头看完整篇')}</h2><a class="go" href="${a.file}"><span>${L('Read the full article','看整篇文章')}</span><b>${t(a.title)}</b><i>${L(`${a.mins.en} min`,`约 ${a.mins.zh} 分钟`)}</i></a></section>`}).join(''):''}</div>
   <div class="end"><p>${L('General information only, not a diagnosis or a treatment plan.','以上是一般性信息，不构成诊断或治疗方案。')}</p></div>
-</div></article>
+</div>${THEATRE}</article>
 ` + foot);
 const sets = (R,W) => `<div class="sets">${['cycle','pms','ttc'].map(k=>{const c=collections[k];return `<a class="set" href="${W}${c.page}#watch"><span><b>${L(c.t_en,c.t_zh)}</b><span class="go">${L(`${count(c)} episodes, about ${mins(c)} min`,`${count(c)} 集，约 ${mins(c)} 分钟`)}</span></span>${pile(ids(c),R)}</a>`}).join('')}</div>`;
 writeFileSync('womens-health/index.html', head(hub) + `
