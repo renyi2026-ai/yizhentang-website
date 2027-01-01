@@ -278,6 +278,16 @@ h = h.replace(/function setLang\(lang\)\{[\s\S]*?\n\}\n/, '').replace(/document\
 sub(`<script>\n`, `<script src="assets/site.js"></script>\n<script>\n`);
 h = h.replace(/(<div class="portrait">\s*<img src=")data:image\/jpeg;base64,[^"]+/, '$1assets/yi-ren.jpg');
 h = h.replace(/(<h1[\s\S]*?)<span class="amp-bg">&amp;<\/span>/, '$1').replace(/(<h1[\s\S]{0,400}?)Acupuncture(?=\s*(<br>|<\/?span|$|\s))/, '$1Acupuncture &amp;');
+// 「意」不是 intention（太刻意）：是心静、专注、人在当下
+sub('Where intention guides the needle', 'Where a quiet mind guides the needle');
+{ const yiChar = readFileSync('assets/yi-char.svg','utf8').trim();
+  const n = h.length; h = h.replace(/(<\/div>\s*)(<div class="about-body">)/, (_,a,b) => `${a}<div class="yi-note">${yiChar}
+        <h4>${L('The Yi in the name','名字里的「意」')}</h4>
+        <p>${L('Yi (意) doesn’t fit into one English word. It is a quiet, settled awareness: the mind is calm, you are fully here, and nothing is forced.','「意」是用心：心静下来，专注、有觉察，人在当下，不刻意，也不勉强。')}</p>
+        <p>${L('About 1,900 years ago, the court physician Guo Yu said that medicine is yi. As the needle goes in, he said, the spirit rests between the heart and the hand. That is how I like to work.','一千九百多年前，太医郭玉说：“医之为言意也。”下针的时候，“神存于心手之际”。我很喜欢这句话，扎针时的存神守意，就是这样。')}</p>
+        <p>${L('It also happens to be my name.','它也正巧是我的名字。')}</p>
+      </div>
+      ${b}`); if (h.length === n) throw new Error('关于那一段没找到'); }
 sub('Acupuncture &amp; <br>Chinese&nbsp;Medicine', '<span class="l">Acupuncture</span> <span class="l am">&amp;</span> <br><span class="l">Chinese&nbsp;Medicine</span>'); // 英文大标题：电脑上 & 和 Chinese Medicine 各起一行，离针远一点
 h = h.replace(/(<a class="brand"[\s\S]*?<span class="en">|<div class="brand"[\s\S]*?<span class="en">)[^<]*/, '$1<span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small>');
 h = h.replace(/<title>[^<]*/, '<title>意針堂 Yi’s Healing Path | Acupuncture &amp; Chinese Medicine, Brisbane').replace('<div class="en">Attuned Acupuncture &amp; Chinese Medicine</div>','<div class="en"><span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small></div>').replaceAll('Attuned Acupuncture &amp; Chinese Medicine','Yi’s Healing Path');
