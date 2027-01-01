@@ -1,8 +1,119 @@
 [
  {
+  "slug": "why-period-pain",
+  "series": "period-pain",
+  "category": "womens",
+  "date": "2027-01",
+  "tags": [
+   "periods"
+  ],
+  "nav": {
+   "en": "Why it hurts every month",
+   "zh": "为什么每个月都疼"
+  },
+  "cover": "/art/articles/why-period-pain-cover.jpg",
+  "images": [
+   "/art/articles/why-period-pain.jpg"
+  ],
+  "videos": {
+   "1": [
+    "e07"
+   ],
+   "2": [
+    {
+     "en": "Why does my period hurt every month?",
+     "zh": "为什么每个月来月经都疼？"
+    }
+   ],
+   "3": [
+    {
+     "en": "Before, during or after: what does the timing tell you?",
+     "zh": "来月经前疼，来的时候疼，走了以后疼，有什么不一样？"
+    }
+   ],
+   "4": [
+    {
+     "en": "Why does my period upset my stomach?",
+     "zh": "为什么一来月经，就拉肚子、恶心？"
+    }
+   ]
+  },
+  "related": [
+   "periods.html",
+   "pms.html"
+  ]
+ },
+ {
+  "slug": "more-than-period-pain",
+  "series": "period-pain",
+  "category": "womens",
+  "date": "2027-01",
+  "tags": [
+   "periods"
+  ],
+  "nav": {
+   "en": "When it is more than period pain",
+   "zh": "什么时候，不只是痛经"
+  },
+  "cover": "/art/articles/not-just-period-pain-cover.jpg",
+  "images": [
+   "/art/articles/not-just-period-pain.jpg"
+  ],
+  "videos": {
+   "1": [
+    {
+     "en": "When is it more than period pain?",
+     "zh": "什么时候，不只是痛经？"
+    }
+   ],
+   "3": [
+    {
+     "en": "Why did a whole piece of tissue come out?",
+     "zh": "来月经，为什么会掉下来一整片？"
+    }
+   ]
+  },
+  "related": [
+   "periods.html",
+   "pms.html"
+  ]
+ },
+ {
+  "slug": "treating-period-pain",
+  "series": "period-pain",
+  "category": "womens",
+  "date": "2027-01",
+  "tags": [
+   "periods"
+  ],
+  "nav": {
+   "en": "How I treat it",
+   "zh": "中医怎么治"
+  },
+  "cover": "/art/articles/how-i-treat-period-pain-cover.jpg",
+  "images": [
+   "/art/articles/how-i-treat-period-pain.jpg"
+  ],
+  "videos": {
+   "1": [
+    {
+     "en": "Why come when nothing hurts?",
+     "zh": "不疼的时候，为什么也要来扎针？"
+    }
+   ],
+   "2": [
+    "e13"
+   ]
+  },
+  "related": [
+   "periods.html",
+   "pms.html"
+  ]
+ },
+ {
   "slug": "pcos",
   "category": "womens",
-  "date": "2026-12-27",
+  "date": "2026-12",
   "tags": [
    "pcos",
    "fertility",
@@ -86,7 +197,7 @@
   "slug": "pcos-in-depth",
   "parent": "pcos",
   "category": "womens",
-  "date": "2026-12-27",
+  "date": "2026-12",
   "tags": [
    "pcos",
    "fertility",

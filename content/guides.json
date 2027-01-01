@@ -1,0 +1,105 @@
+[
+ {
+  "slug": "period-pain",
+  "category": "womens",
+  "nav": {
+   "en": "Period pain",
+   "zh": "痛经"
+  },
+  "lead": {
+   "en": "The short version, in about a minute. If you want to know more, go on to the three articles below.",
+   "zh": "先用一分钟看懂大概。想知道得更多，再点进下面三篇。"
+  },
+  "desc": {
+   "en": "Why periods hurt, when to get checked first, and how Chinese medicine approaches period pain. A one-minute guide with three articles to go further."
+  },
+  "intro": {
+   "en": "During your period, the uterus squeezes to push out its lining. When it squeezes too hard, it hurts. Chinese medicine asks one more question: why isn't the blood leaving freely? When it hurts is the most useful clue.",
+   "zh": "来月经的时候，子宫要收缩，把内膜排出去。收缩得太强，就会痛。中医会再往前问一步：为什么排得不顺畅？痛在什么时候，是最有用的线索。"
+  },
+  "image": "/art/articles/period-pain-when.jpg",
+  "alt": {
+   "en": "Three kinds of period pain by timing: swollen and tight before the period, cramping or sharp on the first day or two, a dull ache towards the end or after",
+   "zh": "按时间分的三种痛：月经前胀痛，头一两天绞痛或刺痛，快干净或者干净以后隐隐作痛"
+  },
+  "parts": [
+   {
+    "h": {
+     "en": "Why does it come back every month?",
+     "zh": "为什么每个月都会痛"
+    },
+    "p": {
+     "en": "It isn't only about the days it hurts. For some women qi is stuck, for some it is cold, and for others there isn't enough push to clear the blood. If the cause hasn't changed, next month can hurt again.",
+     "zh": "不只是痛的那几天的事。有的人是气不通，有的人是受寒，有的人是推动的力量不够，经血排不顺畅。原因没有调好，下个月还可能再痛。"
+    },
+    "art": "why-period-pain"
+   },
+   {
+    "h": {
+     "en": "When should you get checked first?",
+     "zh": "什么时候要先去检查"
+    },
+    "p": {
+     "en": "If it is getting worse, hurts outside your period, painkillers don't help, or you change a pad every hour or two, see your GP first. If the pain is sudden and severe, you faint, or you could be pregnant and have pain or bleeding, go to emergency now.",
+     "zh": "越来越痛，不在经期也痛，止痛药没有用，或者一两个小时就要换一次卫生巾，请先约家庭医生。突然剧痛、晕倒，或者可能怀孕，同时有腹痛或出血，马上去急诊。"
+    },
+    "art": "more-than-period-pain"
+   },
+   {
+    "h": {
+     "en": "How does Chinese medicine treat it?",
+     "zh": "中医怎么治"
+    },
+    "p": {
+     "en": "During your period, I work on easing the pain. The rest of the month, I work on why it keeps coming back. We usually look at three cycles first, then decide together whether it is helping. Research on acupuncture for period pain is still unsettled, and I say so in the article.",
+     "zh": "来月经那几天，先缓解疼痛。其余的时间，调它反复的原因。一般先观察三个周期，再一起看有没有帮助。针灸治痛经的研究现在还没有定论，我在文章里如实写了。"
+    },
+    "art": "treating-period-pain"
+   }
+  ],
+  "three": [
+   {
+    "w": {
+     "en": "Before your period",
+     "zh": "月经来之前"
+    },
+    "f": {
+     "en": "Swollen and tight, sore breasts",
+     "zh": "胀痛，乳房也胀"
+    },
+    "k": {
+     "en": "Stuck qi first",
+     "zh": "先考虑气滞"
+    }
+   },
+   {
+    "w": {
+     "en": "First day or two",
+     "zh": "头一两天"
+    },
+    "f": {
+     "en": "Cramping or sharp, with clots",
+     "zh": "绞痛或刺痛，有血块"
+    },
+    "k": {
+     "en": "Stuck blood, or cold",
+     "zh": "先考虑血瘀，或者受寒"
+    }
+   },
+   {
+    "w": {
+     "en": "As it ends, or after",
+     "zh": "快干净，或者干净以后"
+    },
+    "f": {
+     "en": "A dull ache, easily tired",
+     "zh": "隐隐作痛，容易累"
+    },
+    "k": {
+     "en": "Low qi and blood",
+     "zh": "先考虑气血不足"
+    }
+   }
+  ]
+ }
+]

@@ -42,18 +42,23 @@ const ARTS = JSON.parse(readFileSync('content/articles.json','utf8'));
 const TAGS = JSON.parse(readFileSync('content/tags.json','utf8'));   // 主题标签：文章在 articles.json 里用 tags 写名字
 for (const a of ARTS) for (const k of a.tags||[]) if (!TAGS[k]) throw new Error(`${a.slug} 的标签没有定义：${k}`);
 // 写了 parent 的是“深入篇”：从主文章里点进去，也放在知识分享的“同行交流”里；不出现在妇科总页和页脚
-const TOP = ARTS.filter(a => !a.parent);
+const TOP = ARTS.filter(a => !a.parent && !a.series);
+// ---- 小系列：content/guides.json。开篇只有几句话，写在妇科下面；文章在 articles.json 里用 series 写系列的名字 ----
+const GUIDES = JSON.parse(readFileSync('content/guides.json','utf8'));
+for (const g of GUIDES) { g.file = g.slug+'.html'; for (const q of g.parts) if (!ARTS.find(a=>a.slug===q.art && a.series===g.slug)) throw new Error(`系列 ${g.slug} 里写了 ${q.art}，但文章列表里没有`); }
+for (const a of ARTS) if (a.series && !GUIDES.find(g=>g.slug===a.series)) throw new Error(`${a.slug} 的系列没有定义：${a.series}`);
 const comments = peer => !process.env.PREVIEW ? '' : `<section class="cmts" id="comments"><h2>${peer?L('Discussion','同行讨论'):L('Comments','留言')}</h2>
   <p>${peer?L('Practitioners are welcome to join in. Please use your real name, and leave out anything that could identify a patient.','欢迎同行一起讨论。请用真实姓名。讲到病案的时候，不要写出能认出患者的内容。'):L("Questions and thoughts are welcome. Please leave out private medical details. I can't assess your own case here, so for that please book a visit.",'欢迎提问，也欢迎说说你的想法。请不要写私人的病历细节。你自己的情况，我没有办法在这里判断，需要预约见面看。')}</p>
   <p class="s">${L("I read every comment before it appears. Your email is never shown. I can't publish comments about treatment results, because Australian rules don't allow them on a practitioner's website.",'每条留言我都会先看过，再显示出来。你的邮箱不会公开。评价治疗效果的留言我不能放上来，因为澳洲不允许医师的网站这样做。')}</p>
   <form onsubmit="return false"><label>${L('Name','姓名')}<input type="text" autocomplete="off"></label><label>${L('Email (not shown)','邮箱（不会公开）')}<input type="text" autocomplete="off"></label><label class="w">${L('Comment','留言')}<textarea rows="4"></textarea></label><button type="button" class="pbtn">${L('Send','发送')}</button></form>
   <div class="cm"><b>${L('Example name','示例姓名')}</b><p>${peer?L('This is where a comment from another practitioner would appear.','同行的留言会显示在这里。'):L("This is where a reader's comment would appear.",'读者的留言会显示在这里。')}</p><div class="cm"><b>${L('Yi Ren','任意')}</b><p>${L('And my reply would sit underneath.','我的回复会显示在下面。')}</p></div></div>
   <p class="s">${L('Sample only. The form is not connected yet.','这里只是样子，还没有接上。')}</p></section>`;
-const inl = s => e(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a class="lk" href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+const inl = s => e(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,x,u)=>`<a class="lk" href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${x}</a>`).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
 function parseArticle(src, images) {
   const bl = src.replace(/\r/g,'').trim().split(/\n{2,}/); const out = { title:bl.shift().replace(/^# /,''), lead:bl.shift().replace(/^\*|\*$/g,''), secs:[], end:'', abs:'' };
   // 题目和副标题下面、第一个 ## 之前，是摘要；每篇都要有
-  while (bl.length && !/^## /.test(bl[0])) out.abs += `<p>${inl(bl.shift().trim())}</p>`;
+  const warn = x => `<p class="warn">${inl(x.replace(/^> /,''))}</p>`;
+  while (bl.length && !/^## /.test(bl[0])) { const x = bl.shift().trim(); out.abs += /^> /.test(x) ? warn(x) : `<p>${inl(x)}</p>`; }
   if (!out.abs) throw new Error(`《${out.title}》开头还没有摘要`);
   let img = 0, done = false, cur;
   const table = rows => { const r = rows.map(x=>x.replace(/^\||\|$/g,'').split('|').map(c=>c.trim())); const h = r[0], body = r.slice(2), mx = !h[0];
@@ -66,6 +71,7 @@ function parseArticle(src, images) {
     if (/^### /.test(x)) { const id = `s${out.secs.length}-${cur.subs.length+1}${/[\u4e00-\u9fff]/.test(out.title)?'z':''}`; cur.subs.push([id,x.slice(4)]); cur.html += `<h3 id="${id}">${inl(x.slice(4))}</h3>`; continue; }
     const pic = x.match(/^\*Image: ([\s\S]*)\*$/);
     if (pic) { const f = images[img++]; if (!f) throw new Error('文章里的图比 articles.json 里写的多'); cur.html += `<figure><div class="fig"><img src="..${f}" alt="${e(pic[1])}" loading="lazy"></div><button class="zoom" type="button">${/[\u4e00-\u9fff]/.test(out.title)?'点开看大图':'Tap to enlarge'}</button><figcaption>${inl(bl[++i].trim())}</figcaption></figure>`; continue; }
+    if (/^> /.test(x)) { cur.html += warn(x); continue; }
     if (/^\+\+\+ /.test(x)) { cur.html += `<details class="fold"><summary>${inl(x.slice(4))}</summary><div>`; continue; }
     if (x === '+++') { cur.html += '</div></details>'; continue; }
     if (/^\|/.test(x)) { cur.html += table(ls); continue; }
@@ -76,7 +82,8 @@ function parseArticle(src, images) {
   return out;
 }
 const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const fullDate = d => { const [y,m,x] = d.split('-').map(Number); return { en:`${x} ${MON[m-1]} ${y}`, zh:`${y}年${m}月${x}日` }; };
+// 日期只写到月，不写哪一天（articles.json 里也只写 2027-01）
+const fullDate = d => { const [y,m] = d.split('-').map(Number); return { en:`${MON[m-1]} ${y}`, zh:`${y}年${m}月` }; };
 for (const a of ARTS) {
   a.file = a.slug+'.html'; const en0 = readFileSync(`content/articles/${a.slug}.en.md`,'utf8'), zh0 = readFileSync(`content/articles/${a.slug}.zh.md`,'utf8');
   a.en = parseArticle(en0,a.images); a.zh = parseArticle(zh0,a.images);
@@ -137,7 +144,7 @@ const foot = `
     <div class="foot-grid">
       <div class="foot-brand"><div class="cn">意針堂</div><div class="en"><span>Yi’s Healing Path</span> <small>Acupuncture &amp; Chinese Medicine</small></div>
         <p>${L('General information only. It does not replace advice from your own health practitioner.','网站内容仅供一般了解，不能代替你自己的医生或治疗师的建议。')}</p></div>
-      <div class="foot-col"><h5>${L("Women's health",'妇科')}</h5>${ORDER.map(f=>`<a href="${f}">${t(P[f].nav)}</a>`).join('')}${TOP.filter(a=>a.category==='womens').map(a=>`<a href="${a.file}">${t(a.nav)}</a>`).join('')}</div>
+      <div class="foot-col"><h5>${L("Women's health",'妇科')}</h5>${ORDER.map(f=>`<a href="${f}">${t(P[f].nav)}</a>`).join('')}${[...GUIDES,...TOP].filter(a=>a.category==='womens').map(a=>`<a href="${a.file}">${t(a.nav)}</a>`).join('')}</div>
       ${exploreCol('../index.html')}
     </div>
     <div class="foot-bottom"><span>© 2026 意針堂 Yi’s Healing Path</span><span>${L('AHPRA Registered Acupuncturist · Brisbane','AHPRA 注册针灸师 · Brisbane')}</span></div>
@@ -199,28 +206,40 @@ const slot = v => { if (typeof v==='string') { const x=V[v]; return `<button cla
   return `<div class="vs soon"><span class="cv" aria-hidden="true"></span><span class="vt"><b>${t(v)}</b><span class="m">${L('Video on its way','视频准备中')}</span></span></div>`; };
 const both = (en,zh) => `<div class="lg" data-en>${en}</div><div class="lg" data-zh lang="zh">${zh}</div>`;
 for (const a of ARTS) {
-  const up = ARTS.find(x=>x.slug===a.parent), subs = ARTS.filter(x=>x.parent===a.slug);
+  const up = ARTS.find(x=>x.slug===a.parent), g = GUIDES.find(x=>x.slug===a.series), subs = ARTS.filter(x=>x.parent===a.slug);
   const ld = { '@context':'https://schema.org','@type':'Article', headline:a.title.en, alternativeHeadline:a.title.zh, description:a.lead.en, abstract:a.en.abs.replace(/<[^>]+>/g,' ').trim(), datePublished:a.date, keywords:(a.tags||[]).map(k=>TAGS[k].en), inLanguage:['en','zh'], image:SITE.url+a.images[0], author:{'@type':'Person',name:'Yi Ren',jobTitle:'Acupuncturist (AHPRA registered)'} };
   writeFileSync('womens-health/'+a.file, head({ title:a.title.en+' | Yi Ren, Acupuncturist, Brisbane', desc:a.lead.en, file:a.file }).replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>\n</head>`) + `
-<section class="ph aph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],...(up?[[up.nav,up.file]]:[]),[a.nav]])}
+<section class="ph aph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],...(up?[[up.nav,up.file]]:[]),...(g?[[g.nav,g.file]]:[]),[a.nav]])}
   <h1>${t(a.title).replace(/([^>]*：)([^<]*)/,'<span class="ib">$1</span><span class="ib">$2</span>')}</h1><p class="lead">${t(a.lead)}</p>
   <p class="by"><time datetime="${a.date}">${t(a.when)}</time><span>${L('Yi Ren, Acupuncturist','任意，注册针灸师')}</span><span>${L(`${a.mins.en} min read`,`约 ${a.mins.zh} 分钟读完`)}</span>${up?`<span>${L('For practitioners','写给同行')}</span>`:''}</p></div></div></section>
 <article class="art"><div class="wrap">
   <section class="abs"><h2>${L('Abstract','摘要')}</h2>${both(a.en.abs,a.zh.abs)}${a.note?`<div class="before"><p>${t(a.note)}</p><p><a class="lk" href="${up.file}">${L('Go to the main article','去看主文章')}</a></p></div>`:''}</section>
   <details class="toc" open><summary>${L('In this article','这篇讲什么')}</summary><ol>${a.en.secs.map((x,i)=>`<li><a href="#s${i+1}">${L(x.h,a.zh.secs[i].h)}</a>${up && x.subs.length>2 ? both(...[x,a.zh.secs[i]].map(y=>y.subs.map(([id,h])=>`<a class="tsub" href="#${id}">${e(h)}</a>`).join(''))) : ''}</li>`).join('')}</ol></details>
   ${a.en.secs.map((x,i)=>{ const vs=a.videos[i+1]; return `<section class="as${vs?' has':''}" id="s${i+1}"><h2>${L(x.h,a.zh.secs[i].h)}</h2>${vs?`<aside aria-label="Videos"><div class="stick">${vs.map(slot).join('')}</div></aside>`:''}<div class="tx">${both(x.html,a.zh.secs[i].html)}</div></section>`; }).join('\n  ')}
+  ${g?`<section class="deeper"><h2>${L('More on period pain','痛经的其他几篇')}</h2>${g.parts.filter(q=>q.art!==a.slug).map(q=>{const x=ARTS.find(y=>y.slug===q.art);return `<a href="${x.file}"><b>${t(x.title)}</b><span class="n">${t(x.lead)}</span><span class="m">${L(`${x.mins.en} min read`,`约 ${x.mins.zh} 分钟`)}</span></a>`}).join('')}</section>`:''}
   ${subs.length?`<section class="deeper"><h2>${L('Go deeper','想再深入一点')}</h2>${subs.map(x=>`<a href="${x.file}"><b>${t(x.title)}</b><span class="n">${t(x.card)}</span><span class="m">${L(`Written for practitioners, ${x.mins.en} min read`,`写给同行，约 ${x.mins.zh} 分钟`)}</span></a>`).join('')}</section>`:''}
   ${a.tags?.length?`<nav class="topics" aria-label="Topics"><b>${L('Topics','相关主题')}</b><span class="tags">${a.tags.map(k=>`<a href="../index.html#tag-${k}">${t(TAGS[k])}</a>`).join('')}</span></nav>`:''}
-  <div class="end">${both(`<p>${a.en.end}</p>`,`<p>${a.zh.end}</p>`)}<p>${up?`<a class="lk" href="${up.file}">${L('Back to the main article','回到主文章')}</a><a class="lk" style="margin-left:26px" href="../index.html#journal-peers">${L('More for practitioners','更多同行交流')}</a>`:`<a class="lk" href="../index.html#journal">${L('More from the journal','回到知识分享')}</a>`}</p></div>
+  <div class="end">${both(`<p>${a.en.end}</p>`,`<p>${a.zh.end}</p>`)}<p>${up?`<a class="lk" href="${up.file}">${L('Back to the main article','回到主文章')}</a><a class="lk" style="margin-left:26px" href="../index.html#journal-peers">${L('More for practitioners','更多同行交流')}</a>`:`${g?`<a class="lk" style="margin-right:26px" href="${g.file}">${L(`Back to ${g.nav.en.toLowerCase()}`,`回到${g.nav.zh}`)}</a>`:''}<a class="lk" href="../index.html#journal">${L('More from the journal','回到知识分享')}</a>`}</p></div>
 ${comments(up)}</div>${THEATRE}</article>
 <section class="sec"><div class="wrap"><h2>${L("More in women's health",'妇科里的其他内容')}</h2><div class="more">${a.related.map(tile).join('')}</div></div></section>
 ` + foot);
 }
+// ---- 小系列的开篇：一分钟看完，再点进去 ----
+for (const g of GUIDES) writeFileSync('womens-health/'+g.file, head({ title:g.nav.en+' | Yi Ren, Acupuncturist, Brisbane', desc:g.desc.en, file:g.file }) + `
+<section class="ph aph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH,'index.html'],[g.nav]])}
+  <h1>${t(g.nav)}</h1><p class="lead">${t(g.lead)}</p></div></div></section>
+<article class="art guide"><div class="wrap">
+  <p class="gi">${t(g.intro)}</p>
+  <figure><div class="fig"><img src="..${g.image}" alt="${e(g.alt.en)}"></div><dl class="three">${g.three.map(x=>`<div><dt>${t(x.w)}</dt><dd>${t(x.f)}</dd><dd class="k">${t(x.k)}</dd></div>`).join('')}</dl></figure>
+  <div class="gl">${g.parts.map(q=>{const a=ARTS.find(x=>x.slug===q.art);return `<section><h2>${t(q.h)}</h2><p>${t(q.p)}</p><a class="go" href="${a.file}"><span>${L('Read the article','看这一篇')}</span><b>${t(a.title)}</b><i>${L(`${a.mins.en} min`,`约 ${a.mins.zh} 分钟`)}</i></a></section>`}).join('')}</div>
+  <div class="end"><p>${L('General information only, not a diagnosis or a treatment plan.','以上是一般性信息，不构成诊断或治疗方案。')}</p></div>
+</div></article>
+` + foot);
 const sets = (R,W) => `<div class="sets">${['cycle','pms','ttc'].map(k=>{const c=collections[k];return `<a class="set" href="${W}${c.page}#watch"><span><b>${L(c.t_en,c.t_zh)}</b><span class="go">${L(`${count(c)} episodes, about ${mins(c)} min`,`${count(c)} 集，约 ${mins(c)} 分钟`)}</span></span>${pile(ids(c),R)}</a>`}).join('')}</div>`;
 writeFileSync('womens-health/index.html', head(hub) + `
 <section class="ph"><div class="wrap"><div>${crumb([[TR,'../index.html#scope'],[WH]])}<h1>${t(hub.h1)}</h1><p class="lead">${t(hub.lead)}</p>
 <div class="btns"><a class="pbtn" href="#stages">${L('Find your stage','找到你的阶段')}</a><a class="pbtn line" href="#little-egg">${L('Watch Little Egg','看小卵日记')}</a></div></div></div></section>
-<section class="sec" id="stages"><div class="wrap"><h2>${L('Where are you now?','你现在在哪个阶段？')}</h2><div class="life">${hub.stages.map(s=>`<section><h3>${t(s.t)}</h3><p>${t(s.p)}</p><ul>${s.l.map(i=>i.art?(a=>`<li class="wob"><a href="${a.file}"><span>${t(a.nav)}</span><span class="n">${L('Article','文章')}</span></a></li>`)(ARTS.find(a=>a.slug===i.art)):i.file?`<li class="wob"><a href="${i.file}"><span>${t(P[i.file].nav)}</span><span class="n">${L(`Guide and ${count(collections[P[i.file].col])} videos`,`文章和 ${count(collections[P[i.file].col])} 个短片`)}</span></a></li>`:`<li class="wob"><div><span>${t(i.t)}</span><span class="n">${L('Guide on its way','文章准备中')}</span></div></li>`).join('')}</ul></section>`).join('')}</div></div></section>
+<section class="sec" id="stages"><div class="wrap"><h2>${L('Where are you now?','你现在在哪个阶段？')}</h2><div class="life">${hub.stages.map(s=>`<section><h3>${t(s.t)}</h3><p>${t(s.p)}</p><ul>${s.l.map(i=>i.guide?(g=>`<li class="wob"><a href="${g.file}"><span>${t(g.nav)}</span><span class="n">${L(`Short guide and ${g.parts.length} articles`,`一分钟开篇和 ${g.parts.length} 篇文章`)}</span></a></li>`)(GUIDES.find(g=>g.slug===i.guide)):i.art?(a=>`<li class="wob"><a href="${a.file}"><span>${t(a.nav)}</span><span class="n">${L('Article','文章')}</span></a></li>`)(ARTS.find(a=>a.slug===i.art)):i.file?`<li class="wob"><a href="${i.file}"><span>${t(P[i.file].nav)}</span><span class="n">${L(`Guide and ${count(collections[P[i.file].col])} videos`,`文章和 ${count(collections[P[i.file].col])} 个短片`)}</span></a></li>`:`<li class="wob"><div><span>${t(i.t)}</span><span class="n">${L('Guide on its way','文章准备中')}</span></div></li>`).join('')}</ul></section>`).join('')}</div></div></section>
 <section class="sec alt" id="little-egg"><div class="wrap"><div><div><h2>${L("Little Egg's diaries",'小卵日记')}</h2><p class="sub">${L("Little stories about your body, about a minute each. They come in sets, so you can watch one after another.",'讲身体的小故事，每集一分钟左右。按主题排成合集，可以一集接一集地看。')}</p></div></div>${sets('../','')}</div></section>
 ` + foot);
 
@@ -241,7 +260,7 @@ sub(`<span data-zh>立即预约 Dr Yi Ren @ TLC Acupuncture</span>`, `<span data
 { // 妇科卡片移到第一张，加入口
   const cards = h.match(/      <div class="scope-card">[\s\S]*?<\/div>\n        <h3>[\s\S]*?<span class="zh-big">.<\/span>\n      <\/div>\n/g);
   if (cards?.length !== 4) throw new Error('治疗范围卡片数量不对');
-  const w = cards[2].replace('</p>', `</p>\n        <div class="kidlinks"><a href="womens-health/index.html">${L("All women's health",'妇科总页')}</a>${ORDER.map(f=>`<a href="womens-health/${f}">${t(P[f].nav)}</a>`).join('')}${TOP.filter(a=>a.category==='womens').map(a=>`<a href="womens-health/${a.file}">${t(a.nav)}</a>`).join('')}</div>`);
+  const w = cards[2].replace('</p>', `</p>\n        <div class="kidlinks"><a href="womens-health/index.html">${L("All women's health",'妇科总页')}</a>${ORDER.map(f=>`<a href="womens-health/${f}">${t(P[f].nav)}</a>`).join('')}${[...GUIDES,...TOP].filter(a=>a.category==='womens').map(a=>`<a href="womens-health/${a.file}">${t(a.nav)}</a>`).join('')}</div>`);
   const mind = cards[0].replace('Stress-related Conditions','Stress and Sleep').replace('压力相关问题','情志与睡眠');
   const order = [w, cards[1], cards[3], mind].map((c,i)=>c.replace(/scope-num">\d\d/, `scope-num">0${i+1}`).replace('<div class="scope-card">', `<div class="scope-card" id="${CATS[i].id}">`));
   h = h.replace(cards.join(''), () => order.join(''));
@@ -306,12 +325,12 @@ for (const [en,zh] of [['The Practitioner','关于医师'],['Areas of Care','治
 h = h.replace('family=Inter:wght@300;400;500','family=Spectral:ital,wght@0,300;0,400;0,500;1,400').replace('Noto+Serif+SC:wght@400;500','Noto+Serif+SC:wght@300;400;500');
 h = h.replace('<span data-en>The Practitioner</span><span data-zh>关于医师</span>','<span data-en>The Practitioner</span><span data-zh>针灸师</span>');
 h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600');
-{ // 知识分享：像博客一样按日期排，最新一篇放大；长文章点开是单独一页
+{ // 知识分享：像博客一样按日期排，每一篇的图片大小和排版都一样；长文章点开是单独一页
   const rep = (re,b2) => { const n = h; h = h.replace(re, () => b2); if (h === n) throw new Error('知识分享的脚本没对上：'+re); };
   const list = ARTS.map(a => ({ peer:!!a.parent, slug:a.slug, tags:a.tags||[], date:a.date, category:a.category, url:`womens-health/${a.file}`, cover:a.cover.replace(/^\//,''), title_en:a.title.en, title_zh:a.title.zh, excerpt_en:a.lead.en, excerpt_zh:a.lead.zh, min_en:a.mins.en, min_zh:a.mins.zh }));
   rep(/let POSTS_CACHE = \[\];/, `let POSTS_CACHE = [];\nconst ARTICLES = ${JSON.stringify(list)};\nconst TAGS = ${JSON.stringify(TAGS)};`);
   rep(/const list=Array\.isArray\(raw\)\?raw:\(raw\.posts\|\|\[\]\);/, 'const list=[...ARTICLES,...(Array.isArray(raw)?raw:(raw.posts||[]))];');
-  rep(/const en=dt\.toLocaleDateString\([^;]*;\s*const zh=[^;]*;/, "const en=dt.toLocaleDateString('en-AU',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}); const zh=dt.getUTCFullYear()+'年'+(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日';");
+  rep(/const en=dt\.toLocaleDateString\([^;]*;\s*const zh=[^;]*;/, "const en=dt.toLocaleDateString('en-AU',{year:'numeric',month:'long',timeZone:'UTC'}); const zh=dt.getUTCFullYear()+'年'+(dt.getUTCMonth()+1)+'月';");
   rep(/function renderCards\(\)\{[\s\S]*?\n\}\n/, `function renderCards(){
   const grid=document.getElementById('blogGrid');
   const list=POSTS_CACHE.filter(p=>inView(p)&&(CURRENT_CAT==='all'||p.category===CURRENT_CAT));
@@ -320,7 +339,7 @@ h = h.replace('family=Cormorant+Garamond:wght@400;500;600;700','family=Cormorant
   grid.innerHTML=list.map((p,i)=>{
     const gi=POSTS_CACHE.indexOf(p), d=fmtDate(p.date), c=CATEGORIES[p.category];
     const go=p.url?'href="'+p.url+'"':'href="#journal" onclick="openPost('+gi+');return false"';
-    return '<article class="entry'+(i?'':' lead')+'">'
+    return '<article class="entry">'
       +'<time datetime="'+p.date+'">'+two(d.en,d.zh)+'</time>'
       +'<span class="pic">'+(p.cover?'<img src="'+p.cover+'" alt="">':'<span class="ch">'+(p.char||'針')+'</span>')+'</span>'
       +'<span class="tx"><span class="aud'+(p.peer?' pro':'')+'">'+(p.peer?two('For practitioners','同行交流 · 适合专业人士'):two('For everyone','科普 · 适合大众'))+'</span>'+(c?'<span class="k">'+two(c.en,c.zh)+(p.min_en?'<i></i>'+two(p.min_en+' min read','约 '+p.min_zh+' 分钟'):'')+'</span>':'')
@@ -367,7 +386,7 @@ addEventListener('hashchange',()=>{ const k=tagOf(location.hash); if(k) setTag(k
 h = h.replaceAll("'Cormorant Garamond',serif","'Cormorant Garamond','Noto Serif SC',serif");   // 中文标题也用衬线字
 writeFileSync('index.html', h);
 // 给搜索引擎的网站地图，和找不到页面时的提示页
-const urls = ['', 'womens-health/', ...pages.map(p=>'womens-health/'+p.file), ...ARTS.map(a=>'womens-health/'+a.file)];
+const urls = ['', 'womens-health/', ...pages.map(p=>'womens-health/'+p.file), ...[...GUIDES,...ARTS].map(a=>'womens-health/'+a.file)];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${SITE.url}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nDisallow: /admin/\nDisallow: /source/\nSitemap: ${SITE.url}/sitemap.xml\n`);
 writeFileSync('404.html', `<!DOCTYPE html>
@@ -375,10 +394,10 @@ writeFileSync('404.html', `<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&family=Cormorant+Garamond:wght@600&family=Spectral&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/pages.css"><link rel="icon" href="/assets/favicon.svg"></head>
 <body class="lang-en"><main id="main" class="pg"><section class="sec"><div class="wrap"><h1>${L("This path doesn't lead anywhere",'这条路走不通')}</h1><p class="sub">${L('The page may have moved. The home page is a good place to start again.','页面可能搬走了，回首页重新找找看。')}</p><div class="btns"><a class="pbtn" href="/">${L('Back to home','回首页')}</a></div></div></section></main><script src="/assets/site.js"></script></body></html>
 `);
-console.log('ok', pages.length + ARTS.length + 2, 'pages');
+console.log('ok', pages.length + GUIDES.length + ARTS.length + 2, 'pages');
 // 样式和脚本有改动时换一个编号，浏览器就不会继续用旧的
 {
   const ver = Object.fromEntries(['site.css','pages.css','site.js'].map(f => [f, createHash('md5').update(readFileSync('assets/'+f)).digest('hex').slice(0,8)]));
-  for (const f of ['index.html','404.html','womens-health/index.html', ...pages.map(p=>'womens-health/'+p.file), ...ARTS.map(a=>'womens-health/'+a.file)])
+  for (const f of ['index.html','404.html','womens-health/index.html', ...pages.map(p=>'womens-health/'+p.file), ...[...GUIDES,...ARTS].map(a=>'womens-health/'+a.file)])
     writeFileSync(f, readFileSync(f,'utf8').replace(/(assets\/)(site\.css|pages\.css|site\.js)(\?v=\w+)?"/g, (m,a,n) => `${a}${n}?v=${ver[n]}"`));
 }

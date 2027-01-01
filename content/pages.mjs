@@ -191,7 +191,7 @@ export const hub = {
           "每个月、每个阶段，身体要的都不一样。从你现在的位置开始看。"),
   stages: [
     { t: b("Every month", "每个月"), p: b("Pain, flow, timing and the week before.", "疼不疼，多不多，准不准，还有来之前的那个星期。"),
-      l: [ { file: "periods.html", n: 7 }, { file: "pms.html", n: 5 }, { art: "pcos" }, { t: b("Endometriosis", "子宫内膜异位症") } ] },
+      l: [ { file: "periods.html", n: 7 }, { guide: "period-pain" }, { file: "pms.html", n: 5 }, { art: "pcos" }, { t: b("Endometriosis", "子宫内膜异位症") } ] },
     { t: b("Trying for a baby", "想要宝宝"), p: b("Finding your days, reading your signs, and care alongside your clinic.", "找到自己的日子，看懂身体的信号，和诊所配合着来。"),
       l: [ { file: "trying-to-conceive.html", n: 7 }, { t: b("Alongside IVF", "配合试管婴儿（IVF）") } ] },
     { t: b("Pregnancy and after birth", "孕期与产后"), p: b("Alongside your GP, midwife or obstetrician.", "和你的家庭医生、助产士或产科医生一起。"),
