@@ -110,8 +110,8 @@
    "zh": "多囊卵巢综合征（PCOS）"
   },
   "lead": {
-   "en": "The short version, in about a minute. If you want to know more, each part below takes you to the right place in the full article.",
-   "zh": "先用一分钟看懂大概。想知道得更多，每一段下面都可以点进长文章里对应的那一节。"
+   "en": "The short version, in about a minute. If you want to know more, go on to the two articles below.",
+   "zh": "先用一分钟看懂大概。想知道得更多，再点进下面两篇。"
   },
   "desc": {
    "en": "What the small circles on the scan are, how PCOS (now called PMOS) is diagnosed, why it matters even if you aren't trying for a baby, and how Chinese medicine approaches it. A one-minute guide."
@@ -135,8 +135,7 @@
      "en": "Most often it starts with metabolism. High insulin pushes androgens up, so follicles stop halfway and aren't released. In Chinese medicine, the root is usually in the kidney: the body doesn't have enough to push things along. Some women also have damp and phlegm. For others, stress has left qi stuck.",
      "zh": "最常见的源头是代谢。胰岛素高了，雄激素也跟着高，卵泡长到一半就停住，排不出来。从中医来看，根本多半在肾，身体推不动。有的人再加上痰湿，有的人是压力大，气不通。"
     },
-    "art": "treating-pcos",
-    "sec": 3,
+    "art": "understanding-pcos",
     "watch": [
      1,
      2,
@@ -152,11 +151,11 @@
      "en": "Yes. Without ovulation, the lining of the uterus doesn't shed on time, and over the years that raises the risk of problems there. Blood sugar and heart health need regular checks too. If you haven't had a period for three months, take a pregnancy test, then see your GP.",
      "zh": "要。长期不排卵，子宫内膜不能按时脱落，时间久了，内膜出问题的风险会升高。血糖和心血管也要定期检查。如果三个月没来月经，请先验孕，再约家庭医生。"
     },
-    "art": "treating-pcos",
-    "sec": 11,
+    "art": "understanding-pcos",
+    "sec": 4,
     "watch": [
-     10,
-     11
+     4,
+     5
     ]
    },
    {
@@ -168,13 +167,7 @@
      "en": "I think about acupuncture, herbs and daily habits together. When your periods have no pattern, I don't go by the day of the cycle. I look at the signs your body gives, such as sleep and discharge. How long it takes varies a lot. We usually look at three months first, then decide together whether it is helping. The research on acupuncture for PCOS isn't strong yet.",
      "zh": "针灸、中药和生活习惯，我会放在一起考虑。月经没有规律的时候，我不按周期第几天来治，会看身体给的信号，比如睡眠和白带。要多久，每个人差别很大。一般先看三个月，再一起看有没有帮助。针灸治这个病的研究，现在证据还不够强。"
     },
-    "art": "treating-pcos",
-    "sec": 5,
-    "watch": [
-     5,
-     7,
-     8
-    ]
+    "art": "treating-pcos"
    }
   ],
   "three": [

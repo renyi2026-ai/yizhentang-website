@@ -111,6 +111,73 @@
   ]
  },
  {
+  "slug": "understanding-pcos",
+  "series": "pcos",
+  "category": "womens",
+  "date": "2026-12",
+  "tags": [
+   "pcos",
+   "fertility",
+   "periods",
+   "metabolism"
+  ],
+  "nav": {
+   "en": "What it is",
+   "zh": "是怎么回事"
+  },
+  "cover": "/art/articles/pcos-cover.jpg",
+  "images": [
+   "/art/articles/pcos-ovary.jpg",
+   "/art/articles/pcos-channels.jpg"
+  ],
+  "videos": {
+   "1": [
+    {
+     "en": "PCOS is now called PMOS. Why?",
+     "zh": "多囊卵巢综合征，为什么改名了？"
+    }
+   ],
+   "2": [
+    {
+     "en": "My scan says polycystic ovaries. Do I have PCOS?",
+     "zh": "B 超看到多囊，就是多囊卵巢综合征吗？"
+    },
+    "e01"
+   ],
+   "3": [
+    {
+     "en": "Why does PCOS stop you ovulating?",
+     "zh": "有多囊卵巢综合征，为什么会不排卵？"
+    },
+    "e10",
+    {
+     "en": "I came off the pill and my period never came back. What now?",
+     "zh": "停了避孕药，月经却没回来，怎么办？"
+    }
+   ],
+   "4": [
+    {
+     "en": "I'm not trying for a baby. Does PCOS still matter?",
+     "zh": "暂时不想要孩子，多囊卵巢综合征还要管吗？"
+    }
+   ],
+   "5": [
+    {
+     "en": "My doctor just said “lose weight”, but I can't. What now?",
+     "zh": "医生只叫我减肥，可是减不下来，怎么办？"
+    },
+    {
+     "en": "Do I have to give up carbs for PCOS?",
+     "zh": "有多囊卵巢综合征，一定要戒掉主食吗？"
+    }
+   ]
+  },
+  "related": [
+   "periods.html",
+   "trying-to-conceive.html"
+  ]
+ },
+ {
   "slug": "treating-pcos",
   "series": "pcos",
   "category": "womens",
@@ -125,67 +192,42 @@
    "en": "How I treat it",
    "zh": "中医怎么治"
   },
-  "cover": "/art/articles/pcos-cover.jpg",
+  "cover": "/art/articles/treating-pcos-cover.jpg",
   "images": [
-   "/art/articles/pcos-ovary.jpg",
-   "/art/articles/pcos-channels.jpg"
+   "/art/articles/treating-pcos.jpg"
   ],
   "videos": {
    "1": [
     {
-     "en": "PCOS has a new name",
-     "zh": "多囊卵巢综合征改名了"
+     "en": "I'm not overweight. Can I still have PCOS?",
+     "zh": "我不胖，也会有多囊卵巢综合征吗？"
     }
    ],
    "2": [
     {
-     "en": "Cysts on your ovaries isn't the same thing as PCOS",
-     "zh": "B 超看到多囊，就是多囊卵巢综合征吗？"
-    },
-    "e01"
-   ],
-   "3": [
-    {
-     "en": "Two different roads to PCOS",
-     "zh": "卵巢为什么会停在那里？"
-    },
-    "e10"
-   ],
-   "4": [
-    {
-     "en": "Two kinds of PCOS, and they're not treated the same way",
-     "zh": "两种多囊卵巢综合征，治法不一样"
-    }
-   ],
-   "5": [
-    {
-     "en": "Why ovulation tests lie to you when you have PCOS",
-     "zh": "为什么排卵试纸会骗你？"
+     "en": "Why are my ovulation tests always positive?",
+     "zh": "排卵试纸，怎么老是强阳？"
     },
     "e09"
    ],
-   "7": [
+   "5": [
     {
-     "en": "What acupuncture and herbs actually do, and how long it takes",
-     "zh": "针灸和中药要做多久才有用？"
-    }
-   ],
-   "8": [
+     "en": "How long should I give acupuncture for PCOS?",
+     "zh": "针灸要做多久，才知道适不适合我？"
+    },
     {
-     "en": "Can I still get pregnant if my periods don't come?",
+     "en": "My periods don't come. Can I still get pregnant?",
      "zh": "不来月经，还能怀孕吗？"
     }
    ],
-   "10": [
+   "6": [
     {
-     "en": "“Just lose weight”: what that advice leaves out",
-     "zh": "「先去减肥」这句话少说了什么？"
-    }
-   ],
-   "12": [
+     "en": "Metformin is upsetting my stomach. What can I do?",
+     "zh": "吃二甲双胍，一直拉肚子，怎么办？"
+    },
     {
-     "en": "I came off the pill and my period never came back",
-     "zh": "停了避孕药，月经却没回来"
+     "en": "Everyone's taking inositol for PCOS. Should I?",
+     "zh": "大家都在吃肌醇，我也要吃吗？"
     }
    ]
   },

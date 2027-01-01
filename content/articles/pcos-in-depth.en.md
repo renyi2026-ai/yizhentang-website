@@ -2,7 +2,7 @@
 
 *How I look at PCOS in the clinic: the questions I ask, how I tell the patterns apart, how I choose points, and how I think about herbs. Written for practitioners, and for anyone who wants to read further.*
 
-The main article explains what PCOS is and roughly how treatment goes. This one goes further into how I assess it and how I treat it.
+The first two articles explain what PCOS is and roughly how treatment goes. This one goes further into how I assess it and how I treat it.
 
 My view is that the root of this condition is a weak kidney, and damp and phlegm are what shows on the surface. Many women look blocked, when really the body doesn't have enough to push things along. So I first check whether there is enough yin, and then decide when to clear damp and phlegm.
 
